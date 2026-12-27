@@ -1,39 +1,82 @@
+<p align="center"><img src="docs/leaf.png" width="72" alt=""></p>
+
 # Siftleaf
 
-**Turn HTML into compact input for an LLM.** Siftleaf removes page clutter while keeping the context that tells a model which price belongs to which plan, which header describes a table cell, or which footnote qualifies a claim.
+**Less HTML. More context.** Clean web pages locally before sending them to an LLM. Keep the header that explains a table cell, the plan that goes with a price, and the footnote that qualifies a claim.
 
-It runs locally on a CPU using Node.js. No browser, API key, GPU, or model download is needed for cleaning. You supply the HTML and send the cleaned text to your own extractor.
+### [Try the live playground ↗](https://chanatunbuilds.github.io/siftleaf/) · [Install](#quick-start) · [Benchmarks](#benchmarks) · [API](#javascript-api)
 
-[Quick start](#quick-start) · [JavaScript API](#javascript-api) · [Benchmarks](#benchmarks) · [Local benchmark](#local-benchmark)
+![Node.js](https://img.shields.io/badge/Node.js-26-162a1c) ![License](https://img.shields.io/badge/license-MIT-a3e635) ![Runtime](https://img.shields.io/badge/CPU-local-a5b4fc)
+
+On 132 sites, Siftleaf used **47.18% fewer tokens** than script- and style-stripped HTML and retained **396/396 labeled strings**. A local Qwen run took **6.10 seconds median** from HTML to parsed JSON on an RTX 3050 Laptop GPU.
+
+[![Pricing and table examples in the live playground, showing source, cleaned text and token counts side by side](docs/demo.gif)](https://chanatunbuilds.github.io/siftleaf/)
+
+The playground processes pasted HTML in your browser. Its timer measures cleaning only. The Node.js library runs on CPU without a browser, API key, GPU or model download.
 
 ## Quick start
 
-From a checkout of this repository, using Node.js 26 and npm:
+Install directly from GitHub with Node.js 26 and npm.
 
 ```sh
-npm ci --omit=dev
-printf '%s' \
-  '<h2 class="title">Team</h2>' \
-  '<p data-id="42">$29 per month</p>' \
-  '<ul><li>5 seats</li><li>Unlimited exports</li></ul>' \
-  '<p hidden>Old price $19</p>' \
-  '<a href="https://example.org/terms?utm_source=ad">Billing terms</a>' \
-  '<script>track()</script>' | node cli.js --url https://example.org/plans
+npm install github:chanatunbuilds/siftleaf
+printf '%s' '<h2>Team</h2><p data-id="42">$29 per month</p><p hidden>Old price</p>' | npx siftleaf
 ```
 
-Siftleaf returns this text.
+Or pass a string from your crawler to the library.
+
+```js
+import { clean } from 'siftleaf'
+
+const html = '<h2>Team</h2><p data-id="42">$29 per month</p><p hidden>Old price</p>'
+console.log(clean(html))
+```
 
 ```md
 ## Team
 
 $29 per month
-
-- 5 seats
-- Unlimited exports
-[Billing terms](/terms)
 ```
 
 The **hybrid** default uses Markdown for simple blocks and keeps HTML when structure carries meaning. A table can still have `rowspan`, `colspan`, and explicit header references. A footnote can still point to its target. The downstream model decides which fields to extract.
+
+## Benchmarks
+
+![Compression against exact extraction accuracy and paired end-to-end latency](docs/benchmark.png)
+
+### End-to-end extraction
+
+| Siftleaf mode | Median | p95 | Exact fields |
+| --- | ---: | ---: | ---: |
+| HTML | 6,583.36 ms | 13,408.39 ms | 239/264 |
+| **Hybrid** | **6,101.64 ms** | **11,970.65 ms** | **242/264** |
+
+Hybrid finished first on **122 of 132 pages**. Each page ran once per mode in alternating order after warmup. Timing starts with HTML in memory and includes cleaning, prompt processing, generation and JSON parsing. It excludes fetching and model loading. Only these two modes were timed together.
+
+RTX 3050 Laptop GPU · Qwen2.5 7B Instruct Q4_K_M · 18 GPU layers · 12,288-token context · batch 384 · greedy decoding. Chart seconds are truncated to two decimals.
+
+### Token counts and extraction accuracy
+
+These are historical aggregate results. The source pages, per-site labels, extraction logs and original training records are excluded from this release. The full study cannot be reproduced from this checkout alone.
+
+On **132 real sites**, the default used **47.18% fewer tokens** than HTML already stripped of scripts and styles. It retained **396 of 396 labeled strings**. That measures presence, so we also asked Qwen2.5 7B Instruct to extract two fields per page from each pipeline's full output.
+
+| Pipeline | Output tokens | Labeled strings | Exact fields | Fields with accepted variants |
+| --- | ---: | ---: | ---: | ---: |
+| HTML without scripts and styles | 459,150 | 396/396 | 233/264 | 235/264 |
+| Mozilla Readability | 176,113 | 310/396 | 172/264 | 175/264 |
+| Defuddle | 182,914 | 338/396 | 192/264 | 193/264 |
+| Siftleaf rules | 229,395 | 382/396 | 237/264 | 239/264 |
+| Siftleaf HTML | 277,453 | 396/396 | 239/264 | 241/264 |
+| **Siftleaf hybrid** | **242,478** | **396/396** | **242/264** | **244/264** |
+
+Readability and Defuddle produced shorter outputs. Siftleaf retained more of the checked facts on these pages. The tokenizer was `cl100k_base`. Exact scoring normalizes whitespace. The last column also allows predefined equivalents and limited punctuation differences.
+
+The 115-site panel favors smaller static sites. The 17 larger layouts include tables, lists, and repeated cards. Labels were AI-generated without independent human review. These panels have been reused during development. A perfect string score cannot guarantee that every fact survived or that a model will associate it correctly.
+
+## Using the source checkout
+
+Run `npm ci --omit=dev` from the repository root for the examples below.
 
 ### CLI
 
@@ -89,30 +132,15 @@ Siftleaf cannot see content loaded later by JavaScript or compute visibility fro
 
 This is a research release with no guaranteed updates or security fixes. The locked HTML parsing dependencies have [known denial-of-service risks](https://github.com/advisories/GHSA-wp8c-jm64-5g84). For untrusted pages, limit input size and run cleaning in a separate process with memory and time limits. Review dependency advisories before deploying a service.
 
-## Benchmarks
-
-These are historical aggregate results. The source pages, per-site labels, extraction logs and original training records are excluded from this release. The full study cannot be reproduced from this checkout alone.
-
-On **132 real sites**, the default used **47.18% fewer tokens** than HTML already stripped of scripts and styles. It retained **396 of 396 labeled strings**. That measures presence, so we also asked Qwen2.5 7B Instruct to extract two fields per page from each pipeline's full output.
-
-| Pipeline | Output tokens | Labeled strings | Exact fields | Fields with accepted variants |
-| --- | ---: | ---: | ---: | ---: |
-| HTML without scripts and styles | 459,150 | 396/396 | 233/264 | 235/264 |
-| Mozilla Readability | 176,113 | 310/396 | 172/264 | 175/264 |
-| Defuddle | 182,914 | 338/396 | 192/264 | 193/264 |
-| Siftleaf rules | 229,395 | 382/396 | 237/264 | 239/264 |
-| Siftleaf HTML | 277,453 | 396/396 | 239/264 | 241/264 |
-| **Siftleaf hybrid** | **242,478** | **396/396** | **242/264** | **244/264** |
-
-Readability and Defuddle produced shorter outputs. Siftleaf retained more of the checked facts on these pages. The tokenizer was `cl100k_base`. Exact scoring normalizes whitespace. The last column also allows predefined equivalents and limited punctuation differences.
-
-The 115-site panel favors smaller static sites. The 17 larger layouts include tables, lists, and repeated cards. Labels were AI-generated without independent human review. These panels have been reused during development. A perfect string score cannot guarantee that every fact survived or that a model will associate it correctly.
-
 ## Local benchmark
 
 Run `npm test` for the CLI, library and structure checks. Run `npm run bench` to compare token counts on [six fictional pages](eval.json) using the same tokenizer. This offline smoke test measures output size only. It does not run an LLM or recreate the 132-site study.
 
 The cleaner includes the trained classifier weights and [feature definitions](reward/features.mjs). Training used block removal experiments with AI-labeled extraction targets. The release includes only synthetic examples and aggregate research results alongside the runtime and tests.
+
+## Playground development
+
+Run `npm ci` and `npm run build` to bundle the worker, fonts and third-party notices into [docs](docs). The worker uses the same cleaner and weights as the CLI. GitHub Pages serves that folder directly.
 
 ## License
 
