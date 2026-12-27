@@ -17,7 +17,19 @@ table:`<table class="inventory striped">
   <tr><td data-id="97">South</td><td>$735</td></tr>
 </table>`}
 let worker,timer,limit
+function change(input,count){
+ if(!input)return 'no baseline'
+ if(input===count)return 'same token count'
+ return Math.floor(Math.abs(input-count)*1000/input)/10+'% '+(count>input?'more':'fewer')+' tokens'
+}
 function update(){
+ $('hint').textContent={
+  hybrid:'Hybrid converts simple tables and lists to Markdown and keeps complex relationships in HTML.',
+  html:'Clean HTML removes clutter while keeping semantic tags, including headings, tables and lists.',
+  rules:'Rules only uses the original HTML cleaner without the classifier.'
+ }[$('mode').value]
+ $('baseline').value=''
+ $('reference').textContent='Benchmark baseline'
  clearTimeout(timer)
  clearTimeout(limit)
  worker?.terminate()
@@ -38,13 +50,15 @@ function update(){
   }
   limit=setTimeout(()=>stop('Timed out. Try a shorter input.'),15000)
   worker.onerror=()=>stop('Cleaner failed to load. Reload to retry.')
-  worker.onmessage=({data:{error,input,count,ms,output}})=>{
+  worker.onmessage=({data:{error,input,count,ms,output,baseline,baseCount}})=>{
    if(error)return stop(error)
    $('before').textContent=input+' tokens'
    $('after').textContent=count+' tokens'
    $('result').value=output
    $('copy').disabled=false
-   stop(Math.floor(Math.abs(input-count)*1000/input)/10+'% '+(count>input?'more':'fewer')+' tokens · '+ms.toFixed(2)+' ms cleaning')
+   $('baseline').value=baseline
+   $('reference').textContent='Benchmark baseline · '+baseCount+' tokens without scripts or styles · '+change(baseCount,count)+' in output'
+   stop(change(input,count)+' vs pasted source · '+ms.toFixed(2)+' ms cleaning')
   }
   worker.postMessage({html,mode:$('mode').value})
  },200)

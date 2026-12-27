@@ -5,12 +5,16 @@
 <main><section><div><small>01 / PLAYGROUND</small><h1>Less HTML. More context.</h1>
 <p>Paste HTML to clean it locally. Your input stays in this tab.</p></div><img class=plant src="plant.png" alt=""></section>
 <nav><button id=pricing>Pricing</button><button id=table>Table</button><button id=clear>Clear</button>
-<select id=mode aria-label="Output format"><option value=hybrid>Hybrid</option><option value=html>HTML</option><option value=rules>Rules only</option></select></nav>
+<select id=mode aria-label="Output format"><option value=hybrid>Hybrid</option><option value=html>Clean HTML</option><option value=rules>Rules only</option></select></nav>
+<p id=hint></p>
 <div class=grid>
 <article><label for=source>Source HTML <b id=before></b></label><textarea spellcheck=false id=source placeholder="Paste HTML here…"></textarea></article>
 <article><label for=result>Clean output <b id=after></b><button id=copy>Copy</button></label><textarea readonly id=result></textarea></article>
 </div>
 <footer><output id=status aria-live=polite>Loading cleaner…</output><span>cl100k_base · CPU · no inference</span></footer>
+<details><summary id=reference>Benchmark baseline</summary>
+<p>For comparison, the benchmark parses the original HTML, removes scripts and styles, then serializes the document. Parsing can add implied html, head, body and tbody tags. The cleaner always receives the original source.</p>
+<textarea id=baseline aria-label="Benchmark baseline HTML" readonly></textarea></details>
 <section><div><small>02 / BENCHMARK</small><h2>What survives the cut?</h2><p>132 sites · Qwen2.5 7B · <a href="https://github.com/chanatunbuilds/siftleaf#benchmarks">Methods and limitations ↗</a></p></div></section>
 <img class=chart src="benchmark.png" alt="Hybrid retained 396 of 396 labeled strings, extracted 242 of 264 exact fields and took 6.10 s median to parsed JSON on an RTX 3050 Laptop GPU.">
 <footer>Research release · Treat output as untrusted. <a href="licenses.txt">Third-party licenses</a></footer></main><script src="app.js"></script></html>
