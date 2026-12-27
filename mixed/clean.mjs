@@ -1,3 +1,4 @@
+import {table,shorter} from './compact.mjs'
 import {hybrid} from '../binding/hybrid.mjs'
 import {link} from './link.mjs'
 import {list} from './list.mjs'
@@ -6,6 +7,7 @@ import {list} from './list.mjs'
 export function clean(html,{url,links=true,lists=true,blocks=true,headings=true}={},extra={}){
  let base=url
  const policy={
+  table,shorter,
   ...extra,
   start(href){
    try{base=href?new URL(href,url):new URL(url)}catch{base=undefined}

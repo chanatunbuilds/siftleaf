@@ -1,7 +1,7 @@
 const inline=new Set('a abbr b bdi bdo cite code data del dfn em i img ins kbd mark q s samp small span strong sub sup time u var wbr'.split(' '))
 const blockStart=/^(?:[-+*](?:\s|$)|\d{1,9}[.)](?:\s|$)|#{1,6}(?:\s|$)|[>|]|```|~~~|=+$|([-*_])(?:\s*\1){2,}$)/
 
-const plain=node=>Object.keys(node.attribs).length===0
+const plain=node=>Object.keys(node.attribs).every(k=>k==='class'||k==='style'||k.startsWith('data-'))
 const blank=node=>node.type==='comment'||node.type==='text'&&!node.data.trim()
 const inlineOnly=node=>(node.children??[]).every(child=>
   child.type==='text'||child.type==='comment'||inline.has(child.name)&&inlineOnly(child))

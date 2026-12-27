@@ -31,7 +31,8 @@
     "reward/model.bin",
     "mixed/clean.mjs",
     "mixed/list.mjs",
-    "mixed/link.mjs"
+    "mixed/link.mjs",
+    "mixed/compact.mjs"
   ],
   "devDependencies": {
     "@fontsource-variable/geist": "^6.0.1",

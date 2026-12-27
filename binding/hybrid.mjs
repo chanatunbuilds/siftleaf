@@ -83,7 +83,11 @@ export function hybrid(html,stats={},policy){
     if(child.name==='li'&&part.startsWith('<li>')&&part.endsWith('</li>'))items.push(part.slice(4,-5))
    }
    const block=policy.list(e,items)
-   if(block)return '\n'+block.trimEnd()+'\n'
+   if(block){
+    const candidate='\n'+block.trimEnd()+'\n'
+    if(!policy.shorter||!Object.keys(e.attribs).length&&!e.children.some(c=>c.attribs&&Object.keys(c.attribs).length))return candidate
+    return policy.shorter(candidate,'<'+tag+'>'+body+'</'+tag+'>')
+   }
   }else if(policy?.join&&!literal&&e.children.some(c=>/^(p|li|td|th|tr|dt|dd|option)$/.test(c.name)))body=policy.join(tag,e.children,child=>visit(child,false,fixed,chromeScope))
   else for(const child of e.children)body+=visit(child,literal,fixed,chromeScope)
   if(!attrs&&/^(html|head|body|span|font)$/.test(tag))return body
@@ -112,6 +116,15 @@ export function hybrid(html,stats={},policy){
    if(block!=null)return block
   }
   const output='<'+tag+attrs+'>'+body+'</'+tag+'>'
+  if(policy?.table&&tag==='table'&&!attrs&&!protectedParent&&!pre){
+   const md=policy.table(body)
+   if(md)return policy.shorter(md,output)
+   // A single implicit row group adds no boundaries.
+   if(/^<tbody>/.test(body.trim())&&body.trim().endsWith('</tbody>')&&body.split('<tbody').length===2)
+    return '<table>'+body.trim().slice(7,-8)+'</table>'
+  }
+  if(policy?.shorter&&tag==='div'&&!attrs&&!pre&&!fixed&&e.parent?.name==='body'&&
+     e.parent.children.filter(n=>n.type==='tag').length===1&&body.includes('\n'))return body
   if(tag==='nav'&&!fixed&&!attrs&&!$(e).parents('main,article,section,nav,li').length){
    appendix.push(output)
    return ''
