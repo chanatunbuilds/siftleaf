@@ -1,0 +1,72 @@
+[
+  {
+    "html": "<table><tr><th id=\"r\">Region</th><th id=\"q\">Q3 sales</th></tr><tr><th id=\"n\" headers=\"r\">North</th><td headers=\"n q\">412</td></tr></table>",
+    "required": [
+      "id=\"r\"",
+      "id=\"q\"",
+      "id=\"n\"",
+      "headers=\"r\"",
+      "headers=\"n q\"",
+      ">412</td>"
+    ]
+  },
+  {
+    "html": "<h2 id=\"ship\">Shipping address</h2><section aria-labelledby=\"ship\"><p>14 Larch Row</p></section>",
+    "required": [
+      "id=\"ship\"",
+      ">Shipping address</h2>",
+      "aria-labelledby=\"ship\"",
+      "14 Larch Row"
+    ]
+  },
+  {
+    "html": "<form><label for=\"seats\">Reserved seats</label><input id=\"seats\" type=\"number\" value=\"7\"></form>",
+    "required": [
+      "for=\"seats\"",
+      ">Reserved seats</label>",
+      "id=\"seats\"",
+      "value=\"7\""
+    ]
+  },
+  {
+    "html": "<article><h3>Kettle</h3><p>$35</p><article><h4>Spare lid</h4><p>$6</p></article></article><article><h3>Toaster</h3><p>$48</p></article>",
+    "required": [
+      "<article><h3>Kettle</h3><p>$35</p><article><h4>Spare lid</h4><p>$6</p></article></article>",
+      "<article><h3>Toaster</h3><p>$48</p></article>"
+    ]
+  },
+  {
+    "html": "<dl><dt>Voltage</dt><dd>230 V</dd><dt>Weight</dt><dd>1.2 kg</dd></dl>",
+    "required": [
+      "<dt>Voltage</dt><dd>230 V</dd>",
+      "<dt>Weight</dt><dd>1.2 kg</dd>"
+    ]
+  },
+  {
+    "html": "<p>Seeds sprout in four days.<sup><a href=\"#fn1\">1</a></sup></p><ol><li id=\"fn1\">Measured at 21 degrees.</li></ol>",
+    "required": [
+      "Seeds sprout in four days.",
+      "href=\"#fn1\"",
+      "id=\"fn1\"",
+      "Measured at 21 degrees."
+    ]
+  },
+  {
+    "html": "<div itemscope itemtype=\"https://schema.org/Book\"><span itemprop=\"name\">Tide Atlas</span> by <span itemprop=\"author\">R. Okafor</span></div>",
+    "required": [
+      "itemscope",
+      "itemtype=\"https://schema.org/Book\"",
+      "itemprop=\"name\"",
+      ">Tide Atlas</span>",
+      "itemprop=\"author\"",
+      ">R. Okafor</span>"
+    ]
+  },
+  {
+    "html": "<p>Doors open <time datetime=\"2027-03-14T18:30\">next Sunday evening</time>.</p>",
+    "required": [
+      "datetime=\"2027-03-14T18:30\"",
+      ">next Sunday evening</time>"
+    ]
+  }
+]

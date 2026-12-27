@@ -1,0 +1,36 @@
+{
+  "name": "siftleaf",
+  "version": "1.0.0",
+  "description": "Local HTML cleaner for LLM extraction. Turns web pages into compact Markdown and HTML while preserving tables, links, metadata, and context. Runs on CPU in Node.js.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "bench": "node bench.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "gpt-tokenizer": "^4.1.2"
+  },
+  "bin": {
+    "siftleaf": "cli.js"
+  },
+  "private": true,
+  "files": [
+    "index.js",
+    "cli.js",
+    "previous.mjs",
+    "select.js",
+    "pricing.js",
+    "rules.js",
+    "binding/hybrid.mjs",
+    "reward/features.mjs",
+    "reward/model.bin",
+    "mixed/clean.mjs",
+    "mixed/list.mjs",
+    "mixed/link.mjs"
+  ]
+}

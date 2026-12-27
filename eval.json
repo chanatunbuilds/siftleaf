@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://northstar.example/pricing",
+    "kind": "pricing",
+    "html": "<!doctype html><html><head><title>Plans | Northstar</title></head><body><header><a href='/'>Northstar</a><nav>Platform · Resources · Sign in</nav></header><main><h1>Simple plans for growing teams</h1><p>Start free, upgrade when you are ready.</p><section><h2>Trail</h2><p>$0 per month</p><ul><li>2 projects</li><li>1 GB storage</li><li>Community support</li></ul><a>Choose Trail</a></section><section><h2>Summit</h2><p>$24 per month</p><ul><li>Unlimited projects</li><li>100 GB storage</li><li>Priority email support</li></ul><a>Start Summit</a></section></main><footer>© 2025 Northstar · Privacy · Terms</footer></body></html>",
+    "fields": {"plan1":"Trail","price1":"$0","period1":"per month","features1":"2 projects; 1 GB storage; Community support","plan2":"Summit","price2":"$24","period2":"per month","features2":"Unlimited projects; 100 GB storage; Priority email support"}
+  },
+  {
+    "url": "https://mossandmortar.example/plans",
+    "kind": "pricing",
+    "html": "<!doctype html><html><head><title>Memberships — Moss & Mortar</title></head><body><header>Moss & Mortar <nav>Shop | Journal | Account</nav></header><main><h1>Choose your studio membership</h1><p>All memberships can be cancelled any time.</p><article><h2>Seed</h2><p>$12 billed monthly</p><ul><li>One clay kit each quarter</li><li>Access to the beginner video library</li><li>Member newsletter</li></ul><button>Join Seed</button></article><article><h2>Grove</h2><p>$39 billed monthly</p><ul><li>Two clay kits each quarter</li><li>Full video library access</li><li>Monthly live workshop</li></ul><button>Join Grove</button></article></main><footer>Questions? hello@mossandmortar.example</footer></body></html>",
+    "fields": {"plan1":"Seed","price1":"$12","period1":"billed monthly","features1":"One clay kit each quarter; Access to the beginner video library; Member newsletter","plan2":"Grove","price2":"$39","period2":"billed monthly","features2":"Two clay kits each quarter; Full video library access; Monthly live workshop"}
+  },
+  {
+    "url": "https://manual.orbitdesk.example/guides/invite-members",
+    "kind": "docs",
+    "html": "<!doctype html><html><head><title>Invite members | Orbitdesk Help</title></head><body><header>Orbitdesk Help <nav>Guides · API · Contact</nav></header><aside>Workspace setup / Members / Invite members</aside><main><h1>Invite members to a workspace</h1><p>Workspace owners can invite teammates by email.</p><ol><li>Open Settings from the workspace menu.</li><li>Select Members, then choose Invite member.</li><li>Enter an email address and select a role.</li><li>Click Send invitation. The link expires after 7 days.</li></ol><h2>Available roles</h2><p>Editor can change workspace content. Viewer can read content but cannot edit it.</p></main><footer>Was this guide helpful? Yes · No</footer></body></html>",
+    "fields": {"title":"Invite members to a workspace","audience":"Workspace owners","expiry":"7 days","editor_role":"Editor can change workspace content.","viewer_role":"Viewer can read content but cannot edit it."}
+  },
+  {
+    "url": "https://cuadernodecampo.example/articulos/huerto-de-balcon",
+    "kind": "article",
+    "html": "<!doctype html><html lang='es'><head><title>Un huerto pequeño en el balcón</title></head><body><header>Cuaderno de Campo <nav>Inicio · Plantas · Recetas</nav></header><main><article><p>Jardinería · 8 de mayo de 2025</p><h1>Un huerto pequeño en el balcón</h1><p>Un espacio reducido también puede producir hierbas frescas. La clave es observar cuántas horas de sol recibe cada rincón.</p><h2>Empieza con tres macetas</h2><p>La albahaca necesita al menos seis horas de luz directa. El perejil tolera mejor la sombra de la tarde. Usa recipientes con agujeros de drenaje y riega cuando la capa superior de tierra esté seca.</p><p>Por Lucía Ferrer · 4 minutos de lectura</p></article></main><footer>Suscríbete al boletín · Política de privacidad</footer></body></html>",
+    "fields": {"title":"Un huerto pequeño en el balcón","category":"Jardinería","date":"8 de mayo de 2025","sun_fact":"La albahaca necesita al menos seis horas de luz directa.","author":"Lucía Ferrer","reading_time":"4 minutos de lectura"}
+  },
+  {
+    "url": "https://fieldnotes.example/journal",
+    "kind": "listing",
+    "html": "<!doctype html><html><head><title>Field Notes Journal</title></head><body><header>Field Notes <nav>Journal · About · Subscribe</nav></header><main><h1>Recent stories</h1><article><p>DESIGN · 12 June 2025</p><h2><a href='/journal/quiet-signage'>The case for quiet signage</a></h2><p>How a small library made its wayfinding easier to read.</p><a>Read story</a></article><article><p>FOOD · 04 June 2025</p><h2><a href='/journal/late-peas'>A late sowing of peas</a></h2><p>Notes from a cool spring plot in the north garden.</p><a>Read story</a></article><article><p>PEOPLE · 28 May 2025</p><h2>Repairing the old footbridge</h2><p>Volunteers explain the timber choices behind the work.</p></article></main><footer>Older stories · Contact</footer></body></html>",
+    "fields": {"story1_title":"The case for quiet signage","story1_category":"DESIGN","story1_date":"12 June 2025","story1_summary":"How a small library made its wayfinding easier to read.","story2_title":"A late sowing of peas","story2_category":"FOOD","story2_date":"04 June 2025","story2_summary":"Notes from a cool spring plot in the north garden."}
+  },
+  {
+    "url": "https://kinfolktools.example/products/brass-pruner",
+    "kind": "product",
+    "html": "<!doctype html><html><head><title>Brass-handled Pruner | Kinfolk Tools</title></head><body><header>Kinfolk Tools <nav>Garden · Workshop · Cart (0)</nav></header><main><p>Garden / Hand tools</p><h1>Brass-handled Pruner</h1><p>$68.00</p><p>Small batch · In stock</p><p>A compact bypass pruner made for close, clean cuts on young stems.</p><ul><li>Drop-forged steel blades</li><li>Oiled ash handle</li><li>Replacement spring included</li></ul><label>Quantity <input value='1'></label><button>Add to cart</button><p>Ships from Portland in 2–3 business days.</p></main><footer>Care guide · Returns · Contact</footer></body></html>",
+    "fields": {"name":"Brass-handled Pruner","price":"$68.00","availability":"In stock","description":"A compact bypass pruner made for close, clean cuts on young stems.","material":"Oiled ash handle","shipping":"Ships from Portland in 2–3 business days."}
+  }
+]
