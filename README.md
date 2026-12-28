@@ -2,7 +2,7 @@
 
 # Siftleaf
 
-**Less HTML. More context.** Clean web pages locally before sending them to an LLM. Keep the header that explains a table cell, the plan that goes with a price, and the footnote that qualifies a claim.
+**Less HTML. More context.** Siftleaf is a local HTML cleaner for web scraping and LLM extraction. It converts HTML to compact Markdown, keeping HTML where structure matters. Keep the header that explains a table cell, the plan that goes with a price, and the footnote that qualifies a claim.
 
 ### [Try the live playground ↗](https://chanatunbuilds.github.io/siftleaf/) · [Install](#quick-start) · [Benchmarks](#benchmarks) · [API](#javascript-api)
 
@@ -16,10 +16,12 @@ The playground processes pasted HTML in your browser. Its timer measures cleanin
 
 ## Quick start
 
-Install directly from GitHub with Node.js 26 and npm.
+Install [Siftleaf from npm](https://www.npmjs.com/package/siftleaf) with Node.js 26.
 
 ```sh
-npm install github:chanatunbuilds/siftleaf
+npm install siftleaf
+
+# Try the CLI
 printf '%s' '<h2>Team</h2><p data-id="42">$29 per month</p><p hidden>Old price</p>' | npx siftleaf
 ```
 
@@ -37,6 +39,21 @@ console.log(clean(html))
 
 $29 per month
 ```
+
+### Web scraping with Node.js
+
+Use Siftleaf between fetching a page and passing its content to a model. It accepts HTML strings and never fetches a URL itself.
+
+```js
+import { clean } from 'siftleaf'
+
+const response = await fetch('https://example.org/')
+if (!response.ok) throw new Error(`HTTP ${response.status}`)
+const input = clean(await response.text(), { url: response.url })
+console.log(input)
+```
+
+For pages rendered by JavaScript, use `clean(await page.content(), { url: page.url() })` with an existing Playwright page after the data has loaded. Keep the URL alongside the result to resolve relative links.
 
 The **hybrid** default uses Markdown for simple blocks, flat text tables with a unique header row, and simple lists and keeps HTML when structure carries meaning. A table can still have `rowspan`, `colspan`, and explicit header references. A footnote can still point to its target. The downstream model decides which fields to extract.
 
