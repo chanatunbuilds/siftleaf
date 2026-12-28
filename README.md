@@ -40,6 +40,30 @@ console.log(clean(html))
 $29 per month
 ```
 
+### Python
+
+Install from GitHub with Python 3.10+ and Git. The Python package uses the same JavaScript engine. Its Node 24 wheel dependency downloads a runtime even if you have Node installed.
+
+```sh
+python -m pip install git+https://github.com/chanatunbuilds/siftleaf.git
+```
+
+```python
+from siftleaf import clean
+
+print(clean("<h2>Team</h2><p>$29 per month</p>"))
+```
+
+For multiple pages, use [Cleaner as a context manager](python/README.md) to avoid starting Node for each call. The timing results below cover the JavaScript pipeline.
+
+### Install the agent skill
+
+```sh
+npx skills add chanatunbuilds/siftleaf --skill siftleaf
+```
+
+Choose your agent and installation scope when prompted. The [skill](skills/siftleaf/SKILL.md) explains how to use Siftleaf with Node.js and Python. Install the library separately in your project.
+
 ### Web scraping with Node.js
 
 Use Siftleaf between fetching a page and passing its content to a model. It accepts HTML strings and never fetches a URL itself.

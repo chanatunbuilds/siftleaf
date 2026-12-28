@@ -1,0 +1,2 @@
+# Generated JS includes literal tokenizer whitespace. Preserve bytes on checkout.
+python/siftleaf/worker.mjs -text -diff linguist-generated=true

@@ -14,6 +14,21 @@
     <p>Siftleaf cleans HTML strings locally in Node.js. It does not fetch pages, run browser scripts, or call a model. Install it with <code>npm install siftleaf</code>. Each recipe keeps fetching and model calls explicit.</p>
     <p>Page HTML and cleaned output are untrusted input. Keep them separate from system instructions, validate extracted values, and never render them as trusted HTML. Limit input size when processing pages from the public web.</p>
 
+    <section id="python">
+      <h2>Python</h2>
+      <p>Install with Git and Python 3.10+. The package downloads a Node 24 runtime. Use one worker for your crawl.</p>
+      <pre><code>python -m pip install git+https://github.com/chanatunbuilds/siftleaf.git</code></pre>
+      <pre><code>from siftleaf import Cleaner
+
+with Cleaner() as cleaner:
+    for html in ["&lt;h2&gt;Team&lt;/h2&gt;", "&lt;p&gt;5 seats&lt;/p&gt;"]:
+        print(cleaner.clean(html))</code></pre>
+    </section>
+    <section id="skill">
+      <h2>Agent skill</h2>
+      <p>Review the <a href="https://github.com/chanatunbuilds/siftleaf/blob/main/skills/siftleaf/SKILL.md">instructions</a> before installation. Choose Codex or Claude Code in the installer. The skill supplies guidance. Install the library separately.</p>
+      <pre><code>npx skills add chanatunbuilds/siftleaf --skill siftleaf</code></pre>
+    </section>
     <section>
       <h2>Playwright</h2>
       <p>Playwright loads the page; Siftleaf cleans the rendered DOM snapshot in your Node.js process.</p>
