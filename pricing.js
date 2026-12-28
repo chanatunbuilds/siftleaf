@@ -1,4 +1,4 @@
-import {load} from 'cheerio'
+import {load} from './vendor/parser.js'
 import {encode} from 'gpt-tokenizer/encoding/cl100k_base'
 
 // Keep the source wording on both sides of an amount. Never infer a price

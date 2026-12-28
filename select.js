@@ -1,5 +1,5 @@
 import {priceWindows} from './pricing.js'
-import {load} from 'cheerio'
+import {load} from './vendor/parser.js'
 import {encode} from 'gpt-tokenizer/encoding/cl100k_base'
 import {clean} from './index.js'
 const count=s=>encode(s).length

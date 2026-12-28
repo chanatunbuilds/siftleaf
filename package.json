@@ -13,7 +13,6 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "cheerio": "^1.2.0",
     "gpt-tokenizer": "^4.1.2"
   },
   "bin": {
@@ -32,13 +31,22 @@
     "mixed/clean.mjs",
     "mixed/list.mjs",
     "mixed/link.mjs",
-    "mixed/compact.mjs"
+    "mixed/compact.mjs",
+    "vendor"
   ],
   "devDependencies": {
     "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/geist-mono": "^6.0.1",
+    "cheerio": "1.2.0",
+    "domhandler": "5.0.3",
+    "domutils-next": "npm:domutils@4.1.2",
     "esbuild": "^0.28.2"
   },
   "repository": "github:chanatunbuilds/siftleaf",
-  "homepage": "https://chanatunbuilds.github.io/siftleaf/"
+  "homepage": "https://chanatunbuilds.github.io/siftleaf/",
+  "overrides": {
+    "domutils": "file:./compat",
+    "css-what": "8.1.0",
+    "parse5": "8.1.1"
+  }
 }

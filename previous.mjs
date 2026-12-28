@@ -1,4 +1,4 @@
-import {load} from 'cheerio'
+import {load} from './vendor/parser.js'
 
 export function clean(html, {keep,lenient=false,classify} = {}) {
   const $ = load(html)

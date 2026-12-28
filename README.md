@@ -133,7 +133,7 @@ Siftleaf cannot see content loaded later by JavaScript or compute visibility fro
 
 ## Security and maintenance
 
-This is a research release with no guaranteed updates or security fixes. The locked HTML parsing dependencies have [known denial-of-service risks](https://github.com/advisories/GHSA-wp8c-jm64-5g84). For untrusted pages, limit input size and run cleaning in a separate process with memory and time limits. Review dependency advisories before deploying a service.
+This is a research release with no guaranteed updates or security fixes. The package includes a prebuilt HTML parser. Audit the full checkout including dev dependencies and rebuild after parser updates. For untrusted pages, limit input size and run cleaning in a separate process with memory and time limits. Review dependency advisories before deploying a service.
 
 ## Local benchmark
 
@@ -143,7 +143,7 @@ The cleaner includes the trained classifier weights and [feature definitions](re
 
 ## Playground development
 
-Run `npm ci` and `npm run build` to bundle the worker, fonts and third-party notices into [docs](docs). The worker uses the same cleaner and weights as the CLI. GitHub Pages serves that folder directly.
+Run `npm ci` and `npm run build` to bundle the worker, fonts and third-party notices into [docs](docs). The worker and CLI share the same [parser bundle](vendor/parser.js), cleaner and weights. The build pins patched parser dependencies and restores the selector adapter’s node predicates in [compat](compat/index.js). Bundling keeps those versions intact when a consuming project ignores dependency overrides. See [third-party notices](vendor/licenses.txt). GitHub Pages serves that folder directly.
 
 ## License
 

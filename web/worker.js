@@ -1,4 +1,4 @@
-import {load} from 'cheerio'
+import {load} from '../vendor/parser.js'
 import {clean} from '../index.js'
 import {encode as tokenize} from 'gpt-tokenizer/encoding/cl100k_base'
 const encode=text=>tokenize(text,{disallowedSpecial:new Set()})

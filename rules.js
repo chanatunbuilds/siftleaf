@@ -1,4 +1,4 @@
-import {load} from 'cheerio'
+import {load} from './vendor/parser.js'
 import {clean as previous} from './previous.mjs'
 
 // References are local to the full document. Keep literal URLs in excerpts.

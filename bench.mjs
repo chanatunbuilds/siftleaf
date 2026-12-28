@@ -1,4 +1,4 @@
-import { load } from 'cheerio'
+import { load } from './vendor/parser.js'
 import { encode } from 'gpt-tokenizer/encoding/cl100k_base'
 import { clean } from './index.js'
 import pages from './eval.json' with { type: 'json' }

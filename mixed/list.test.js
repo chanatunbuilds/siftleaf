@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {load} from 'cheerio'
+import {load} from '../vendor/parser.js'
 import {list} from './list.mjs'
 
 const raw=(html,selector='body>*')=>load(html)(selector).get(0)

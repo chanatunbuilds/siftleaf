@@ -1,5 +1,8 @@
 import {build} from 'esbuild'
 import {readFileSync,copyFileSync,writeFileSync,existsSync} from 'node:fs'
+// npm ignores a dependency's overrides. Ship the audited parser graph itself.
+const parser=await build({entryPoints:['web/parser.js'],outfile:'vendor/parser.js',
+ format:'esm',bundle:true,minify:true,metafile:true})
 const bytes=readFileSync('reward/model.bin')
 const weights=Array.from({length:16},(_,i)=>bytes.readInt8(i+4)*bytes.readFloatLE())
 const result=await build({entryPoints:['web/worker.js'],outfile:'docs/worker.js',bundle:true,minify:true,metafile:true,plugins:[{
@@ -9,14 +12,18 @@ const result=await build({entryPoints:['web/worker.js'],outfile:'docs/worker.js'
   }))
  }
 }]})
-const modules=new Set(Object.keys(result.metafile.inputs).filter(p=>p.startsWith('node_modules/')).map(p=>p.split('/')[1]))
+function directories(build){
+ return [...new Set(Object.keys(build.metafile.inputs).filter(p=>p.includes('node_modules/'))
+  .map(p=>p.match(/^.*node_modules\/[^/]+\//)[0]))].sort()
+}
 let notices=''
-for(const name of modules){
- const dir='node_modules/'+name+'/'
+for(const dir of [...directories(parser),null,...directories(result)]){
+ if(!dir){writeFileSync('vendor/licenses.txt',notices);continue}
+ const {name,version}=JSON.parse(readFileSync(dir+'package.json'))
  const file=['LICENSE','LICENSE.md','LICENSE.txt','LICENSE-MIT','LICENSE-MIT.txt'].find(f=>existsSync(dir+f))
  if(name==='boolbase'){notices+=readFileSync('web/boolbase.txt','utf8');continue}
  if(!file)throw Error(name)
- notices+=name+'\n'+readFileSync(dir+file,'utf8')+'\n'
+ notices+=name+' '+version+'\n'+readFileSync(dir+file,'utf8').replace(/[ \t]+$/gm,"").trimEnd()+'\n'
 }
 for(const name of ['geist','geist-mono']){
  const dir='node_modules/@fontsource-variable/'+name+'/'

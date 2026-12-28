@@ -1,4 +1,4 @@
-import {load} from 'cheerio'
+import {load} from '../vendor/parser.js'
 import fs from 'node:fs'
 import {features} from '../reward/features.mjs'
 const bytes=fs.readFileSync(new URL('../reward/model.bin',import.meta.url))

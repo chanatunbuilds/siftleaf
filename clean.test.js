@@ -19,7 +19,7 @@ test('compacts directories without stripping inline spacing or priced navigation
   assert.equal(clean('<h1> Title </h1> <aside>'+links+'</aside><p>A <b>B</b> C</p>'),'<h1>Title</h1><p>A <b>B</b> C</p>')
   assert.match(clean('<main>Plans</main><footer>'+links+'$29</footer>'),/\$29/)
 })
-import {load} from 'cheerio'
+import {load} from './vendor/parser.js'
 import {select} from './select.js'
 import {encode} from 'gpt-tokenizer/encoding/cl100k_base'
 test('long repeated links resolve once and preserve labels',()=>{
