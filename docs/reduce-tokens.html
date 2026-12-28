@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reduce HTML tokens for LLMs | Siftleaf</title>
+  <meta name="description" content="A practical guide to reducing HTML tokens before LLM extraction while preserving tables, labels, and relationships, with a runnable Node.js example.">
+  <link rel="stylesheet" href="guide.css">
+<link rel="canonical" href="https://chanatunbuilds.github.io/siftleaf/reduce-tokens.html"></head>
+<body>
+  <header><a href="./">Siftleaf</a></header>
+  <main>
+    <h1>Reduce HTML tokens for LLMs</h1>
+    <p>Web pages often contain navigation, scripts, styles, repeated layout, and markup that does not help an extraction task. Cleaning HTML before sending it to a model can shrink the input. The goal is to remove noise while keeping the facts and relationships the task needs.</p>
+
+    <h2>Clean after fetching</h2>
+    <p>Siftleaf takes an HTML string; it does not fetch URLs. Fetch with your crawler, then pass the response body and final URL to the cleaner. The URL lets Siftleaf resolve relative links.</p>
+    <pre><code>import { clean } from 'siftleaf'
+
+const response = await fetch('https://example.org/plans')
+if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+const html = await response.text()
+const input = clean(html, { url: response.url })
+console.log(input)</code></pre>
+    <p>Save this as <code>clean.mjs</code>, run <code>npm install siftleaf</code>, then run <code>node clean.mjs</code> with Node.js 26. For JavaScript-rendered pages, pass the loaded page's <code>page.content()</code> and <code>page.url()</code> from Playwright.</p>
+
+    <h2>Preserve useful context</h2>
+    <p>Siftleaf's default hybrid mode converts simple content to Markdown and keeps HTML where structure carries meaning. This can preserve table headers, merged cells, footnotes, labels, links, and metadata. Clean HTML mode keeps semantic HTML; rules mode uses the earlier rules-only cleaner.</p>
+    <p>A short output can still lose a fact or the association between a value and its label. Check representative pages and fields, not token count alone. In the release's 132-site panel, hybrid used 47.59% fewer tokens than script- and style-stripped HTML and retained 396/396 labeled strings. That panel favors smaller static sites; labels were AI-generated without independent human review, and the study data is not included in this checkout.</p>
+
+    <h2>Token budgets and excerpts</h2>
+    <p>When a full cleaned page is still too large, import <code>{ select }</code> from <code>siftleaf/select.js</code> for budgeted excerpts. For example, <code>select(html, { url, budget: 512, query: 'Pro storage' })</code> ranks blocks toward a query. Excerpts can omit facts, and the budget covers returned text only, not your prompt or the model's answer. <code>cl100k_base</code> counts may differ from your model's tokenizer.</p>
+
+    <h2>Handle page content safely</h2>
+    <p>Cleaning does not make page content trustworthy. Treat output as untrusted input, keep it separate from model instructions, and do not inject it into a live page. Siftleaf cannot see content loaded later by JavaScript or calculate visibility from external CSS; supply rendered HTML when needed.</p>
+
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="comparison.html">Compare Siftleaf, Readability, and Defuddle</a></li>
+      <li><a href="./">Open the Siftleaf playground</a></li>
+      <li><a href="tables.html">Table guide</a></li>
+      <li><a href="playwright.html">Playwright guide</a></li>
+    </ul>
+  </main>
+  <footer><p>Siftleaf · Local HTML cleaning for web scraping and LLM extraction</p></footer>
+</body>
+</html>

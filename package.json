@@ -1,14 +1,27 @@
 {
   "name": "siftleaf",
-  "version": "1.0.0",
-  "description": "Local HTML cleaner for LLM extraction. Turns web pages into compact Markdown and HTML while preserving tables, links, metadata, and context. Runs on CPU in Node.js.",
+  "version": "1.0.1",
+  "description": "Local HTML cleaner for web scraping and LLM extraction. Convert HTML to compact Markdown while preserving tables, links and metadata.",
   "main": "index.js",
   "scripts": {
     "test": "node --test",
     "bench": "node bench.mjs",
     "build": "node web/build.mjs"
   },
-  "keywords": [],
+  "keywords": [
+    "web-scraping",
+    "html-to-markdown",
+    "html-cleaner",
+    "llm",
+    "data-extraction",
+    "ai-agents",
+    "token-reduction",
+    "rag",
+    "web-crawler",
+    "nodejs",
+    "cheerio",
+    "readability"
+  ],
   "author": "",
   "license": "MIT",
   "type": "module",
@@ -32,7 +45,12 @@
     "mixed/list.mjs",
     "mixed/link.mjs",
     "mixed/compact.mjs",
-    "vendor"
+    "vendor",
+    "index.d.ts",
+    "select.d.ts",
+    "docs/examples.json",
+    "docs/llms.txt",
+    "skills/siftleaf/SKILL.md"
   ],
   "devDependencies": {
     "@fontsource-variable/geist": "^6.0.1",
@@ -42,11 +60,15 @@
     "domutils-next": "npm:domutils@4.1.2",
     "esbuild": "^0.28.2"
   },
-  "repository": "github:chanatunbuilds/siftleaf",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chanatunbuilds/siftleaf.git"
+  },
   "homepage": "https://chanatunbuilds.github.io/siftleaf/",
   "overrides": {
     "domutils": "file:./compat",
     "css-what": "8.1.0",
     "parse5": "8.1.1"
-  }
+  },
+  "types": "./index.d.ts"
 }

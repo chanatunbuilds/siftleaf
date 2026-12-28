@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convert HTML to Markdown without losing table structure | Siftleaf</title><meta name="description" content="A simple grid needs one header row and a consistent column count. A merged cell may apply to several rows. Siftleaf checks the structure before choosing a format.">
+<link rel="stylesheet" href="guide.css"><link rel="canonical" href="https://chanatunbuilds.github.io/siftleaf/tables.html"></head>
+<body><header><a href="./">Siftleaf</a></header>
+<main><h1>Convert HTML to Markdown without losing table structure</h1><p>A simple grid needs one header row and a consistent column count. A merged cell may apply to several rows. Siftleaf checks the structure before choosing a format.</p>
+<h2>Start with a flat table</h2><p>Install with <code>npm install siftleaf</code> and run this as an ES module.</p>
+<pre><code>import { clean } from 'siftleaf'
+
+const html = '&lt;table&gt;&lt;tr&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th&gt;Sales&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;North&lt;/td&gt;&lt;td&gt;$412&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;'
+console.log(clean(html))</code></pre>
+<p>The output keeps the value under its column heading.</p><pre><code>| Region | Sales |
+| --- | --- |
+| North | $412 |</code></pre>
+<h2>When to keep HTML</h2>
+<p>Imagine a region name spanning three product rows. A blank Markdown cell could mean either “same region” or “unknown”. Hybrid mode keeps HTML for spans, nested tables and explicit header references. It uses Markdown for eligible grids only when that saves tokens.</p>
+<p>For a downstream HTML parser, call <code>clean(html, { mode: 'html' })</code>. Verify which header each value belongs to before trusting an extraction.</p></main>
+<footer><a href="./">Try the playground</a> · <a href="integrations.html">Integration recipes</a> · <a href="comparison.html">Compare cleaners</a></footer></body></html>

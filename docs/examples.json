@@ -1,0 +1,44 @@
+[
+  {
+    "module": "siftleaf",
+    "fn": "clean",
+    "html": "<h2>Team</h2><p>$29 per month</p><script>track()</script>",
+    "options": {},
+    "output": "## Team\n\n$29 per month"
+  },
+  {
+    "module": "siftleaf",
+    "fn": "clean",
+    "html": "<table><tr><th>Region</th><th>Sales</th></tr><tr><td>North</td><td>$412</td></tr></table>",
+    "options": {},
+    "output": "| Region | Sales |\n| --- | --- |\n| North | $412 |"
+  },
+  {
+    "module": "siftleaf",
+    "fn": "clean",
+    "html": "<table><tr><th>Region</th><th>Sales</th></tr><tr><td>North</td><td>$412</td></tr></table>",
+    "options": {
+      "mode": "html"
+    },
+    "output": "<table><tbody>\n<tr><th>Region</th><th>Sales</th></tr>\n<tr><td>North</td><td>$412</td></tr></tbody></table>"
+  },
+  {
+    "module": "siftleaf",
+    "fn": "clean",
+    "html": "<a href=\"https://example.org/terms?utm_source=ad\">Terms</a>",
+    "options": {
+      "url": "https://example.org/"
+    },
+    "output": "[Terms](/terms)"
+  },
+  {
+    "module": "siftleaf/select.js",
+    "fn": "select",
+    "html": "<p>Shipping takes 3 days.</p>",
+    "options": {
+      "query": "shipping",
+      "budget": 128
+    },
+    "output": "Shipping takes 3 days."
+  }
+]

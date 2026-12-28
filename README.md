@@ -59,6 +59,18 @@ The **hybrid** default uses Markdown for simple blocks, flat text tables with a 
 
 **Comparing modes in the playground.** Clean HTML intentionally retains semantic tags. Hybrid can convert a simple grid to Markdown but keeps merged cells and explicit header references in HTML. The main percentage compares against your pasted source. Expand **Benchmark baseline** to inspect the parsed document after script and style removal. The parser can add document wrappers and implicit table bodies to fragments.
 
+## Guides for developers and agents
+
+Use Playwright to render the page, Siftleaf to clean it, and an LLM to extract the fields you need.
+
+- [Siftleaf vs. Readability vs. Defuddle](https://chanatunbuilds.github.io/siftleaf/comparison.html)
+- [Reduce HTML tokens for LLMs](https://chanatunbuilds.github.io/siftleaf/reduce-tokens.html)
+- [Convert HTML to Markdown without losing table structure](https://chanatunbuilds.github.io/siftleaf/tables.html)
+- [Clean Playwright output for AI agents](https://chanatunbuilds.github.io/siftleaf/playwright.html)
+- [Integration recipes](https://chanatunbuilds.github.io/siftleaf/integrations.html)
+
+TypeScript declarations ship with the package for both `siftleaf` and `siftleaf/select.js`. For agent integrations, see [llms.txt](https://chanatunbuilds.github.io/siftleaf/llms.txt), [tested JSON examples](https://chanatunbuilds.github.io/siftleaf/examples.json) and the [Siftleaf skill](https://github.com/chanatunbuilds/siftleaf/blob/main/skills/siftleaf/SKILL.md).
+
 ## Benchmarks
 
 ![Compression against exact extraction accuracy and paired end-to-end latency](docs/benchmark.png)

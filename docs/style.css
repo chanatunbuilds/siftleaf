@@ -14,3 +14,4 @@ button,select{background:var(--paper);color:inherit;border:1px solid var(--line)
 #install code{font:14px Mono,monospace}
 #install span{color:#a3e635;font-weight:600}
 #install:hover{border-color:#a3e635}
+.guides{line-height:1.9;padding-left:1.3rem}.guides li::marker{color:var(--muted)}

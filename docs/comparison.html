@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siftleaf vs Readability vs Defuddle | HTML cleaners</title>
+  <meta name="description" content="Compare Siftleaf, Mozilla Readability, and Defuddle for cleaning HTML for LLM extraction, including measured token counts and study limits.">
+  <link rel="stylesheet" href="guide.css">
+<link rel="canonical" href="https://chanatunbuilds.github.io/siftleaf/comparison.html"></head>
+<body>
+  <header><a href="./">Siftleaf</a></header>
+  <main>
+    <h1>Siftleaf vs Readability vs Defuddle</h1>
+    <p>These tools remove page clutter for downstream use. Readability and Defuddle focus on extracting readable article content. Siftleaf targets web scraping and LLM extraction, where tables, labels, metadata, and relationships can matter alongside prose.</p>
+
+    <h2>Measured comparison</h2>
+    <p>The release benchmark used the same 132-site panel and <code>cl100k_base</code> tokenizer for output size. Extraction scores came from Qwen2.5 7B Instruct on two fields per page.</p>
+    <table>
+      <caption>Results on the release's 132-site panel</caption>
+      <thead><tr><th scope="col">Pipeline</th><th scope="col">Output tokens</th><th scope="col">Labeled strings retained</th><th scope="col">Exact fields</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mozilla Readability</th><td>176,113</td><td>310/396</td><td>172/264</td></tr>
+        <tr><th scope="row">Defuddle</th><td>182,914</td><td>338/396</td><td>192/264</td></tr>
+        <tr><th scope="row">Siftleaf rules</th><td>229,395</td><td>382/396</td><td>237/264</td></tr>
+        <tr><th scope="row">Siftleaf HTML</th><td>277,453</td><td>396/396</td><td>239/264</td></tr>
+        <tr><th scope="row">Siftleaf hybrid</th><td>240,620</td><td>396/396</td><td>243/264</td></tr>
+      </tbody>
+    </table>
+    <p>Readability and Defuddle produced shorter outputs in this run. Siftleaf hybrid used 47.59% fewer tokens than script- and style-stripped source HTML and retained all 396 labeled strings. Presence of a labeled string does not prove that every fact survived or that a model will associate it correctly.</p>
+
+    <h2>How the approaches differ</h2>
+    <ul>
+      <li><strong>Readability:</strong> a focused choice for extracting the main readable article from a page.</li>
+      <li><strong>Defuddle:</strong> a readable-content extractor with structured page details; compare its output against the fields and relationships your task needs.</li>
+      <li><strong>Siftleaf:</strong> accepts HTML you already fetched, cleans locally, and offers hybrid Markdown plus HTML, clean HTML, and rules modes. It keeps structure when it carries meaning, including merged table cells and explicit header references.</li>
+    </ul>
+
+    <h2>Limits and choosing a tool</h2>
+    <p>The 115-site panel favors smaller static sites; 17 larger layouts include tables, lists, and repeated cards. Labels were AI-generated without independent human review, and panels were reused during development. Competitor extraction scores came from earlier runs on the same panel. The full study data and logs are not included in this release, so the 132-site study cannot be reproduced from this checkout alone.</p>
+    <p>Choose an article extractor when article text is the target. Try Siftleaf when your extraction depends on prices, tables, metadata, or other page context. Test on representative pages from your own workload before relying on any aggregate score.</p>
+
+    <h2>Keep learning</h2>
+    <ul>
+      <li><a href="reduce-tokens.html">Reduce HTML tokens for LLMs</a></li>
+      <li><a href="./">Open the Siftleaf playground</a></li>
+      <li><a href="tables.html">Table guide</a></li>
+      <li><a href="playwright.html">Playwright guide</a></li>
+    </ul>
+  </main>
+  <footer><p>Siftleaf · Local HTML cleaning for web scraping and LLM extraction</p></footer>
+</body>
+</html>

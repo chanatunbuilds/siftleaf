@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean Playwright output for AI agents | Siftleaf</title><meta name="description" content="Use Playwright to render a page, Siftleaf to clean it, and an LLM to extract the fields you need. Capture the page after the target values appear.">
+<link rel="stylesheet" href="guide.css"><link rel="canonical" href="https://chanatunbuilds.github.io/siftleaf/playwright.html"></head>
+<body><header><a href="./">Siftleaf</a></header>
+<main><h1>Clean Playwright output for AI agents</h1><p>Use Playwright to render a page, Siftleaf to clean it, and an LLM to extract the fields you need. Capture the page after the target values appear.</p>
+<h2>Capture rendered content</h2><pre><code>npm install playwright siftleaf
+npx playwright install chromium</code></pre>
+<p>Save as <code>extract.mjs</code> and run <code>node extract.mjs</code>. The example uses an in-memory page so you can try it without a website or API key.</p>
+<pre><code>import { chromium } from 'playwright'
+import { clean } from 'siftleaf'
+
+const browser = await chromium.launch()
+try {
+  const page = await browser.newPage()
+  await page.setContent('&lt;main&gt;&lt;/main&gt;')
+  await page.evaluate(() =&gt; {
+    document.querySelector('main').innerHTML =
+      '&lt;h2&gt;Team&lt;/h2&gt;&lt;p data-price&gt;$29 per month&lt;/p&gt;'
+  })
+  await page.locator('[data-price]').waitFor()
+  const input = clean(await page.content(), { url: page.url() })
+  console.log(input)
+} finally {
+  await browser.close()
+}</code></pre>
+<h2>Connect your crawler</h2><p>Replace the setContent and evaluate calls with <code>await page.goto(url)</code> for a page you may access. Choose a selector that signals the data has loaded. If the server already returns complete HTML, use fetch instead.</p>
+<h2>Pass the result to an extractor</h2><p>Keep the final URL alongside the cleaned text. Ask for plan, price and billing period separately and allow missing fields. Treat page content as untrusted data and verify results before acting on them. See the <a href="integrations.html">OpenAI and LangChain examples</a>.</p></main>
+<footer><a href="./">Try the playground</a> · <a href="integrations.html">Integration recipes</a> · <a href="comparison.html">Compare cleaners</a></footer></body></html>
