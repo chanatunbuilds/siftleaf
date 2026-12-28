@@ -8,7 +8,7 @@
 
 ![Node.js](https://img.shields.io/badge/Node.js-26-162a1c) ![License](https://img.shields.io/badge/license-MIT-a3e635) ![Runtime](https://img.shields.io/badge/CPU-local-a5b4fc)
 
-On 132 sites, Siftleaf used **47.18% fewer tokens** than script- and style-stripped HTML and retained **396/396 labeled strings**. A local Qwen run took **6.10 seconds median** from HTML to parsed JSON on an RTX 3050 Laptop GPU.
+On 132 sites, Siftleaf used **47.59% fewer tokens** than script- and style-stripped HTML and retained **396/396 labeled strings**. A local Qwen run took **6.18 seconds median** from HTML to parsed JSON on an RTX 3050 Laptop GPU.
 
 [![Pricing and table examples in the live playground, showing source, cleaned text and token counts side by side](docs/demo.gif)](https://chanatunbuilds.github.io/siftleaf/)
 
@@ -38,7 +38,9 @@ console.log(clean(html))
 $29 per month
 ```
 
-The **hybrid** default uses Markdown for simple blocks and keeps HTML when structure carries meaning. A table can still have `rowspan`, `colspan`, and explicit header references. A footnote can still point to its target. The downstream model decides which fields to extract.
+The **hybrid** default uses Markdown for simple blocks, flat text tables with a unique header row, and simple lists and keeps HTML when structure carries meaning. A table can still have `rowspan`, `colspan`, and explicit header references. A footnote can still point to its target. The downstream model decides which fields to extract.
+
+**Comparing modes in the playground.** Clean HTML intentionally retains semantic tags. Hybrid can convert a simple grid to Markdown but keeps merged cells and explicit header references in HTML. The main percentage compares against your pasted source. Expand **Benchmark baseline** to inspect the parsed document after script and style removal. The parser can add document wrappers and implicit table bodies to fragments.
 
 ## Benchmarks
 
@@ -48,18 +50,18 @@ The **hybrid** default uses Markdown for simple blocks and keeps HTML when struc
 
 | Siftleaf mode | Median | p95 | Exact fields |
 | --- | ---: | ---: | ---: |
-| HTML | 6,583.36 ms | 13,408.39 ms | 239/264 |
-| **Hybrid** | **6,101.64 ms** | **11,970.65 ms** | **242/264** |
+| Previous hybrid (`4b8380c`) | 6,194.09 ms | 11,922.49 ms | 242/264 |
+| **Current hybrid** | **6,188.38 ms** | **11,966.07 ms** | **243/264** |
 
-Hybrid finished first on **122 of 132 pages**. Each page ran once per mode in alternating order after warmup. Timing starts with HTML in memory and includes cleaning, prompt processing, generation and JSON parsing. It excludes fetching and model loading. Only these two modes were timed together.
+Mean latency went from 6,843.41 to 6,859.10 ms. This run shows no clear speed advantage. Current hybrid finished first on **66 of 132 pages**. The run resumed after 109 pairs with another warmup. Each page ran once per mode in alternating order after warmup. Timing starts with HTML in memory and includes cleaning, prompt processing, generation and JSON parsing. It excludes fetching and model loading. Only these two modes were timed together.
 
 RTX 3050 Laptop GPU · Qwen2.5 7B Instruct Q4_K_M · 18 GPU layers · 12,288-token context · batch 384 · greedy decoding. Chart seconds are truncated to two decimals.
 
 ### Token counts and extraction accuracy
 
-These are historical aggregate results. The source pages, per-site labels, extraction logs and original training records are excluded from this release. The full study cannot be reproduced from this checkout alone.
+The comparison reused cached answers for identical prompts and ran 60 changed prompts in full. Competitor extraction scores come from earlier runs on the same panel. The source pages, per-site labels, extraction logs and original training records are excluded from this release. The full study cannot be reproduced from this checkout alone.
 
-On **132 real sites**, the default used **47.18% fewer tokens** than HTML already stripped of scripts and styles. It retained **396 of 396 labeled strings**. That measures presence, so we also asked Qwen2.5 7B Instruct to extract two fields per page from each pipeline's full output.
+On **132 real sites**, the default used **47.59% fewer tokens** than HTML already stripped of scripts and styles. It retained **396 of 396 labeled strings**. That measures presence, so we also asked Qwen2.5 7B Instruct to extract two fields per page from each pipeline's full output.
 
 | Pipeline | Output tokens | Labeled strings | Exact fields | Fields with accepted variants |
 | --- | ---: | ---: | ---: | ---: |
@@ -68,7 +70,8 @@ On **132 real sites**, the default used **47.18% fewer tokens** than HTML alread
 | Defuddle | 182,914 | 338/396 | 192/264 | 193/264 |
 | Siftleaf rules | 229,395 | 382/396 | 237/264 | 239/264 |
 | Siftleaf HTML | 277,453 | 396/396 | 239/264 | 241/264 |
-| **Siftleaf hybrid** | **242,478** | **396/396** | **242/264** | **244/264** |
+| Previous hybrid | 242,478 | 396/396 | 242/264 | 244/264 |
+| **Siftleaf hybrid** | **240,620** | **396/396** | **243/264** | **245/264** |
 
 Readability and Defuddle produced shorter outputs. Siftleaf retained more of the checked facts on these pages. The tokenizer was `cl100k_base`. Exact scoring normalizes whitespace. The last column also allows predefined equivalents and limited punctuation differences.
 
