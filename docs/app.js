@@ -79,9 +79,9 @@ $('copy').onclick=async()=>{
 document.documentElement.classList.toggle('dark',matchMedia('(prefers-color-scheme: dark)').matches)
 $('theme').onclick=()=>document.documentElement.classList.toggle('dark')
 sample('pricing')
-$('install').onclick=async()=>{
- const code=$('install').querySelector('code')
- const label=$('install').querySelector('span')
+for(const button of document.querySelectorAll('.install button'))button.onclick=async()=>{
+ const code=button.querySelector('code')
+ const label=button.querySelector('span')
  try{
   await navigator.clipboard.writeText(code.textContent)
   label.textContent='Copied'

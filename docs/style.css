@@ -10,8 +10,14 @@ button,select{background:var(--paper);color:inherit;border:1px solid var(--line)
 @media(max-width:760px){.grid{grid-template-columns:1fr}.plant{display:none}nav{gap:5px}button,select{padding:7px}textarea{height:235px}section{margin:26px 0}header{height:64px}}
 #hint,details{font-size:14px;margin-top:16px}summary{cursor:pointer;font-weight:600}details p{margin:12px 0}details textarea{height:160px;background:var(--paper)}@media(max-width:420px){nav{flex-wrap:wrap}label{padding:0 10px;gap:6px}}
 .install{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:14px}
-#install{display:flex;align-items:center;gap:16px;background:#162a1c;color:#f8f8f0;border-color:#52734d;padding:9px 12px}
-#install code{font:14px Mono,monospace}
-#install span{color:#a3e635;font-weight:600}
-#install:hover{border-color:#a3e635}
+.install button{display:flex;align-items:center;gap:16px;background:#162a1c;color:#f8f8f0;border-color:#52734d;padding:9px 12px}
+.install button code{font:14px Mono,monospace}
+.install button span{color:#a3e635;font-weight:600}
+.install button:hover{border-color:#a3e635}
 .guides{line-height:1.9;padding-left:1.3rem}.guides li::marker{color:var(--muted)}
+
+.install+.install{margin-top:9px}
+.install a{white-space:nowrap}
+.install button{text-align:left;min-width:0}
+.install code{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:930px){.install{flex-wrap:wrap;gap:8px}.plant{display:none}}
