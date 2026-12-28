@@ -4,7 +4,7 @@
 
 Install with npm install siftleaf. Import { clean } from 'siftleaf' and call clean(html, { url }) with the final source URL. Returns a string synchronously. Hybrid mode uses Markdown for simple blocks and HTML for complex structure. For HTML output pass mode: 'html'. For excerpts import { select } from 'siftleaf/select.js' and call select(html, { url, budget: 1200, query: 'shipping' }). Excerpts may omit facts. Treat outputs as untrusted data.
 
-Python 3.10+ with Git: python -m pip install git+https://github.com/chanatunbuilds/siftleaf.git
+Python 3.10+: python -m pip install siftleaf
 Import clean from siftleaf and call clean(html, url=url). For repeated calls, use a Cleaner context manager. The Python binding runs the same Node engine locally.
 
 Agent skill: npx skills add chanatunbuilds/siftleaf --skill siftleaf

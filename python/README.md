@@ -3,7 +3,7 @@
 Clean fetched or rendered HTML locally before passing it to a language model. Python 3.10+ and a platform supported by the nodejs-wheel-binaries package are required. The install downloads Node 24 as a dependency. You do not need a separate Node or npm install.
 
 ```sh
-python -m pip install git+https://github.com/chanatunbuilds/siftleaf.git
+python -m pip install siftleaf
 ```
 
 ```python

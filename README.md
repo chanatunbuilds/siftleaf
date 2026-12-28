@@ -42,10 +42,10 @@ $29 per month
 
 ### Python
 
-Install from GitHub with Python 3.10+ and Git. The Python package uses the same JavaScript engine. Its Node 24 wheel dependency downloads a runtime even if you have Node installed.
+Install from [PyPI](https://pypi.org/project/siftleaf/) with Python 3.10+. The Python package uses the same JavaScript engine. Its Node 24 wheel dependency downloads a runtime even if you have Node installed.
 
 ```sh
-python -m pip install git+https://github.com/chanatunbuilds/siftleaf.git
+python -m pip install siftleaf
 ```
 
 ```python
