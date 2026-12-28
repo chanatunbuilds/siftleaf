@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "siftleaf"
+version = "1.0.1"
+description = "Local HTML to Markdown and compact HTML for web scraping and LLM extraction"
+readme = "python/README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["nodejs-wheel-binaries>=24.19,<25"]
+keywords = ["web scraping", "html to markdown", "llm", "data extraction"]
+
+[project.urls]
+Homepage = "https://chanatunbuilds.github.io/siftleaf/"
+Repository = "https://github.com/chanatunbuilds/siftleaf"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/siftleaf"]
+
+[tool.hatch.build.targets.sdist]
+include = ["python/siftleaf", "python/README.md", "LICENSE", "pyproject.toml"]

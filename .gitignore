@@ -3,3 +3,8 @@ node_modules/
 *.gguf
 .bench/
 real-cache/
+
+.venv/
+dist/
+__pycache__/
+*.pyc
