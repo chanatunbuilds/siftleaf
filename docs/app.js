@@ -58,12 +58,23 @@ function update(){
    $('copy').disabled=false
    $('baseline').value=baseline
    $('reference').textContent='Benchmark baseline · '+baseCount+' tokens without scripts or styles · '+change(baseCount,count)+' in output'
-   stop(change(input,count)+' vs pasted source · '+ms.toFixed(2)+' ms cleaning')
+   stop(change(input,count)+' vs source · '+ms.toFixed(2)+' ms cleaning')
   }
-  worker.postMessage({html,mode:$('mode').value})
+  worker.postMessage({html,url:sourceUrl,mode:$('mode').value})
  },200)
 }
+let pending,sourceUrl
+const help=$('notice').textContent
+function cancelFetch(){
+ pending?.abort()
+ pending=null
+ $('compare').textContent='Compare URL'
+}
 function sample(key){
+ cancelFetch()
+ sourceUrl=undefined
+ $('notice').textContent=help
+ if(key)$('address').value=''
  for(const name in examples)$(name).classList.toggle('active',key===name)
  if(key)$('source').value=examples[key]||''
  update()
@@ -93,4 +104,61 @@ for(const button of document.querySelectorAll('.install button'))button.onclick=
   label.textContent='Selected'
  }
  setTimeout(()=>label.textContent='Copy',1500)
+}
+$('address').oninput=()=>{
+ cancelFetch()
+ $('notice').textContent=sourceUrl?'Showing '+sourceUrl:help
+}
+$('fetchPage').onsubmit=async event=>{
+ event.preventDefault()
+ if(pending){
+  cancelFetch()
+  $('notice').textContent='Cancelled. Source unchanged.'
+  return
+ }
+ const raw=$('address').value.trim()
+ let url
+ try{
+  url=new URL(raw.includes('://')?raw:'https://'+raw)
+  if(url.protocol!=='https:'||url.username||url.password)throw Error()
+ }catch{
+  $('notice').textContent='Enter an HTTPS URL without credentials.'
+  return
+ }
+ const request=pending=new AbortController()
+ const timeout=setTimeout(()=>request.abort(),15000)
+ $('compare').textContent='Cancel'
+ $('notice').textContent='Fetching HTML…'
+ let problem
+ try{
+  const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal})
+  const type=response.headers.get('content-type')||''
+  if(!response.ok)problem='HTTP '+response.status+'.'
+  else if(!/^(text\/html|application\/xhtml\+xml)\b/i.test(type))problem='Expected an HTML page.'
+  if(problem)throw Error()
+  const decoder=new TextDecoder(type.match(/charset=["']?([^;"'\s]+)/i)?.[1]||'utf-8')
+  let html=''
+  for await(const chunk of response.body){
+   html+=decoder.decode(chunk,{stream:true})
+   if(html.length>500000){
+    problem='Page exceeds 500,000 characters.'
+    throw Error()
+   }
+  }
+  html+=decoder.decode()
+  if(!html.trim())throw Error()
+  if(pending!==request)return
+  sourceUrl=response.url
+  $('source').value=html
+  for(const key in examples)$(key).classList.remove('active')
+  $('notice').textContent='Showing '+sourceUrl+' · Server HTML only. Page scripts did not run.'
+  update()
+ }catch{
+  if(pending!==request)return
+  $('notice').textContent=(problem||(request.signal.aborted?'Request timed out.':'Could not fetch this page. The site may block cross-origin requests.'))+' Source unchanged. Paste HTML below.'
+ }finally{
+  clearTimeout(timeout)
+  request.abort()
+  if(pending===request)cancelFetch()
+ }
 }

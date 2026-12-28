@@ -12,7 +12,7 @@ On 132 sites, Siftleaf used **47.59% fewer tokens** than script- and style-strip
 
 [![Pricing and table examples in the live playground, showing source, cleaned text and token counts side by side](docs/demo.gif)](https://chanatunbuilds.github.io/siftleaf/)
 
-The playground processes pasted HTML in your browser. Its timer measures cleaning only. The Node.js library runs on CPU without a browser, API key, GPU or model download.
+Enter a public HTTPS URL or paste HTML in the playground. URL mode fetches the server response directly without cookies or a proxy. Sites must allow cross-origin reads (CORS). For blocked or JavaScript-rendered pages, paste the HTML or use the [Playwright recipe](https://chanatunbuilds.github.io/siftleaf/playwright.html). Pasted HTML stays in your browser. Its timer measures cleaning only. The Node.js library runs on CPU without a browser, API key, GPU or model download.
 
 ## Quick start
 
@@ -81,7 +81,7 @@ For pages rendered by JavaScript, use `clean(await page.content(), { url: page.u
 
 The **hybrid** default uses Markdown for simple blocks, flat text tables with a unique header row, and simple lists and keeps HTML when structure carries meaning. A table can still have `rowspan`, `colspan`, and explicit header references. A footnote can still point to its target. The downstream model decides which fields to extract.
 
-**Comparing modes in the playground.** Clean HTML intentionally retains semantic tags. Hybrid can convert a simple grid to Markdown but keeps merged cells and explicit header references in HTML. The main percentage compares against your pasted source. Expand **Benchmark baseline** to inspect the parsed document after script and style removal. The parser can add document wrappers and implicit table bodies to fragments.
+**Comparing modes in the playground.** Clean HTML intentionally retains semantic tags. Hybrid can convert a simple grid to Markdown but keeps merged cells and explicit header references in HTML. The main percentage compares against the original source. Expand **Benchmark baseline** to inspect the parsed document after script and style removal. The parser can add document wrappers and implicit table bodies to fragments.
 
 ## Guides for developers and agents
 
