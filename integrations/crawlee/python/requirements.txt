@@ -1,0 +1,2 @@
+crawlee[beautifulsoup]==1.11.9
+siftleaf==1.0.1
