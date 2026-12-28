@@ -25,3 +25,4 @@ button,select{background:var(--paper);color:inherit;border:1px solid var(--line)
 #address{min-width:0;flex:1 1 190px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font:16px Geist,sans-serif}
 #compare{background:var(--lime);color:#162a1c}
 #notice{font-size:14px;margin:8px 0 20px;overflow-wrap:anywhere}
+#retry[hidden]{display:none}

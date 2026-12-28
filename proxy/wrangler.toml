@@ -1,0 +1,10 @@
+name = "siftleaf-fetch"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "847219"
+simple = { limit = 10, period = 60 }

@@ -64,10 +64,13 @@ function update(){
  },200)
 }
 let pending,sourceUrl
+// Enable only after deploying the public Worker.
+const endpoint=''
 const help=$('notice').textContent
 function cancelFetch(){
  pending?.abort()
  pending=null
+ $('retry').hidden=true
  $('compare').textContent='Compare URL'
 }
 function sample(key){
@@ -109,13 +112,18 @@ $('address').oninput=()=>{
  cancelFetch()
  $('notice').textContent=sourceUrl?'Showing '+sourceUrl:help
 }
-$('fetchPage').onsubmit=async event=>{
+$('retry').onclick=()=>compare(true)
+$('fetchPage').onsubmit=event=>{
  event.preventDefault()
+ return compare(false)
+}
+async function compare(relay){
  if(pending){
   cancelFetch()
   $('notice').textContent='Cancelled. Source unchanged.'
   return
  }
+ $('retry').hidden=true
  const raw=$('address').value.trim()
  let url
  try{
@@ -125,18 +133,24 @@ $('fetchPage').onsubmit=async event=>{
   $('notice').textContent='Enter an HTTPS URL without credentials.'
   return
  }
+ url.hash=''
  const request=pending=new AbortController()
  const timeout=setTimeout(()=>request.abort(),15000)
  $('compare').textContent='Cancel'
  $('notice').textContent='Fetching HTML…'
  let problem
  try{
-  const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal})
+  const options=relay?{method:'POST',body:url.href}:{}
+  const response=await fetch(relay?endpoint:url,{...options,credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal})
   const type=response.headers.get('content-type')||''
-  if(!response.ok)problem='HTTP '+response.status+'.'
-  else if(!/^(text\/html|application\/xhtml\+xml)\b/i.test(type))problem='Expected an HTML page.'
+  if(!response.ok)problem=(relay&&({
+   400:'Use a public HTTPS domain on port 443.',413:'Page exceeds 2 MB.',
+   415:'Expected an HTML page.',429:'Too many requests. Try again in a minute.',
+   502:'The site did not return a usable page.',504:'The site timed out.'
+  })[response.status])||'HTTP '+response.status+'.'
+  else if(!relay&&!/^(text\/html|application\/xhtml\+xml)\b/i.test(type))problem='Expected an HTML page.'
   if(problem)throw Error()
-  const decoder=new TextDecoder(type.match(/charset=["']?([^;"'\s]+)/i)?.[1]||'utf-8')
+  const decoder=new TextDecoder(relay?response.headers.get('x-source-charset'):type.match(/charset=["']?([^;"'\s]+)/i)?.[1]||'utf-8')
   let html=''
   for await(const chunk of response.body){
    html+=decoder.decode(chunk,{stream:true})
@@ -148,17 +162,22 @@ $('fetchPage').onsubmit=async event=>{
   html+=decoder.decode()
   if(!html.trim())throw Error()
   if(pending!==request)return
-  sourceUrl=response.url
+  sourceUrl=relay?response.headers.get('x-source-url'):response.url
   $('source').value=html
   for(const key in examples)$(key).classList.remove('active')
   $('notice').textContent='Showing '+sourceUrl+' · Server HTML only. Page scripts did not run.'
   update()
  }catch{
   if(pending!==request)return
-  $('notice').textContent=(problem||(request.signal.aborted?'Request timed out.':'Could not fetch this page. The site may block cross-origin requests.'))+' Source unchanged. Paste HTML below.'
+  if(endpoint&&!relay&&!problem&&!request.signal.aborted){
+   $('retry').hidden=false
+   $('notice').textContent='Direct fetch failed. Retry sends the URL, including its query, to Siftleaf on Cloudflare. Use public URLs only. Pasted HTML stays local.'
+   return
+  }
+  $('notice').textContent=(problem||(request.signal.aborted?'Request timed out.':'Could not fetch this page.'))+' Source unchanged. Paste HTML below.'
  }finally{
   clearTimeout(timeout)
   request.abort()
-  if(pending===request)cancelFetch()
+  if(pending===request){pending=null; $("compare").textContent="Compare URL"}
  }
 }
