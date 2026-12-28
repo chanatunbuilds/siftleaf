@@ -91,6 +91,9 @@ Use Playwright to render the page, Siftleaf to clean it, and an LLM to extract t
 - [Reduce HTML tokens for LLMs](https://chanatunbuilds.github.io/siftleaf/reduce-tokens.html)
 - [Convert HTML to Markdown without losing table structure](https://chanatunbuilds.github.io/siftleaf/tables.html)
 - [Clean Playwright output for AI agents](https://chanatunbuilds.github.io/siftleaf/playwright.html)
+- [Crawlee request handlers for JavaScript and Python](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/crawlee)
+- [LangChain document transformer](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/langchain)
+- [Scrapy item pipeline](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/scrapy)
 - [Integration recipes](https://chanatunbuilds.github.io/siftleaf/integrations.html)
 
 TypeScript declarations ship with the package for both `siftleaf` and `siftleaf/select.js`. For agent integrations, see [llms.txt](https://chanatunbuilds.github.io/siftleaf/llms.txt), [tested JSON examples](https://chanatunbuilds.github.io/siftleaf/examples.json) and the [Siftleaf skill](https://github.com/chanatunbuilds/siftleaf/blob/main/skills/siftleaf/SKILL.md).
