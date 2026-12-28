@@ -39,7 +39,12 @@ with Cleaner() as cleaner:
       <pre><code>npx skills add chanatunbuilds/siftleaf --skill siftleaf</code></pre>
     </section>
     <section>
+      <h2>Firecrawl</h2>
+      <p>Request <code>rawHtml</code> to preserve access to the original markup. See the <a href="firecrawl.html">Firecrawl v2 example</a> for the request and response handling.</p>
+    </section>
+    <section>
       <h2>Playwright</h2>
+      <p><a href="playwright.html">Try a rendered fixture</a> or adapt the selector below to wait for your target data.</p>
       <p>Playwright loads the page; Siftleaf cleans the rendered DOM snapshot in your Node.js process.</p>
       <pre><code>import { chromium } from 'playwright'
 import { clean } from 'siftleaf'
@@ -48,6 +53,7 @@ const browser = await chromium.launch()
 try {
   const page = await browser.newPage()
   await page.goto('https://example.com/', { waitUntil: 'domcontentloaded' })
+  await page.locator('h1').waitFor()
   const input = clean(await page.content(), { url: page.url() })
   console.log(input)
 } finally {

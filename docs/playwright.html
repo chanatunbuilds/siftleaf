@@ -25,5 +25,8 @@ try {
   await browser.close()
 }</code></pre>
 <h2>Connect your crawler</h2><p>Replace the setContent and evaluate calls with <code>await page.goto(url)</code> for a page you may access. Choose a selector that signals the data has loaded. If the server already returns complete HTML, use fetch instead.</p>
+<h2>Wait for the value, not just the container</h2>
+<p>For an existing page with an empty price placeholder, use <code>await page.locator('[data-price]').filter({ hasText: /[0-9]/ }).first().waitFor()</code> before taking the snapshot. For a full listing, wait for the app’s completion signal or finish pagination first. The snapshot only includes rows currently in the DOM.</p>
+<p>Already fetching pages through Firecrawl? Use <a href="firecrawl.html">the rawHtml recipe</a> to skip a second browser load.</p>
 <h2>Pass the result to an extractor</h2><p>Keep the final URL alongside the cleaned text. Ask for plan, price and billing period separately and allow missing fields. Treat page content as untrusted data and verify results before acting on them. See the <a href="integrations.html">OpenAI and LangChain examples</a>.</p></main>
 <footer><a href="./">Try the playground</a> · <a href="integrations.html">Integration recipes</a> · <a href="comparison.html">Compare cleaners</a></footer></body></html>

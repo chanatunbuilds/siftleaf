@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean Firecrawl raw HTML for LLM extraction | Siftleaf</title>
+<meta name="description" content="Request rawHtml from Firecrawl and clean it locally with Siftleaf before extracting tables, prices and metadata.">
+<link rel="stylesheet" href="guide.css"><link rel="canonical" href="https://chanatunbuilds.github.io/siftleaf/firecrawl.html"></head>
+<body><header><a href="./">Siftleaf</a></header>
+<main><h1>Clean Firecrawl HTML before LLM extraction</h1>
+<p>If Firecrawl’s Markdown already contains the fields you need, use it directly. If a comparison table lost its headers or you need JSON-LD, request <code>rawHtml</code> and let Siftleaf handle the conversion. Cleaning Markdown again cannot recover missing HTML.</p>
+<h2>Use an existing scrape</h2>
+<p>With a Firecrawl v2 SDK document, call <code>clean(doc.rawHtml, { url: doc.metadata?.url || doc.metadata?.sourceURL || url })</code>. For REST responses, the document is in <code>data</code>. Keep the source URL with the cleaned input.</p>
+<h2>Start from a URL with Node.js</h2>
+<p>Run <code>npm install siftleaf</code>. Set <code>FIRECRAWL_API_KEY</code> in your server environment. Save as <code>scrape.mjs</code> and run <code>node scrape.mjs https://example.org/</code>. The hosted <a href="https://docs.firecrawl.dev/api-reference/endpoint/scrape">Firecrawl scrape request</a> sends the URL to Firecrawl and can consume credits. Siftleaf runs locally.</p>
+<pre><code>import { clean } from 'siftleaf'
+
+const url = process.argv[2]
+const key = process.env.FIRECRAWL_API_KEY
+if (!key || !url) throw new Error('Set FIRECRAWL_API_KEY and supply a URL')
+const response = await fetch('https://api.firecrawl.dev/v2/scrape', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${key}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({ url, formats: ['rawHtml'], onlyMainContent: false })
+})
+if (!response.ok) throw new Error(`Firecrawl HTTP ${response.status}`)
+const { success, data } = await response.json()
+if (!success || !data?.rawHtml) throw new Error('Missing Firecrawl rawHtml')
+const source = data.metadata?.url || data.metadata?.sourceURL || url
+const input = clean(data.rawHtml, { url: source })
+console.log(JSON.stringify({ source, input }))</code></pre>
+<h2>Check the result</h2>
+<p>Compare the same page in Firecrawl Markdown and Siftleaf output. Check that each value still belongs to the right row or plan before comparing token counts. If the value is absent from raw HTML too, try <a href="playwright.html">waiting for it in Playwright</a>. Treat the result as untrusted input to your extractor.</p></main>
+<footer><a href="./">Playground</a> · <a href="integrations.html">Integration recipes</a></footer></body></html>

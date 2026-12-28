@@ -85,7 +85,9 @@ The **hybrid** default uses Markdown for simple blocks, flat text tables with a 
 
 ## Guides for developers and agents
 
-Use Playwright to render the page, Siftleaf to clean it, and an LLM to extract the fields you need.
+Already using [Firecrawl](https://chanatunbuilds.github.io/siftleaf/firecrawl.html)? Request `formats: ['rawHtml']` and pass the returned HTML to Siftleaf when you need table structure or metadata. If Firecrawl Markdown already works, keep using it.
+
+With [Playwright](https://chanatunbuilds.github.io/siftleaf/playwright.html), wait for the target value to appear before cleaning the rendered page. Both workflows produce input for your extractor.
 
 - [Siftleaf vs. Readability vs. Defuddle](https://chanatunbuilds.github.io/siftleaf/comparison.html)
 - [Reduce HTML tokens for LLMs](https://chanatunbuilds.github.io/siftleaf/reduce-tokens.html)
