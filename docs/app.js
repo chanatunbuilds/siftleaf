@@ -24,8 +24,8 @@ function change(input,count){
 }
 function update(){
  $('hint').textContent={
-  hybrid:'Hybrid converts simple tables and lists to Markdown and keeps complex relationships in HTML.',
-  html:'Clean HTML removes clutter while keeping semantic tags, including headings, tables and lists.',
+  hybrid:'Hybrid converts simple headings, tables and lists to Markdown, flattens redundant layout wrappers, and filters browser metadata and obvious utility controls. Complex relationships stay in HTML.',
+  html:'Clean HTML filters browser metadata and obvious utility controls while keeping semantic tags, including headings, tables and lists.',
   rules:'Rules only uses the original HTML cleaner without the classifier.'
  }[$('mode').value]
  $('baseline').value=''
