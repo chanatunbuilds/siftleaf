@@ -39,6 +39,7 @@
     "pricing.js",
     "rules.js",
     "binding/hybrid.mjs",
+    "binding/filter.mjs",
     "reward/features.mjs",
     "reward/model.bin",
     "mixed/clean.mjs",

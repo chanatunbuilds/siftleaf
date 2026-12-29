@@ -1,3 +1,4 @@
+import {drop} from './filter.mjs'
 import {load} from '../vendor/parser.js'
 import fs from 'node:fs'
 import {features} from '../reward/features.mjs'
@@ -34,6 +35,7 @@ export function hybrid(html,stats={},policy){
   if(e.type==='text')return escape(pre?e.data:e.data.replace(/\s+/g,' '))
   const tag=e.name,a=e.attribs
   if(!a||!tag||/^(style|svg|template|iframe|canvas)$/.test(tag)||a.hidden!==undefined||a['aria-hidden']==='true'||/(?:^|;)\s*(display\s*:\s*none|visibility\s*:\s*hidden)/i.test(a.style||''))return ''
+  if((tag==='meta'||tag==='button'&&!protectedParent)&&!refs.has(a.id)&&!a.itemprop&&a.itemscope===undefined&&!a['aria-labelledby']&&drop(e))return ''
   if(tag==='script'){
    if(!/^application\/ld\+json\b/i.test(a.type||''))return ''
    let text=e.children[0]?.data||''
@@ -91,8 +93,23 @@ export function hybrid(html,stats={},policy){
   }else if(policy?.join&&!literal&&e.children.some(c=>/^(p|li|td|th|tr|dt|dd|option)$/.test(c.name)))body=policy.join(tag,e.children,child=>visit(child,false,fixed,chromeScope))
   else for(const child of e.children)body+=visit(child,literal,fixed,chromeScope)
   if(!attrs&&/^(html|head|body|span|font)$/.test(tag))return body
-  if(policy&&!literal&&!attrs&&tag==='div'&&/^\s*<(?:div|section|article|table|ul|ol|p|h[1-6])\b/.test(body)&&e.children.filter(c=>c.type==='tag'||c.type==='text'&&c.data.trim()).length===1)return body.trim()
-  if(!attrs&&tag==='div'&&(!body.trim()||e.children.length===1&&/^\s*<(?:div|p|ul|ol|section|article|h[1-6]|table)\b/.test(body)))return body
+  if(!fixed&&!pre&&!attrs){
+   if(/^(p|div|section|aside|header|footer|form|button|textarea|output|nav)$/.test(tag)&&!body.trim())return ''
+   if(tag==='div'&&/^\s*<(?:div|section|article|table|ul|ol|p|h[1-6]|dl|pre)\b/.test(body)&&
+      e.children.filter(c=>c.type==='tag'||c.type==='text'&&c.data.trim()).length===1)return body
+   if(policy&&/^(div|main|section|header|footer|form)$/.test(tag)&&
+      !/<(?:article|form|input|select|textarea|table|dl)\b/.test(body)&&
+      (body.includes('\n')||!body.includes('<')))return '\n'+body.trim()+'\n'
+   if(tag==='button'&&e.children[0]?.name==='code'){
+    const rest=e.children.slice(1).filter(c=>c.type!=='text'||c.data.trim())
+    const label=rest[0]
+    if(rest.length===1&&(label.type==='text'||label.name==='span'&&!label.attribs.id&&label.children.every(c=>c.type==='text'))&&
+       /^copy$/i.test($(label).text().trim())&&/copy\s*$/i.test(body))return body.replace(/\s*copy\s*$/i,'')+' '
+   }
+   if(tag==='output'&&/^loading(?:\.{3}|…)?$/i.test(body.trim()))return ''
+   if(tag==='div'&&e.children.every(c=>c.type==='text'?!c.data.trim():/^(div|p|section|article|h[1-6]|ul|ol|table|dl|pre)$/.test(c.name))&&
+      !e.children.some(c=>c.name==='div'&&!policy))return body
+  }
   if(!fixed&&/^(a|button|p|li|small|div)$/.test(tag)&&body.trim()&&
     (tag==='a'||tag==='button'||/<(?:b|i|em|strong)>/.test(body))){
    const text=body.replace(/<[^>]+>/g,'').trim()
@@ -111,7 +128,7 @@ export function hybrid(html,stats={},policy){
     stats[1]=(stats[1]||0)+1
    }else stats[2]=(stats[2]||0)+1
   }
-  if(policy?.render&&!pre&&!protectedParent&&/^(a|p|div|h[1-6])$/.test(tag)){
+  if(policy?.render&&!pre&&!protectedParent&&/^(a|p|div|h[1-6]|code|strong|em|b|i)$/.test(tag)){
    const block=policy.render(e,attrs,body)
    if(block!=null)return block
   }
