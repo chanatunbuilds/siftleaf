@@ -12,7 +12,7 @@ On 132 sites, Siftleaf used **47.59% fewer tokens** than script- and style-strip
 
 [![Pricing and table examples in the live playground, showing source, cleaned text and token counts side by side](docs/demo.gif)](https://chanatunbuilds.github.io/siftleaf/)
 
-Enter a public HTTPS URL or paste HTML in the playground. URL mode fetches the server response directly without cookies or a proxy. Sites must allow cross-origin reads (CORS). For blocked or JavaScript-rendered pages, paste the HTML or use the [Playwright recipe](https://chanatunbuilds.github.io/siftleaf/playwright.html). Pasted HTML stays in your browser. Its timer measures cleaning only. The Node.js library runs on CPU without a browser, API key, GPU or model download.
+Enter a public HTTPS URL or paste HTML in the playground. The playground first fetches directly without cookies. If a network or CORS error occurs, **Retry via Cloudflare** sends the public URL, including its query string, to the Siftleaf Worker. Avoid signed links and private URLs. For blocked or JavaScript-rendered pages, paste the HTML or use the [Playwright recipe](https://chanatunbuilds.github.io/siftleaf/playwright.html). Pasted HTML stays in your browser. Its timer measures cleaning only. The Node.js library runs on CPU without a browser, API key, GPU or model download.
 
 ## Quick start
 

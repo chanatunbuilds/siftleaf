@@ -65,7 +65,7 @@ function update(){
 }
 let pending,sourceUrl
 // Enable only after deploying the public Worker.
-const endpoint=''
+const endpoint='https://siftleaf-fetch.chanatun-kohsuwan.workers.dev/fetch'
 const help=$('notice').textContent
 function cancelFetch(){
  pending?.abort()
