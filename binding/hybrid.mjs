@@ -10,6 +10,14 @@ const semantic=/^(?:price|plan|product|author|byline|date|content|footnotes?|fn-
 export function hybrid(html,stats={},policy,compact=false){
  const $=load(html)
  let baseHref
+ const metadata=new Set()
+ function field(key,value){
+  const name=key.toLowerCase().replace(/^(og|twitter):(?=title$|description$)/,'')
+  const id=JSON.stringify([name,value])
+  if(metadata.has(id))return ''
+  metadata.add(id)
+  return '\n'+escape(key)+': '+escape(value)+'\n'
+ }
  const notices=[]
  const refs=new Set(),seen=new Set(),appendix=[]
  // Keep IDs only when needed to resolve an explicit relationship.
@@ -25,6 +33,7 @@ export function hybrid(html,stats={},policy,compact=false){
      if(a[k])for(const id of a[k].split(/\s+/))refs.add(id)
     }
    }
+   if(compact&&a['aria-controls'])for(const id of a['aria-controls'].split(/\s+/))refs.add(id)
    if(e.children.length)collect(e.children)
   }
  }
@@ -35,14 +44,20 @@ export function hybrid(html,stats={},policy,compact=false){
   if(e.type==='text')return escape(pre?e.data:e.data.replace(/\s+/g,' '))
   const tag=e.name,a=e.attribs
   if(!a||!tag||/^(style|svg|template|iframe|canvas)$/.test(tag)||a.hidden!==undefined||a['aria-hidden']==='true'||/(?:^|;)\s*(display\s*:\s*none|visibility\s*:\s*hidden)/i.test(a.style||''))return ''
-  if(compact&&(tag==='meta'||tag==='button'&&!protectedParent)&&!refs.has(a.id)&&!a.itemprop&&a.itemscope===undefined&&!a['aria-labelledby']&&drop(e))return ''
+  if(compact&&(tag==='meta'||tag==='button'&&!protectedParent)&&!refs.has(a.id)&&!a.itemprop&&a.itemscope===undefined&&!a['aria-labelledby']&&!a['aria-controls']&&!a['aria-describedby']&&drop(e))return ''
   if(tag==='script'){
    if(!/^application\/ld\+json\b/i.test(a.type||''))return ''
    let text=e.children[0]?.data||''
    try{text=JSON.stringify(JSON.parse(text))}catch{}
    return '<pre class="json-ld">'+escape(text)+'</pre>'
   }
-  if(tag==='link'&&!/\bcanonical\b/i.test(a.rel||'')||tag==='meta'&&!a.content||tag==='input'&&!/^(number|range)$/i.test(a.type))return ''
+  if(tag==='link'&&!/\bcanonical\b/i.test(a.rel||'')||tag==='meta'&&!a.content||tag==='input'&&!/^(number|range)$/i.test(a.type)&&!(compact&&a.readonly!==undefined&&a.value&&/^(text|date|time|month|week|datetime-local)$/i.test(a.type||'text')))return ''
+  if(compact&&policy&&e.parent?.name==='head'&&!a.itemprop&&a.itemscope===undefined&&!refs.has(a.id)){
+   if(tag==='title')return field('Title',$(e).text().trim())
+   if(tag==='meta'&&(a.property||a.name))return field(a.property||a.name,a.content.trim())
+   if(tag==='link'&&a.href)return field('canonical',a.href)
+   if(tag==='base'&&a.href)return field('base',a.href)
+  }
   let attrs=''
   const add=(k,v)=>{if(v){
    const value=escape(v).replaceAll('"','&quot;')
@@ -54,6 +69,9 @@ export function hybrid(html,stats={},policy,compact=false){
    add(key,v)
   }
   if(tag==='input'){add('type',a.type);add('value',a.value);add('min',a.min);add('max',a.max)}
+  if(compact&&tag==='option'&&a.value&&a.value!==$(e).text().trim())add('value',a.value)
+  if(compact&&tag==='option'&&a.selected!==undefined)attrs+=' selected'
+  if(compact)add('aria-controls',a['aria-controls'])
   if(tag==='label')add('for',a.for)
   if(tag==='td'||tag==='th')add('headers',a.headers)
   if(a.itemscope!==undefined)attrs+=' itemscope'
@@ -94,24 +112,32 @@ export function hybrid(html,stats={},policy,compact=false){
   else for(const child of e.children)body+=visit(child,literal,fixed,chromeScope)
   if(!attrs&&/^(html|head|body|span|font)$/.test(tag))return body
   if(!compact){
-  if(policy&&!literal&&!attrs&&tag==='div'&&/^\s*<(?:div|section|article|table|ul|ol|p|h[1-6])\b/.test(body)&&e.children.filter(c=>c.type==='tag'||c.type==='text'&&c.data.trim()).length===1)return body.trim()
-  if(!attrs&&tag==='div'&&(!body.trim()||e.children.length===1&&/^\s*<(?:div|p|ul|ol|section|article|h[1-6]|table)\b/.test(body)))return body
+   if(policy&&!literal&&!attrs&&tag==='div'&&/^\s*<(?:div|section|article|table|ul|ol|p|h[1-6])\b/.test(body)&&e.children.filter(c=>c.type==='tag'||c.type==='text'&&c.data.trim()).length===1)return body.trim()
+   if(!attrs&&tag==='div'&&(!body.trim()||e.children.length===1&&/^\s*<(?:div|p|ul|ol|section|article|h[1-6]|table)\b/.test(body)))return body
   }else if(!fixed&&!pre&&!attrs){
-   if(/^(p|div|section|aside|header|footer|form|button|textarea|output|nav)$/.test(tag)&&!body.trim())return ''
-   if(tag==='div'&&/^\s*<(?:div|section|article|table|ul|ol|p|h[1-6]|dl|pre)\b/.test(body)&&
-      e.children.filter(c=>c.type==='tag'||c.type==='text'&&c.data.trim()).length===1)return body
-   if(policy&&/^(div|main|section|header|footer|form)$/.test(tag)&&
-      !/<(?:article|form|input|select|textarea|table|dl)\b/.test(body)&&
-      (body.includes('\n')||!body.includes('<')))return '\n'+body.trim()+'\n'
+   if(/^(p|div|section|aside|header|footer|form|button|textarea|output|nav|select|fieldset|label|article|main|small|b|i|strong|em|center|figure|summary)$/.test(tag)&&!body.trim())return ''
+   // Keep repeated record boundaries even when their presentation classes are gone.
+   const record=/^(article|section|div|li)$/.test(tag)&&
+    /(?:^|[-_ ])(?:card|record|listing|item|result)(?:$|[-_ ])/i.test(a.class||'')
+   if(record)return '<'+tag+'>'+body+'</'+tag+'>'
+   if(!record&&/^(div|main|section|header|footer|aside|form|center|fieldset|hgroup|search|address|nav)$/.test(tag)){
+    const text=body.trim()
+    if(!text)return ''
+    if(policy)return '\n'+text+'\n'
+    // Keep inline runs separate without wrapping blocks in invalid paragraphs.
+    if(/<(?:article|table|ul|ol|p|div|h[1-6]|dl|pre|form|section|details|aside|main|header|footer|nav|figure|hr|blockquote|address|fieldset)\b/.test(text))
+     return '\n'+text+'\n'
+    return '<p>'+text+'</p>'
+   }
+   if(tag==='output'&&/^loading(?:\.{3}|…)?$/i.test(body.trim()))return ''
+
    if(tag==='button'&&e.children[0]?.name==='code'){
     const rest=e.children.slice(1).filter(c=>c.type!=='text'||c.data.trim())
     const label=rest[0]
     if(rest.length===1&&(label.type==='text'||label.name==='span'&&!label.attribs.id&&label.children.every(c=>c.type==='text'))&&
        /^copy$/i.test($(label).text().trim())&&/copy\s*$/i.test(body))return body.replace(/\s*copy\s*$/i,'')+' '
    }
-   if(tag==='output'&&/^loading(?:\.{3}|…)?$/i.test(body.trim()))return ''
-   if(tag==='div'&&e.children.every(c=>c.type==='text'?!c.data.trim():/^(div|p|section|article|h[1-6]|ul|ol|table|dl|pre)$/.test(c.name))&&
-      !e.children.some(c=>c.name==='div'&&!policy))return body
+   if(policy&&/^(small|mark|u|button|output|label|summary)$/.test(tag)&&body.trim()&&!body.includes('<'))return ' '+body.trim()+' '
   }
   if(!fixed&&/^(a|button|p|li|small|div)$/.test(tag)&&body.trim()&&
     (tag==='a'||tag==='button'||/<(?:b|i|em|strong)>/.test(body))){
