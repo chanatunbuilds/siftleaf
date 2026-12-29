@@ -24,8 +24,10 @@ function change(input,count){
 }
 function update(){
  $('hint').textContent={
-  hybrid:'Hybrid converts simple headings, tables and lists to Markdown, flattens redundant layout wrappers, and filters browser metadata and obvious utility controls. Complex relationships stay in HTML.',
-  html:'Clean HTML filters browser metadata and obvious utility controls while keeping semantic tags, including headings, tables and lists.',
+  hybrid:'Hybrid keeps complex relationships in HTML. Try Compact Hybrid to remove more layout markup.',
+  html:'Clean HTML preserves semantic tags. Try Compact HTML for fewer controls and wrappers.',
+  compact:'Hybrid converts simple headings, tables and lists to Markdown, flattens redundant layout wrappers, and filters browser metadata and obvious utility controls. Complex relationships stay in HTML.',
+  'compact-html':'Compact HTML filters browser metadata and obvious utility controls while keeping semantic tags, including headings, tables and lists.',
   rules:'Rules only uses the original HTML cleaner without the classifier.'
  }[$('mode').value]
  $('baseline').value=''

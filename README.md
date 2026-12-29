@@ -81,6 +81,8 @@ For pages rendered by JavaScript, use `clean(await page.content(), { url: page.u
 
 The **hybrid** default uses Markdown for simple blocks, flat text tables with a unique header row, and simple lists and keeps HTML when structure carries meaning. A table can still have `rowspan`, `colspan`, and explicit header references. A footnote can still point to its target. The downstream model decides which fields to extract.
 
+**Try Compact Hybrid or Compact HTML in the playground.** Both filter browser settings and utility controls and flatten layout wrappers. Compact Hybrid also converts simple inline code, emphasis and headings with line breaks to Markdown. It saved 13,901 tokens across 132 pages but lost four exact fields. [See the comparison](COMPACT.md). In a source checkout use `mode: 'compact'` or `mode: 'compact-html'` in JavaScript, `mode="compact"` or `mode="compact-html"` in Python, or `--compact` with optional `--html` in the CLI. These options are absent from published version 1.0.1.
+
 **Comparing modes in the playground.** Clean HTML intentionally retains semantic tags. Hybrid can convert a simple grid to Markdown but keeps merged cells and explicit header references in HTML. The main percentage compares against the original source. Expand **Benchmark baseline** to inspect the parsed document after script and style removal. The parser can add document wrappers and implicit table bodies to fragments.
 
 ## Guides for developers and agents

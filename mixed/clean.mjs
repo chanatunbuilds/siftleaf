@@ -4,7 +4,7 @@ import {link} from './link.mjs'
 import {list} from './list.mjs'
 
 // Extraction text. Retain HTML wherever attributes or nested blocks carry scope.
-export function clean(html,{url,links=true,lists=true,blocks=true,headings=true}={},extra={}){
+export function clean(html,{url,links=true,lists=true,blocks=true,compact=false,headings=true}={},extra={}){
  let base=url
  const policy={
   table,shorter,
@@ -24,7 +24,7 @@ export function clean(html,{url,links=true,lists=true,blocks=true,headings=true}
      if(md)return (body.startsWith(' ')?' ':'')+md+(body.endsWith(' ')?' ':'')
     }
    }
-   if(!attrs&&blocks&&/^(code|strong|em|b|i)$/.test(tag)&&text===body&&!/[<>\n`*_\\]/.test(text)){
+   if(compact&&!attrs&&blocks&&/^(code|strong|em|b|i)$/.test(tag)&&text===body&&!/[<>\n`*_\\]/.test(text)){
     // Link serialization escapes emphasis markers. Keep the label literal.
     for(let parent=e.parent;parent;parent=parent.parent){
      if(parent.name==='a')return body
@@ -33,7 +33,7 @@ export function clean(html,{url,links=true,lists=true,blocks=true,headings=true}
     return marker+text+marker
    }
    if(e.parent?.name==='article'||attrs||text.includes('\n'))return null
-   if(headings&&/^h[1-6]$/.test(tag)&&!text.replaceAll('<br>','').includes('<'))return '\n'+'#'.repeat(+tag[1])+' '+text.replace(/ *<br> */g,' ')+'\n'
+   if(headings&&/^h[1-6]$/.test(tag)&&!(compact?text.replaceAll('<br>',''):text).includes('<'))return '\n'+'#'.repeat(+tag[1])+' '+text.replace(/ *<br> */g,' ')+'\n'
    if(blocks&&(tag==='p'||tag==='div')&&!/<(?:div|section|article|ul|ol|table|h[1-6]|form|p|dl|pre|figure|aside|main)\b/.test(text)){
     if(tag==='div'&&e.children.filter(c=>c.type==='tag').length>1)return null
     if(/^(?:[-*+>] |#|~~~|\x60\x60\x60|\d+[.)] )/.test(text))return null
@@ -42,5 +42,5 @@ export function clean(html,{url,links=true,lists=true,blocks=true,headings=true}
    return null
   }
  }
- return hybrid(html,{},policy)
+ return hybrid(html,{},policy,compact)
 }

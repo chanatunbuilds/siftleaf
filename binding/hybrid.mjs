@@ -7,7 +7,7 @@ const weights=Array.from({length:16},(_,i)=>bytes.readInt8(i+4)*bytes.readFloatL
 const allowed={a:['href'],base:['href'],link:['rel','href'],meta:['name','property','content'],time:['datetime'],img:['alt'],td:['rowspan','colspan'],th:['scope','rowspan','colspan'],ol:['start'],li:['value'],data:['value'],abbr:['title']}
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
 const semantic=/^(?:price|plan|product|author|byline|date|content|footnotes?|fn-?\d+|json-ld|language-[\w-]+)$/i
-export function hybrid(html,stats={},policy){
+export function hybrid(html,stats={},policy,compact=false){
  const $=load(html)
  let baseHref
  const notices=[]
@@ -35,7 +35,7 @@ export function hybrid(html,stats={},policy){
   if(e.type==='text')return escape(pre?e.data:e.data.replace(/\s+/g,' '))
   const tag=e.name,a=e.attribs
   if(!a||!tag||/^(style|svg|template|iframe|canvas)$/.test(tag)||a.hidden!==undefined||a['aria-hidden']==='true'||/(?:^|;)\s*(display\s*:\s*none|visibility\s*:\s*hidden)/i.test(a.style||''))return ''
-  if((tag==='meta'||tag==='button'&&!protectedParent)&&!refs.has(a.id)&&!a.itemprop&&a.itemscope===undefined&&!a['aria-labelledby']&&drop(e))return ''
+  if(compact&&(tag==='meta'||tag==='button'&&!protectedParent)&&!refs.has(a.id)&&!a.itemprop&&a.itemscope===undefined&&!a['aria-labelledby']&&drop(e))return ''
   if(tag==='script'){
    if(!/^application\/ld\+json\b/i.test(a.type||''))return ''
    let text=e.children[0]?.data||''
@@ -93,7 +93,10 @@ export function hybrid(html,stats={},policy){
   }else if(policy?.join&&!literal&&e.children.some(c=>/^(p|li|td|th|tr|dt|dd|option)$/.test(c.name)))body=policy.join(tag,e.children,child=>visit(child,false,fixed,chromeScope))
   else for(const child of e.children)body+=visit(child,literal,fixed,chromeScope)
   if(!attrs&&/^(html|head|body|span|font)$/.test(tag))return body
-  if(!fixed&&!pre&&!attrs){
+  if(!compact){
+  if(policy&&!literal&&!attrs&&tag==='div'&&/^\s*<(?:div|section|article|table|ul|ol|p|h[1-6])\b/.test(body)&&e.children.filter(c=>c.type==='tag'||c.type==='text'&&c.data.trim()).length===1)return body.trim()
+  if(!attrs&&tag==='div'&&(!body.trim()||e.children.length===1&&/^\s*<(?:div|p|ul|ol|section|article|h[1-6]|table)\b/.test(body)))return body
+  }else if(!fixed&&!pre&&!attrs){
    if(/^(p|div|section|aside|header|footer|form|button|textarea|output|nav)$/.test(tag)&&!body.trim())return ''
    if(tag==='div'&&/^\s*<(?:div|section|article|table|ul|ol|p|h[1-6]|dl|pre)\b/.test(body)&&
       e.children.filter(c=>c.type==='tag'||c.type==='text'&&c.data.trim()).length===1)return body
