@@ -35,6 +35,9 @@ function update(){
  worker?.terminate()
  $('result').value=$('before').textContent=$('after').textContent=''
  $('copy').disabled=true
+ $('saving').textContent='—'
+ $('direction').textContent='tokens'
+ $('meter').style.width='0'
  const html=$('source').value
  if(!html||html.length>500000){
   $('status').textContent=html?'Limit 500,000 characters':'Waiting for HTML'
@@ -56,9 +59,15 @@ function update(){
    $('after').textContent=count+' tokens'
    $('result').value=output
    $('copy').disabled=false
+   if(input){
+    const more=count>input
+    $('saving').textContent=Math.floor(Math.abs(input-count)*1000/input)/10+'%'
+    $('direction').textContent=input===count?'change in token count':(more?'more':'fewer')+' tokens than the source'
+    $('meter').style.width=Math.min(100,count*100/input)+'%'
+   }
    $('baseline').value=baseline
    $('reference').textContent='Benchmark baseline · '+baseCount+' tokens without scripts or styles · '+change(baseCount,count)+' in output'
-   stop(change(input,count)+' vs source · '+ms.toFixed(2)+' ms cleaning')
+   stop(input+' tokens in, '+count+' out, cleaned in '+ms.toFixed(2)+' ms')
   }
   worker.postMessage({html,url:sourceUrl,mode:$('mode').value})
  },200)

@@ -3,33 +3,58 @@
 <title>Siftleaf · HTML to Markdown for web scraping and LLMs</title>
 <meta name="description" content="Clean HTML for LLM extraction in your browser. Compare token counts, preserve tables and links, and install Siftleaf with npm or pip.">
 <link rel="canonical" href="https://chanatunbuilds.github.io/siftleaf/"><link rel=stylesheet href="style.css"><link rel=icon href="leaf.png">
-<header><strong><img width=42 height=42 src="leaf.png" alt=""> siftleaf</strong><a href="https://github.com/chanatunbuilds/siftleaf">GitHub ↗</a><button id=theme aria-label="Switch color theme">◐</button></header>
-<main><section><div><small>01 / PLAYGROUND</small><h1>Less HTML. More context.</h1>
-<p>Compare a URL or paste HTML. Cleaning runs in this tab.</p>
-<div class=install><button id=install title="Copy install command" aria-label="Copy npm install siftleaf"><code>npm install siftleaf</code> <span aria-live=polite>Copy</span></button>
-<a href="https://www.npmjs.com/package/siftleaf">npm ↗</a></div>
-<div class=install><button id=pip-install aria-label="Copy pip install siftleaf"><code>pip install siftleaf</code> <span aria-live=polite>Copy</span></button>
-<a href="https://pypi.org/project/siftleaf/">PyPI ↗</a></div>
-<div class=install><button id=skill-install aria-label="Copy agent skill install command"><code>npx skills add chanatunbuilds/siftleaf --skill siftleaf</code> <span aria-live=polite>Copy</span></button>
-<a href="https://skills.sh/chanatunbuilds/siftleaf/siftleaf">Agent skill ↗</a></div></div><img class=plant src="plant.png" alt=""></section>
-<form id=fetchPage>
-<input id=address type=text inputmode=url placeholder="https://example.org/page" aria-label="Page URL" required>
-<button id=compare>Compare URL</button>
-</form>
+<header class=top><a class=brand href="./"><img width=36 height=36 src="leaf.png" alt="">siftleaf</a><nav aria-label=Main><a href="#benchmark">Benchmark</a><a href="#guides">Guides</a><a href="https://github.com/chanatunbuilds/siftleaf">GitHub</a><button id=theme type=button aria-label="Switch color theme"><span aria-hidden=true>◐</span></button></nav></header>
+<main>
+<section class=hero><div><h1>Less HTML. <br>More context.</h1>
+<p>Siftleaf turns web pages into compact Markdown for LLMs and keeps the tables, prices and links. Try it below.</p></div>
+<div class=installs>
+<div class=install><button id=install type=button aria-label="Copy npm install siftleaf"><code>npm install siftleaf</code> <span aria-live=polite>Copy</span></button><a href="https://www.npmjs.com/package/siftleaf">npm</a></div>
+<div class=install><button id=pip-install type=button aria-label="Copy pip install siftleaf"><code>pip install siftleaf</code> <span aria-live=polite>Copy</span></button><a href="https://pypi.org/project/siftleaf/">PyPI</a></div>
+<div class=install><button id=skill-install type=button aria-label="Copy agent skill install command"><code>npx skills add chanatunbuilds/siftleaf <span class=flag>--skill</span> siftleaf</code> <span aria-live=polite>Copy</span></button><a href="https://skills.sh/chanatunbuilds/siftleaf/siftleaf">Agent skill</a></div>
+</div></section>
+<section class=stage aria-label=Playground><div class=wrap>
+<div class=sift><p><strong id=saving>—</strong> <span id=direction>tokens</span></p>
+<div class=meter aria-hidden=true><i id=meter></i></div>
+<output id=status aria-live=polite>Loading cleaner…</output></div>
+<div class=controls>
+<div class=samples><button id=pricing type=button>Pricing</button><button id=table type=button>Table</button><button id=clear type=button>Clear</button>
+<select id=mode aria-label="Output format"><option value=hybrid>Hybrid</option><option value=html>Clean HTML</option><option value=rules>Rules only</option></select></div>
+<form id=fetchPage><input id=address type=text inputmode=url placeholder="https://example.org/page" aria-label="Page URL" required><button id=compare>Compare URL</button></form></div>
 <p id=notice role=status>Fetches HTML directly without cookies. If a browser request fails, you can retry via Cloudflare. Use public URLs only.</p>
 <button id=retry type=button hidden>Retry via Cloudflare</button>
-<nav><button id=pricing>Pricing</button><button id=table>Table</button><button id=clear>Clear</button>
-<select id=mode aria-label="Output format"><option value=hybrid>Hybrid</option><option value=html>Clean HTML</option><option value=rules>Rules only</option></select></nav>
-<p id=hint></p>
 <div class=grid>
-<article><label for=source>Source HTML <b id=before></b></label><textarea spellcheck=false id=source placeholder="Paste HTML here…"></textarea></article>
-<article><label for=result>Clean output <b id=after></b><button id=copy>Copy</button></label><textarea readonly id=result></textarea></article>
+<article><div class=bar><label for=source>Source HTML</label><b id=before></b></div><textarea spellcheck=false id=source placeholder="Paste HTML here…"></textarea></article>
+<article class=out><div class=bar><label for=result>Clean output</label><b id=after></b><button id=copy type=button>Copy</button></div><textarea spellcheck=false readonly id=result></textarea></article>
 </div>
-<footer><output id=status aria-live=polite>Loading cleaner…</output><span>cl100k_base · CPU · no inference</span></footer>
+<p id=hint></p>
+<p class=meta>Tokens counted with cl100k_base. Cleaning runs on your CPU, with no model inference.</p>
 <details><summary id=reference>Benchmark baseline</summary>
 <p>For comparison, the benchmark parses the original HTML, removes scripts and styles, then serializes the document. Parsing can add implied html, head, body and tbody tags. The cleaner always receives the original source.</p>
 <textarea id=baseline aria-label="Benchmark baseline HTML" readonly></textarea></details>
-<section><div><small>02 / BENCHMARK</small><h2>What survives the cut?</h2><p>132 sites · Qwen2.5 7B · <a href="https://github.com/chanatunbuilds/siftleaf#benchmarks">Methods and limitations ↗</a></p></div></section>
-<img class=chart src="benchmark.png" alt="Hybrid retained 396 of 396 labeled strings, extracted 243 of 264 exact fields and took 6.18 s median to parsed JSON on an RTX 3050 Laptop GPU.">
-<h2>Scraping guides</h2><ul class="guides"><li><a href="comparison.html">Siftleaf vs. Readability vs. Defuddle</a></li><li><a href="reduce-tokens.html">Reduce HTML tokens for LLMs</a></li><li><a href="tables.html">Convert HTML to Markdown without losing table structure</a></li><li><a href="firecrawl.html">Clean Firecrawl raw HTML for LLM extraction</a></li><li><a href="playwright.html">Clean Playwright output for AI agents</a></li><li><a href="integrations.html#python">Python setup</a> · <a href="integrations.html#skill">Install the agent skill</a></li><li><a href="integrations.html">Integration recipes</a></li><li><a href="llms.txt">llms.txt</a> · <a href="examples.json">API examples (JSON)</a></li></ul>
-<footer>Research release · Treat output as untrusted. <a href="licenses.txt">Third-party licenses</a></footer></main><script src="app.js"></script></html>
+</div></section>
+<section id=benchmark class=bench><div class=intro><h2>What survives <br>the cut?</h2>
+<p>132 real sites, with fields extracted by Qwen2.5 7B. Readability and Defuddle give shorter output. Siftleaf kept more of the checked facts.</p>
+<a href="https://github.com/chanatunbuilds/siftleaf#benchmarks">Methods and limitations</a></div>
+<dl class=ledger>
+<div><dd><span>47</span><span>.59%</span></dd><dt>fewer tokens than HTML without scripts and styles</dt></div>
+<div><dd><span>396</span><span>/396</span></dd><dt>labeled strings retained</dt></div>
+<div><dd><span>243</span><span>/264</span></dd><dt>fields extracted exactly</dt></div>
+<div><dd><span>6</span><span>.18s</span></dd><dt>median from HTML to parsed JSON, RTX 3050 Laptop GPU</dt></div>
+</dl>
+<div class=scroll tabindex=0 role=region aria-label="Results by pipeline"><table><thead><tr><th scope=col>Pipeline</th><th scope=col>Output tokens</th><th scope=col>Labeled strings</th><th scope=col>Exact fields</th></tr></thead><tbody>
+<tr class=ours><th scope=row>Siftleaf hybrid</th><td>240,620</td><td>396/396</td><td>243/264</td></tr>
+<tr><th scope=row>Siftleaf HTML</th><td>277,453</td><td>396/396</td><td>239/264</td></tr>
+<tr><th scope=row>Siftleaf rules</th><td>229,395</td><td>382/396</td><td>237/264</td></tr>
+<tr><th scope=row>HTML without scripts and styles</th><td>459,150</td><td>396/396</td><td>233/264</td></tr>
+<tr><th scope=row>Defuddle</th><td>182,914</td><td>338/396</td><td>192/264</td></tr>
+<tr><th scope=row>Mozilla Readability</th><td>176,113</td><td>310/396</td><td>172/264</td></tr>
+</tbody></table></div>
+<p class=caveat>Labels were AI-generated without independent human review, and the panels were reused during development.</p>
+</section>
+<section id=guides class=tiles aria-label=Guides>
+<div class=list><h2>Scraping guides</h2><ul><li><a href="comparison.html">Siftleaf vs. Readability vs. Defuddle</a></li><li><a href="reduce-tokens.html">Reduce HTML tokens for LLMs</a></li><li><a href="tables.html">Convert HTML to Markdown without losing table structure</a></li></ul></div>
+<div class=list><h2>Use it with</h2><ul><li><a href="firecrawl.html">Clean Firecrawl raw HTML for LLM extraction</a></li><li><a href="playwright.html">Clean Playwright output for AI agents</a></li><li><a href="integrations.html#python">Python setup</a></li><li><a href="integrations.html#skill">Install the agent skill</a></li><li><a href="integrations.html">Integration recipes</a></li><li><a href="llms.txt">llms.txt</a></li><li><a href="examples.json">API examples (JSON)</a></li></ul></div>
+<div class=sprig><img src="plant.png" alt="" loading=lazy></div>
+</section>
+</main>
+<footer><p class=word>siftleaf</p><p>Research release. Treat output as untrusted. <a href="licenses.txt">Third-party licenses</a></p></footer><script src="app.js"></script></html>
