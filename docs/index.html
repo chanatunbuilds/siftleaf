@@ -20,8 +20,7 @@
 <div class=samples><button id=pricing type=button>Pricing</button><button id=table type=button>Table</button><button id=clear type=button>Clear</button>
 <select id=mode aria-label="Output format"><option value=hybrid>Hybrid</option><option value=html>Clean HTML</option><option value=rules>Rules only</option></select></div>
 <form id=fetchPage><input id=address type=text inputmode=url placeholder="https://example.org/page" aria-label="Page URL" required><button id=compare>Compare URL</button></form></div>
-<p id=notice role=status>Fetches HTML directly without cookies. If a browser request fails, you can retry via Cloudflare. Use public URLs only.</p>
-<button id=retry type=button hidden>Retry via Cloudflare</button>
+<p id=notice role=status>Fetches HTML without cookies. If the site blocks your browser, the URL is sent to Siftleaf on Cloudflare. Use public URLs only.</p>
 <div class=grid>
 <article><div class=bar><label for=source>Source HTML</label><b id=before></b></div><textarea spellcheck=false id=source placeholder="Paste HTML here…"></textarea></article>
 <article class=out><div class=bar><label for=result>Clean output</label><b id=after></b><button id=copy type=button>Copy</button></div><textarea spellcheck=false readonly id=result></textarea></article>

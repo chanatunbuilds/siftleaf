@@ -79,7 +79,6 @@ const help=$('notice').textContent
 function cancelFetch(){
  pending?.abort()
  pending=null
- $('retry').hidden=true
  $('compare').textContent='Compare URL'
 }
 function sample(key){
@@ -121,7 +120,6 @@ $('address').oninput=()=>{
  cancelFetch()
  $('notice').textContent=sourceUrl?'Showing '+sourceUrl:help
 }
-$('retry').onclick=()=>compare(true)
 $('fetchPage').onsubmit=event=>{
  event.preventDefault()
  return compare(false)
@@ -132,7 +130,6 @@ async function compare(relay){
   $('notice').textContent='Cancelled. Source unchanged.'
   return
  }
- $('retry').hidden=true
  const raw=$('address').value.trim()
  let url
  try{
@@ -146,8 +143,8 @@ async function compare(relay){
  const request=pending=new AbortController()
  const timeout=setTimeout(()=>request.abort(),15000)
  $('compare').textContent='Cancel'
- $('notice').textContent='Fetching HTML…'
- let problem
+ $('notice').textContent=relay?'Direct fetch failed. Fetching through Cloudflare…':'Fetching HTML…'
+ let problem,fallback
  try{
   const options=relay?{method:'POST',body:url.href}:{}
   const response=await fetch(relay?endpoint:url,{...options,credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal})
@@ -179,14 +176,17 @@ async function compare(relay){
  }catch{
   if(pending!==request)return
   if(endpoint&&!relay&&!problem&&!request.signal.aborted){
-   $('retry').hidden=false
-   $('notice').textContent='Direct fetch failed. Retry sends the URL, including its query, to Siftleaf on Cloudflare. Use public URLs only. Pasted HTML stays local.'
+   fallback=true
    return
   }
   $('notice').textContent=(problem||(request.signal.aborted?'Request timed out.':'Could not fetch this page.'))+' Source unchanged. Paste HTML below.'
  }finally{
   clearTimeout(timeout)
   request.abort()
-  if(pending===request){pending=null; $("compare").textContent="Compare URL"}
+  if(pending===request){
+   pending=null
+   $('compare').textContent='Compare URL'
+   if(fallback)compare(true)
+  }
  }
 }

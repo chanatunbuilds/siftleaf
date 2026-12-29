@@ -48,8 +48,6 @@ output{font-weight:500}
 #address::placeholder,textarea::placeholder{color:var(--muted)}
 #compare{background:var(--deep);color:var(--on-deep);white-space:nowrap}
 #notice{margin-top:10px;font-size:14px;overflow-wrap:anywhere}
-#retry{margin-top:10px}
-#retry[hidden]{display:none}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:16px}
 article{background:var(--paper);color:var(--ink);border-radius:4px;overflow:hidden}
 article.out{background:var(--deep);color:var(--on-deep)}
