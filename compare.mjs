@@ -7,8 +7,8 @@ import {encode} from 'gpt-tokenizer/encoding/cl100k_base'
 import {load} from './vendor/parser.js'
 import {clean as after} from './index.js'
 
-const [, , baseline, file='eval.json'] = process.argv
-if (!baseline) throw Error('Usage: node compare.mjs path/to/baseline/index.js [pages.json]')
+const [, , baseline, file='eval.json', previous] = process.argv
+if (!baseline) throw Error('Usage: node compare.mjs path/to/baseline/index.js [pages.json] [--previous-compact]')
 const {clean: before} = await import(pathToFileURL(resolve(baseline)))
 const pages = JSON.parse(fs.readFileSync(file, 'utf8'))
 const tokens = text => encode(text, {disallowedSpecial:new Set()}).length
@@ -25,7 +25,7 @@ for (const mode of ['hybrid','html']) {
       for(const j of (pass+i)%2 ? [0,1] : [1,0]) {
         const fn=j?after:before
         const start=performance.now()
-        const output=fn(html,{mode:j?(mode==='html'?'compact-html':'compact'):mode,url})
+        const output=fn(html,{mode:(j||previous==='--previous-compact')?(mode==='html'?'compact-html':'compact'):mode,url})
         if(pass<0) totals[j]+=tokens(output)
         else times[j].push(performance.now()-start)
       }
@@ -34,7 +34,7 @@ for (const mode of ['hybrid','html']) {
   for(const [j,a] of times.entries()){
     a.sort((x,y)=>x-y)
     const mid=a.length/2
-    rows.push({mode,version:j?'compact':'baseline',pages:pages.length,raw,tokens:totals[j],
+    rows.push({mode,version:j?'compact':previous==='--previous-compact'?'previous compact':'baseline',pages:pages.length,raw,tokens:totals[j],
       medianMs:(a[mid-1]+a[mid])/2,p95Ms:a[Math.ceil(.95*a.length)-1]})
   }
 }
