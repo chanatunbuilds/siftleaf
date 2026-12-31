@@ -28,6 +28,7 @@ class ReaderTests(unittest.TestCase):
             file_extractor={".html": self.reader, ".htm": self.reader},
             file_metadata=lambda path: {"url": "https://example.org/plans", "tag": "keep"},
             raise_on_error=True,
+            exclude_hidden=False,
         ).load_data()
         self.assertEqual(len(documents), 2)
         for document in documents:

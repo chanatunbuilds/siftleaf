@@ -19,6 +19,7 @@ with TemporaryDirectory() as folder, SiftleafReader() as reader:
         file_extractor={".html": reader},
         file_metadata=lambda path: {"url": "https://example.org/plans"},
         raise_on_error=True,
+        exclude_hidden=False,  # also read paths under dot-directories
     ).load_data()
 
 print(documents[0].text)
