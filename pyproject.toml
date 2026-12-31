@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "siftleaf"
-version = "1.0.1"
+version = "1.1.0"
 description = "Local HTML to Markdown and compact HTML for web scraping and LLM extraction"
 readme = "python/README.md"
 requires-python = ">=3.10"

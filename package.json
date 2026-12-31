@@ -1,6 +1,6 @@
 {
   "name": "siftleaf",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Local HTML cleaner for web scraping and LLM extraction. Convert HTML to compact Markdown while preserving tables, links and metadata.",
   "main": "index.js",
   "scripts": {
