@@ -7,10 +7,12 @@ export function createCleanerCrawler({ onPage, ...options } = {}) {
 
   return new CheerioCrawler({
     ...options,
-    async requestHandler({ request, body }) {
+    async requestHandler({ request, body, contentType }) {
+      const url = request.loadedUrl ?? request.url
+      const text = body.toString()
       const result = {
-        url: request.loadedUrl ?? request.url,
-        input: clean(body, { url: request.loadedUrl ?? request.url }),
+        url,
+        input: contentType.type.includes('html') ? clean(text, { url }) : text,
       }
       await onPage(result)
     },

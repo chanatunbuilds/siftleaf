@@ -17,6 +17,9 @@ const server = createServer((request, response) => {
   } else if (request.url === '/detail') {
     response.writeHead(200, { 'content-type': 'text/html' })
     response.end('<h1>Details</h1><p>Includes 100 GB storage.</p>')
+  } else if (request.url === '/data') {
+    response.writeHead(200, { 'content-type': 'application/json' })
+    response.end('{"html":"<b>kept</b>"}')
   } else {
     response.writeHead(404).end()
   }
@@ -43,6 +46,14 @@ test('Crawlee runs handlers on offline fixtures and Siftleaf preserves relevant 
   assert.match(pages[0].input, /\$29 \/ month/)
   assert.match(pages[0].input, /Team/)
   assert.doesNotMatch(pages[0].input, /tracking\(\)/)
+})
+
+test('non-HTML responses pass through unchanged', async () => {
+  await listening
+  const pages = []
+  const crawler = createCleanerCrawler({ onPage: (page) => pages.push(page) })
+  await crawler.run([`${origin}/data`])
+  assert.equal(pages[0].input, '{"html":"<b>kept</b>"}')
 })
 
 test('integration rejects missing result callback', () => {

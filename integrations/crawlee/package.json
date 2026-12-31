@@ -7,7 +7,7 @@
   },
   "dependencies": {
     "@crawlee/cheerio": "4.0.2",
-    "siftleaf": "1.0.1"
+    "siftleaf": "1.1.0"
   },
   "overrides": {
     "domutils": "4.1.2",

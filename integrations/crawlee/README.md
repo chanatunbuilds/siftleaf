@@ -1,6 +1,6 @@
 # Crawlee integration
 
-These recipes clean each fetched page locally with the published Siftleaf 1.0.1 package. They do not change Crawlee's crawl or browser behavior. Use `CheerioCrawler` for HTTP pages and `BeautifulSoupCrawler` for Python; for rendered pages, pass the final rendered HTML to Siftleaf in your own handler.
+These recipes clean each fetched page locally with the published Siftleaf 1.1.0 package. They do not change Crawlee's crawl or browser behavior. Use `CheerioCrawler` for HTTP pages and `BeautifulSoupCrawler` for Python; for rendered pages, pass the final rendered HTML to Siftleaf in your own handler.
 
 ## JavaScript
 
@@ -17,7 +17,7 @@ const crawler = createCleanerCrawler({
 await crawler.run(['https://example.org/'])
 ```
 
-`input` is Siftleaf's hybrid Markdown/HTML output and receives the final response URL for link resolution. The helper's callback runs once for each successful Crawlee request.
+`input` is Siftleaf's hybrid Markdown/HTML output, with links resolved against the final response URL. Non-HTML responses that Crawlee accepts, such as JSON, are passed through unchanged. The helper's callback runs once for each successful Crawlee request.
 
 ## Python
 
