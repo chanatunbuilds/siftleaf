@@ -27,6 +27,10 @@ transport: `siftleafFetch(guardedFetch)`.
 Tested with `ai` 7.1.23, `@ai-sdk/tool-web-fetch` 2.0.23, Siftleaf 1.1.0 and
 Node.js 26.
 
+`package.json` overrides `domutils` and `css-what`. Without the override,
+`npm audit` reports advisories in the tool's `linkedom` dependency tree. Copy
+it into your project if that matters to you.
+
 ## Limitations
 
 - `defuddleOptions` has no effect on wrapped pages.
