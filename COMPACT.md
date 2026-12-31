@@ -33,3 +33,5 @@ node compare.mjs "$base/index.js" eval.json --previous-compact
 ```
 
 Pass an optional second argument with a JSON array of local pages, each containing strings named `html` and `url`. Omit `--previous-compact` to compare baseline Hybrid and HTML against the corresponding compact modes. It does not redistribute captures or reproduce private extraction labels.
+
+[Public 35-page comparison](https://github.com/chanatunbuilds/html-cleaner-benchmark). On 35 public pages, Siftleaf Hybrid kept 174 of 175 labeled strings and cleaned fastest at 20 ms median. It also produced the longest output among the cleaners. Across three Qwen2.5 models, the benchmark recorded 188 of 315 exact answers with Hybrid, 215 with Defuddle and 218 with Readability text. Check context limits on long pages. The earlier 132-site panel used different inputs and scoring.

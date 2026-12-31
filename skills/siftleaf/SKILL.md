@@ -24,3 +24,5 @@ Start with Hybrid. If context is tight, compare Compact Hybrid (`compact`) and S
 - CLI — `npx siftleaf --semantic --url https://example.org/ page.html`. Use `--compact` for Compact Hybrid or `--compact --html` for Compact HTML.
 
 Compare extracted fields as well as token counts. On the [132-page panel](https://github.com/chanatunbuilds/siftleaf/blob/main/SEMANTIC.md), Semantic saved 43,604 tokens over Hybrid but lost four exact fields. Keep the original HTML available to check ambiguous relationships.
+
+[Public 35-page comparison](https://github.com/chanatunbuilds/html-cleaner-benchmark). On 35 public pages, Siftleaf Hybrid kept 174 of 175 labeled strings and cleaned fastest at 20 ms median. It also produced the longest output among the cleaners. Across three Qwen2.5 models, the benchmark recorded 188 of 315 exact answers with Hybrid, 215 with Defuddle and 218 with Readability text. Check context limits on long pages. The earlier 132-site panel used different inputs and scoring.

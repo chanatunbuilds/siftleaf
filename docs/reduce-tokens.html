@@ -42,7 +42,7 @@ console.log(input)</code></pre>
       <li><a href="tables.html">Table guide</a></li>
       <li><a href="playwright.html">Playwright guide</a></li>
     </ul>
-  <h2>Which mode saves the most tokens?</h2>
+  <p>On 35 public pages, Siftleaf Hybrid kept 174 of 175 labeled strings and cleaned fastest at 20 ms median. It also produced the longest output among the cleaners. Across three Qwen2.5 models, the benchmark recorded 188 of 315 exact answers with Hybrid, 215 with Defuddle and 218 with Readability text. <a href="https://github.com/chanatunbuilds/html-cleaner-benchmark">Public data, methods and limitations</a>.</p><h2>Which mode saves the most tokens on the earlier panel?</h2>
 <p>On 132 sites Semantic used 197,016 tokens, compared with 240,620 for Hybrid. Qwen extracted 239 of 264 fields exactly with Semantic and 243 with Hybrid. Try <code>clean(html, { mode: 'semantic', url })</code> or <code>clean(html, mode="semantic", url=url)</code> in Python. <a href="./#modes">Compare modes on your own input</a>.</p>
 </main>
   <footer><p>Siftleaf · Local HTML cleaning for web scraping and LLM extraction</p></footer>

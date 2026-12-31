@@ -8,7 +8,7 @@
 
 ![Node.js](https://img.shields.io/badge/Node.js-26-162a1c) ![License](https://img.shields.io/badge/license-MIT-a3e635) ![Runtime](https://img.shields.io/badge/CPU-local-a5b4fc)
 
-On 132 sites, Siftleaf used **47.59% fewer tokens** than script- and style-stripped HTML and retained **396/396 labeled strings**. Qwen extracted **243/264 fields exactly**, compared with [192 for Defuddle and 172 for Mozilla Readability](#benchmarks). A local Qwen run took **6.18 seconds median** from HTML to parsed JSON on an RTX 3050 Laptop GPU.
+On 35 public pages, Siftleaf Hybrid kept 174 of 175 labeled strings and cleaned fastest at 20 ms median. It also produced the longest output among the cleaners. Across three Qwen2.5 models, the benchmark recorded 188 of 315 exact answers with Hybrid, 215 with Defuddle and 218 with Readability text. [See the public benchmark](https://github.com/chanatunbuilds/html-cleaner-benchmark).
 
 [Siftleaf 1.1.0](https://github.com/chanatunbuilds/siftleaf/releases/tag/v1.1.0) adds Compact Hybrid, Compact HTML and Semantic. [Compare all six modes](#benchmarks).
 
@@ -122,7 +122,21 @@ TypeScript declarations ship with the package for both `siftleaf` and `siftleaf/
 
 ## Benchmarks
 
-### Siftleaf vs. Defuddle and Mozilla Readability
+### Public comparison · 35 pages, eight libraries
+
+On 35 public pages, Siftleaf Hybrid kept 174 of 175 labeled strings and cleaned fastest at 20 ms median. It also produced the longest output among the cleaners. Across three Qwen2.5 models, the benchmark recorded 188 of 315 exact answers with Hybrid, 215 with Defuddle and 218 with Readability text.
+
+![Exact answers, labeled strings and relationship checks across 12 pipelines](docs/public-extraction.png)
+
+![Median cleaning time and total output tokens across 12 pipelines](docs/public-cost.png)
+
+Hybrid kept 68/70 labeled relationships. Two pages exceeded the 32,768-token context window with Hybrid. Readability text fit on every page. Cleaning time excludes inference.
+
+We built this benchmark. An AI agent wrote the labels without independent review. Over-context prompts scored zero. The rankings changed with the grading rule, and the 95% intervals for differences between Siftleaf and each cleaner included zero. The panel excludes SaaS pricing and shares one page with the development set. [Fixtures and reproduction steps](https://github.com/chanatunbuilds/html-cleaner-benchmark) · [Per-model results and failures](https://github.com/chanatunbuilds/html-cleaner-benchmark/blob/main/RESULTS.md)
+
+### Earlier 132-site comparison with Defuddle and Mozilla Readability
+
+The older development panel used different pages, labels, output formats and a single model. Its ranking did not carry over to the public benchmark.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/cleaner-comparison-mobile-dark.png">

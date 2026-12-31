@@ -14,7 +14,7 @@
     <p>These tools remove page clutter for downstream use. Readability and Defuddle focus on extracting readable article content. Siftleaf targets web scraping and LLM extraction, where tables, labels, metadata, and relationships can matter alongside prose.</p>
 
     <h2>Measured comparison</h2>
-    <p>The release benchmark used the same 132-site panel and <code>cl100k_base</code> tokenizer for output size. Extraction scores came from Qwen2.5 7B Instruct on two fields per page.</p>
+    <p>On 35 public pages, Siftleaf Hybrid kept 174 of 175 labeled strings and cleaned fastest at 20 ms median. It also produced the longest output among the cleaners. Across three Qwen2.5 models, the benchmark recorded 188 of 315 exact answers with Hybrid, 215 with Defuddle and 218 with Readability text. <a href="https://github.com/chanatunbuilds/html-cleaner-benchmark">Public data, methods and limitations</a>.</p><p>We built this benchmark. An AI agent wrote the labels without independent review. Over-context prompts scored zero. The rankings changed with the grading rule, and the 95% intervals for differences between Siftleaf and each cleaner included zero.</p><h2>Earlier development panel</h2><p>The release benchmark used the same 132-site panel and <code>cl100k_base</code> tokenizer for output size. Extraction scores came from Qwen2.5 7B Instruct on two fields per page.</p>
     <table>
       <caption>Results on the release's 132-site panel</caption>
       <thead><tr><th scope="col">Pipeline</th><th scope="col">Output tokens</th><th scope="col">Labeled strings retained</th><th scope="col">Exact fields</th></tr></thead>
