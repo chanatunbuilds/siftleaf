@@ -7,6 +7,12 @@ import {table} from '../mixed/compact.mjs'
 const space=s=>s.replace(/\s+/g,' ').trim()
 const utility=/^(?:home|menu|log ?in|sign (?:in|up)|register|search|skip (?:to )?(?:main )?content|privacy(?: policy)?|terms(?: of use)?|subscribe|back to top|share|cookies?|socials)$/i
 const chrome=/^(header|nav|footer|aside)$/
+function insideRecord(e){
+ for(let p=e.parent;p?.name;p=p.parent){
+  if(/^(article|table|dl|figure|ol)$/.test(p.name)||/\b(product|record)\b/.test(p.attribs.class||''))return true
+ }
+ return false
+}
 const block=/^(div|main|section|article|aside|nav|header|footer|p|figure|figcaption|address|form|blockquote|details|summary|fieldset|legend|output|h[1-6])$/
 const literal=s=>s.replaceAll('<','&lt;')
 const fenced=text=>{
@@ -129,7 +135,7 @@ export function documentModel(html,url){
     let target
     try{target=new URL(a.href,base)}catch{}
     // A repeated action in two records can still describe two different facts.
-    if(inChrome&&!/[0-9$€£¥%]/.test(label)&&!$(e).closest('article,table,dl,figure,ol,.product,.record').length){
+    if(inChrome&&!/[0-9$€£¥%]/.test(label)&&!insideRecord(e)){
      const signature=label+'\n'+(target?.href??a.href)
      if(destinations.has(signature))return null
      destinations.add(signature)
@@ -197,7 +203,7 @@ export function documentModel(html,url){
  const blocks=nodes($.root()[0].children)
  // Only rewrite renderer-created links, never code samples or fallback HTML.
  const definitions=[]
- if(links.size&&!/\[sl\d+\]/i.test($.root().text())){
+ if(links.size&&Array.from(links.values()).some(uses=>uses.length>1)&&!/\[sl\d+\]/i.test($.root().text())){
   for(const [dest,uses] of links){
    if(uses.length<2)continue
    const ref='[sl'+(definitions.length+1)+']'
