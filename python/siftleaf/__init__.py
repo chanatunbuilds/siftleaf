@@ -9,7 +9,7 @@ from typing import Literal
 import nodejs_wheel
 
 __all__ = ["Cleaner", "clean", "select"]
-Mode = Literal["hybrid", "compact", "compact-html", "html", "binding", "rules"]
+Mode = Literal["hybrid", "compact", "compact-html", "semantic", "html", "binding", "rules"]
 
 
 class Cleaner:
@@ -62,7 +62,7 @@ class Cleaner:
 
     def select(self, html: str, *, url: str | None = None, mode: Mode = "hybrid",
                budget: int = 1024, query: str = "", pricing: bool = False) -> str:
-        if mode not in ("hybrid", "compact", "compact-html", "html", "binding", "rules"):
+        if mode not in ("hybrid", "compact", "compact-html", "semantic", "html", "binding", "rules"):
             raise ValueError("Unknown cleaner mode")
         return self._call("select", html, url=url, mode=mode, budget=budget,
                           query=query, pricing=pricing)

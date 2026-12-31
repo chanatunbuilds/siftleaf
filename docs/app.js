@@ -25,6 +25,7 @@ function change(input,count){
 function update(){
  $('hint').textContent={
   hybrid:'Hybrid keeps complex relationships in HTML. Try Compact Hybrid to remove more layout markup.',
+  semantic:'Semantic mode starts with deduplicated metadata, followed by Markdown. Complex relationships may stay in HTML.',
   html:'Clean HTML preserves semantic tags. Try Compact HTML for fewer controls and wrappers.',
   compact:'Compact Hybrid converts simple content to Markdown, deduplicates key-value metadata, and strips generic layout markup while keeping complex relationships in HTML.',
   'compact-html':'Compact HTML keeps semantic tags and factual metadata as HTML while removing redundant wrappers.',

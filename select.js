@@ -9,7 +9,7 @@ export function select(html,{mode='hybrid',url,budget=1024,query='',pricing=fals
   if(count(full)<=budget) return full
   // Rank HTML blocks before converting an excerpt, so adjacent Markdown
   // paragraphs and headings do not collapse into one oversized text node.
-  if(mode==='hybrid'||mode==='compact'){
+  if(mode==='hybrid'||mode==='compact'||mode==='semantic'){
     const excerpt=select(html,{mode:mode==='compact'?'compact-html':'html',budget,query,pricing})
     const converted=clean(excerpt,{mode,url})
     return count(converted)<=budget?converted:excerpt

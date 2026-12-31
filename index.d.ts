@@ -1,4 +1,4 @@
-export type Mode = 'compact' | 'compact-html' | 'hybrid' | 'html' | 'binding' | 'rules'
+export type Mode = 'compact' | 'compact-html' | 'hybrid' | 'semantic' | 'html' | 'binding' | 'rules'
 export const defaultMode: 'hybrid'
 export interface CleanOptions {
   mode?: Mode

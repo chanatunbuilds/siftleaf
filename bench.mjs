@@ -14,6 +14,7 @@ console.table(pages.map(({ url, html }) => {
     html: tokens(clean(html, { url, mode: 'html' })),
     compactHtml: tokens(clean(html, { url, mode: 'compact-html' })),
     compactHybrid: tokens(clean(html, { url, mode: 'compact' })),
+    semantic: tokens(clean(html, { url, mode: 'semantic' })),
     hybrid: tokens(clean(html, { url }))
   }
 }))
