@@ -7,7 +7,7 @@ const weights=Array.from({length:16},(_,i)=>bytes.readInt8(i+4)*bytes.readFloatL
 const allowed={a:['href'],base:['href'],link:['rel','href'],meta:['name','property','content'],time:['datetime'],img:['alt'],td:['rowspan','colspan'],th:['scope','rowspan','colspan'],ol:['start'],li:['value'],data:['value'],abbr:['title']}
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
 const semantic=/^(?:price|plan|product|author|byline|date|content|footnotes?|fn-?\d+|json-ld|language-[\w-]+)$/i
-export function hybrid(html,stats={},policy,compact=false){
+export function hybrid(html,stats={},policy,compact=false,semanticTree=false){
  const $=load(html)
  let baseHref
  const metadata=new Set()
@@ -119,8 +119,8 @@ export function hybrid(html,stats={},policy,compact=false){
    // Keep repeated record boundaries even when their presentation classes are gone.
    const record=/^(article|section|div|li)$/.test(tag)&&
     /(?:^|[-_ ])(?:card|record|listing|item|result)(?:$|[-_ ])/i.test(a.class||'')
-   if(record)return '<'+tag+'>'+body+'</'+tag+'>'
-   if(!record&&/^(div|main|section|header|footer|aside|form|center|fieldset|hgroup|search|address|nav)$/.test(tag)){
+   if(record)return '<'+tag+(semanticTree?' class="record"':'')+'>'+body+'</'+tag+'>'
+   if(!semanticTree&&!record&&/^(div|main|section|header|footer|aside|form|center|fieldset|hgroup|search|address|nav)$/.test(tag)){
     const text=body.trim()
     if(!text)return ''
     if(policy)return '\n'+text+'\n'
@@ -171,7 +171,7 @@ export function hybrid(html,stats={},policy,compact=false){
   }
   if(policy?.shorter&&tag==='div'&&!attrs&&!pre&&!fixed&&e.parent?.name==='body'&&
      e.parent.children.filter(n=>n.type==='tag').length===1&&body.includes('\n'))return body
-  if(tag==='nav'&&!fixed&&!attrs&&!$(e).parents('main,article,section,nav,li').length){
+  if(!semanticTree&&tag==='nav'&&!fixed&&!attrs&&!$(e).parents('main,article,section,nav,li').length){
    appendix.push(output)
    return ''
   }

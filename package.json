@@ -40,6 +40,7 @@
     "rules.js",
     "binding/hybrid.mjs",
     "binding/filter.mjs",
+    "semantic/clean.mjs",
     "reward/features.mjs",
     "reward/model.bin",
     "mixed/clean.mjs",
