@@ -16,35 +16,6 @@ const fenced=text=>{
  return fence+'\n'+text+'\n'+fence
 }
 
-// A menu is expendable only when substantive content exists elsewhere.
-const siteLink=/^(?:about(?: us)?|contact(?: us)?|support|help|news|blog|careers|press|events|community|sitemap|site map|legal|accessibility|products|services|partners|resources|downloads?|features|documentation|docs|faq|more|explore|company|overview|feedback|donate|get started)$/i
-function trimMenus($,url){
- const body=$('main,article,h1').first()
- if(!body.length||!$('main p,article p,main table,article table,h1 ~ p').length)return
- $('nav,header,footer').each((_,e)=>{
-  const region=$(e)
-  if(region.parents('article,table,dl,figure').length||region.is('[id],[itemprop],[itemscope]')||
-     region.find('h1,h2,h3,h4,h5,h6,article,table,dl,ol,code,time,address,img,[id],[itemprop],[itemscope],[aria-labelledby],[aria-describedby]').length)return
-  const items=region.find('a[href]').toArray()
-  if(items.length<4)return
-  const generic=[]
-  for(const item of items){
-   const label=space($(item).text())
-   if(!utility.test(label)&&!siteLink.test(label))continue
-   try{
-    const dest=new URL(item.attribs.href,url)
-    if(dest.origin===new URL(url).origin&&!dest.search&&!dest.hash&&!/\d/.test(dest.pathname))generic.push(item)
-   }catch{}
-  }
-  if(generic.length/items.length<0.6)return
-  const rest=region.clone()
-  rest.find('a[href]').remove()
-  if(space(rest.text()).replace(/[\s|·•/»›–—-]/g,''))return
-  // Preserve outliers such as plans, social identities and section links.
-  for(const item of generic)$(item).remove()
- })
-}
-
 // Keep the classifier's filtered tree as the source of truth for HTML fallbacks.
 export function documentModel(html,url){
  const $=load(hybrid(html,{},undefined,true,true),null,false)
@@ -67,7 +38,6 @@ export function documentModel(html,url){
   $(e).remove()
  })
  if(!metadata.has('source')&&url)add('source',String(url))
- trimMenus($,base)
  const hasMain=$('main,article,h1').length>0
  // Resolve local section titles into headings. Keep cross-record references intact.
  if(hasMain)$('a[href^="#"],button[aria-controls]').each((_,e)=>{
