@@ -79,11 +79,22 @@ console.log(input)
 
 For pages rendered by JavaScript, use `clean(await page.content(), { url: page.url() })` with an existing Playwright page after the data has loaded. Keep the URL alongside the result to resolve relative links.
 
-The **hybrid** default uses Markdown for simple blocks, flat text tables with a unique header row, and simple lists and keeps HTML when structure carries meaning. A table can still have `rowspan`, `colspan`, and explicit header references. A footnote can still point to its target. The downstream model decides which fields to extract.
+### Choose an output mode
 
-**Try Compact Hybrid or Compact HTML in the playground.** Compact Hybrid deduplicates key-value metadata, strips generic layout markup, and converts simple content to Markdown while keeping complex relationships in HTML. Compact HTML keeps semantic tags and factual metadata as HTML while removing redundant wrappers. [See the comparison](COMPACT.md). In a source checkout use `mode: 'compact'` or `mode: 'compact-html'` in JavaScript, `mode="compact"` or `mode="compact-html"` in Python, or `--compact` with optional `--html` in the CLI. These options are absent from published version 1.0.1.
+| Mode | Output | Use it when |
+| --- | --- | --- |
+| **Hybrid** (default) | Markdown for simple content and HTML where tables, references, or nested structure need explicit relationships. | You want a balanced format for downstream extraction. Start here. |
+| **HTML** | Semantic HTML with selected attributes and explicit relationships. | Your extractor needs the source markup or handles HTML well. |
+| **Compact Hybrid** | Hybrid Markdown and relationship-bearing HTML, with generic layout markup and duplicate key-value metadata removed. | You want fewer tokens and can accept small extraction differences. |
+| **Compact HTML** | Semantic HTML with redundant wrappers removed. Factual metadata remains HTML. | You want HTML structure with less layout markup. |
+| **Semantic** | Deduplicated metadata followed by Markdown, retaining complex relationships in HTML. | You want a source-oriented metadata and content view. |
+| **Rules** | Output from the earlier configurable rules cleaner. | You need its legacy options. |
 
-**Semantic mode** starts with deduplicated metadata, followed by Markdown. Complex relationships may remain in HTML so their connections stay explicit. See [SEMANTIC.md](SEMANTIC.md) for the format details. In a source checkout, use `mode: 'semantic'` in JavaScript or `mode="semantic"` in Python, or pass `--semantic` to the CLI. The playground offers the same mode.
+**Start with Hybrid.** Calling `clean(html)` selects it in both languages. Hybrid, HTML, the Compact modes and Semantic share a small local classifier. Their main difference is how they represent the retained content. Rules bypasses the classifier. No mode calls a generative model.
+
+On the fixed 132-page panel, Hybrid used 240,620 tokens and scored 243/264 exact fields. Compact Hybrid used 221,072 and scored 241/264. Semantic used 197,016 and scored 239/264. See the [compact comparison](COMPACT.md) and [Semantic format](SEMANTIC.md).
+
+Current source supports every mode in JavaScript and Python. Use `mode: 'compact'` or `mode: 'compact-html'` in JavaScript, `mode="compact"` or `mode="compact-html"` in Python, and `--compact` with optional `--html` in the CLI. Semantic mode is available as `mode: 'semantic'`, `mode="semantic"`, or `--semantic`. Compact Hybrid, Compact HTML and Semantic require 1.1.0 or a recent source checkout. The Python package uses the same JavaScript engine through its bundled Node 24 runtime, and we test the npm package with Node.js 26.
 
 **Comparing modes in the playground.** Clean HTML intentionally retains semantic tags. Hybrid can convert a simple grid to Markdown but keeps merged cells and explicit header references in HTML. The main percentage compares against the original source. Expand **Benchmark baseline** to inspect the parsed document after script and style removal. The parser can add document wrappers and implicit table bodies to fragments.
 
@@ -184,7 +195,7 @@ const excerpt = select(html, { url, budget: 512, query: 'Pro storage' })
 console.log(input)
 ```
 
-Both functions are synchronous and return strings. Use `mode: 'hybrid'` (default), `'semantic'`, `'html'`, or `'rules'`. The older `'binding'` name aliases HTML mode. Passing a legacy option such as `links`, `tables`, `keep`, `lenient`, or `classify` to `clean` without a mode selects the rules cleaner.
+Both functions are synchronous and return strings. Use `mode: 'hybrid'` (default), `'semantic'`, `'html'`,  `'compact'`, `'compact-html'`, or `'rules'`. The older `'binding'` name aliases HTML mode. Passing a legacy option such as `links`, `tables`, `keep`, `lenient`, or `classify` to `clean` without a mode selects the rules cleaner.
 
 ## What survives cleaning?
 

@@ -24,6 +24,19 @@ with Cleaner() as cleaner:
         print(cleaner.clean(page))
 ```
 
-Hybrid mode returns Markdown with HTML where structure matters. Set `mode="html"` for compact HTML or `mode="rules"` for the earlier rules. Supply the final URL for relative links. The cleaner never fetches pages. Excerpts can omit facts. Treat output as untrusted data and limit resources for external input.
+Start with `clean(html, url=url)`. Hybrid is the default and keeps complex relationships in HTML. These modes use the same local installation. No model download or API key is required.
+
+| Mode | When to use it |
+|---|---|
+| `hybrid` | General extraction, especially when tables and footnotes matter |
+| `html` | A downstream parser expects HTML |
+| `compact` | Reduce wrapper markup and repeated metadata |
+| `compact-html` | Keep HTML while trimming layout wrappers |
+| `semantic` | Prefer readable Markdown with metadata up front and HTML for complex structures |
+| `rules` | Use the original rules without the trained filter |
+
+Compact and Semantic modes require 1.1.0 or a recent source checkout. The [comparison](https://github.com/chanatunbuilds/siftleaf/blob/main/SEMANTIC.md) reports extraction and token counts separately.
+
+Supply the final URL for relative links. The cleaner never fetches pages. Excerpts can omit facts. Treat output as untrusted data and limit resources for external input.
 
 [Playground](https://chanatunbuilds.github.io/siftleaf/) · [Project and benchmarks](https://github.com/chanatunbuilds/siftleaf)

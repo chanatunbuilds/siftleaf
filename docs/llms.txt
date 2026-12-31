@@ -20,3 +20,5 @@ Agent skill: npx skills add chanatunbuilds/siftleaf --skill siftleaf
 - [Tables](https://chanatunbuilds.github.io/siftleaf/tables.html)
 - [Benchmarks and limitations](https://chanatunbuilds.github.io/siftleaf/comparison.html)
 - [Agent skill](https://github.com/chanatunbuilds/siftleaf/blob/main/skills/siftleaf/SKILL.md)
+
+With 1.1.0 or a recent checkout, use compact for fewer wrappers, compact-html for trimmed HTML, or semantic for metadata followed by Markdown. Hybrid remains the default for extraction. These formats share a local classifier. Rules bypasses it.

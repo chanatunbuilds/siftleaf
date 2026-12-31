@@ -66,3 +66,9 @@ The candidate normalized duplicate navigation destinations, guarded repeated lin
 The same Qwen setup ran all 81 changed prompts. We reused 51 unchanged responses after matching page IDs and full prompt hashes. Timing compares the changed subset with its earlier run, so small differences could reflect machine load. Cleaning used three alternating passes after warmup across all 132 pages. The scorer ignored generated reference definitions and retained link labels. The two field losses occurred on groovy-lang.org and sysprogs.com. These scores do not isolate which change caused either miss.
 
 Output shrank on 38 pages, grew on 36 and had equal token counts on 58. The chanatun.com capture went from 557 to 556. The synthetic panel stayed at 807 tokens, 75/75 facts and 39/39 relationships.
+
+## Region filtering experiment
+
+We tested removing clusters of generic same-site links in navigation, headers and footers when the page also contained substantive content. The filter protected structured regions, descriptive text, external profiles and pricing links. It changed only 3 of 132 prompts. Qwen reran those three in full and scored all six fields correctly before and after. The other 129 responses matched by page ID and prompt hash.
+
+Output fell from 197,016 to 196,936 tokens. Strict and adjusted retention stayed at 381 and 396 of 396. Exact and alias scores stayed at 239 and 241 of 264. Three changed pages are too few to claim a speed difference. The 80-token saving did not justify removing potentially useful destinations, so we kept the existing renderer.
