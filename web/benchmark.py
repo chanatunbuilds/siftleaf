@@ -1,64 +1,112 @@
-"""Regenerate the README chart with Pillow and Lato. Data from COMPACT.md and SEMANTIC.md."""
+"""Regenerate the README charts with Pillow and Lato. Mode data from COMPACT.md and SEMANTIC.md."""
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-rows = [
-    ("Hybrid", 240620, 243, "6.188", "11.966"),
-    ("Compact Hybrid", 221072, 241, "6.382", "11.599"),
-    ("Semantic", 197016, 239, "5.912", "11.291"),
-    ("Clean HTML", 277453, 239, "6.583", "13.408"),
-    ("Compact HTML", 260711, 239, "6.687", "12.854"),
-    ("Rules only", 229395, 237, "—", "—"),
-]
-ink, white, green, muted = "#102218", "#f6f8ee", "#a3e635", "#b8d5bd"
-image = Image.new("RGB", (1440, 760), ink)
-draw = ImageDraw.Draw(image)
+themes = {
+    "": dict(bg="#ffffff", ink="#1f2328", muted="#59636e", grid="#d1d9e0", bar="#b4bcc4", accent="#3f7d0f"),
+    "-dark": dict(bg="#0d1117", ink="#f0f6fc", muted="#9198a1", grid="#3d444d", bar="#59636e", accent="#8fce3a"),
+}
+S = 2  # supersampling
 
-def label(x, y, text, size=30, color=white, align="l", weight="Bold"):
-    font = ImageFont.truetype(f"Lato-{weight}.ttf", size)
-    draw.text((x,y), text, fill=color, font=font, anchor=align+"m")
 
-label(54, 54, "SIFTLEAF   /   1.1.0                                      132 SITES     •     QWEN2.5 7B     •     RTX 3050 LAPTOP", 23, green)
-label(54, 122, "What each mode sends to the model", 54)
-for x, title in [(54,"MODE"), (755,"OUTPUT TOKENS"), (965,"EXACT / 264"), (1170,"MEDIAN (s)"), (1370,"P95 (s)")]:
-    label(x, 206, title, 22, muted, "l" if x==54 else "r")
-for i, (name, tokens, exact, median, tail) in enumerate(rows):
-    y = 261 + 66*i
-    draw.line((54,y-33,1380,y-33), fill="#34503d")
-    label(54,y,name,30,green if not i else white)
-    draw.rectangle((310,y-11,615,y+11),fill="#274433")
-    draw.rectangle((310,y-11,310+305*tokens/300000,y+11),fill=green if i<3 else muted)
-    for x, value in [(755,f"{tokens:,}"),(965,str(exact)),(1170,median),(1370,tail)]:
-        label(x,y,value,30,green if value in ("243","197,016","5.912","11.291") else white,"r")
-label(54,670,"Tokens across all pages (cl100k_base). Times run from HTML in memory to parsed JSON per page.",25,muted)
-label(54,710,"Separate warm runs on a reused panel. A dash means timing was unavailable.",25,muted)
-image.save("docs/benchmark.png")
+class Chart:
+    def __init__(self, height, theme):
+        self.t = theme
+        self.size = (1440, height)
+        self.image = Image.new("RGB", (1440 * S, height * S), theme["bg"])
+        self.draw = ImageDraw.Draw(self.image)
 
-# Read the public table so counts in the chart and the README stay in sync.
-from pathlib import Path
+    def text(self, x, y, value, color="ink", size=27, anchor="lm", weight="Regular"):
+        font = ImageFont.truetype(f"Lato-{weight}.ttf", size * S)
+        self.draw.text((x * S, y * S), value, fill=self.t[color], font=font, anchor=anchor)
 
+    def bar(self, x, y, width, color):
+        self.draw.rounded_rectangle((x * S, (y - 12) * S, (x + width) * S, (y + 12) * S), 4 * S,
+                                    fill=self.t[color], corners=(False, True, True, False))
+
+    def line(self, x1, y1, x2, y2, color="grid", width=1):
+        self.draw.line((x1 * S, y1 * S, x2 * S, y2 * S), fill=self.t[color], width=width * S)
+
+    def dot(self, x, y, color, filled=True):
+        box = ((x - 8) * S, (y - 8) * S, (x + 8) * S, (y + 8) * S)
+        self.draw.ellipse(box, fill=self.t[color] if filled else self.t["bg"], outline=self.t[color], width=3 * S)
+
+    def save(self, path):
+        self.image.resize(self.size, Image.LANCZOS).save(path)
+
+
+def rows(chart, names, top, step):
+    for i, name in enumerate(names):
+        first = i == 0
+        chart.text(40, top + step * i, name, "accent" if first else "ink", weight="Bold" if first else "Regular")
+
+
+def panel(chart, x, width, title, values, limit, top, step):
+    chart.text(x, top - 62, title, weight="Bold")
+    chart.line(x, top - 30, x, top + step * (len(values) - 1) + 30)
+    for i, value in enumerate(values):
+        y = top + step * i
+        length = width * value / limit
+        chart.bar(x, y, length, "accent" if i == 0 else "bar")
+        chart.text(x + length + 12, y, f"{value:,}", weight="Bold" if i == 0 else "Regular")
+
+
+# Read the public table so the chart and the README stay in sync.
 table = Path("README.md").read_text().split("| Pipeline | Output tokens | Labeled strings retained |")[1]
 pipelines = []
 for line in table.splitlines()[2:6]:
     name, *cells = [v.strip() for v in line.replace("**", "").split("|")[1:-1]]
-    values = [int(v.split("/")[0].replace(",", "")) for v in cells[:3]]
-    pipelines.append((name.replace("HTML without scripts and styles", "Stripped HTML"), values))
+    name = name.replace("HTML without scripts and styles", "Stripped HTML")
+    pipelines.append((name, [int(v.split("/")[0].replace(",", "")) for v in cells[:3]]))
 
-image = Image.new("RGB", (1440, 670), ink)
-draw = ImageDraw.Draw(image)
-label(52, 49, "SIFTLEAF    /    132 SITES                                      QWEN2.5 7B INSTRUCT    •    2 FIELDS PER PAGE", 23, green)
-label(52, 116, "Shorter pages or more correct answers?", 54)
-columns = [(373, "Output tokens ↓", 500000), (730, "Strings kept / 396 ↑", 396), (1085, "Exact fields / 264 ↑", 264)]
-for x, title, _ in columns:
-    label(x, 204, title, 28, muted)
-for i, (name, values) in enumerate(pipelines):
-    y = 283 + 82*i
-    draw.line((52,y-41,1388,y-41),fill="#34503d")
-    color = green if name == "Siftleaf Hybrid" else muted
-    label(52, y, name, 31, green if color == green else white)
-    for (x, _, limit), value in zip(columns, values):
-        draw.rectangle((x, y-12, x+185, y+12), fill="#34503d")
-        draw.rectangle((x, y-12, x+round(185*value/limit), y+12), fill=color)
-        label(x+297, y, f"{value:,}", 28, white, "r")
-label(52, 605, "Bars start at zero. Tokens use cl100k_base. Stripped HTML excludes scripts and styles.", 25, muted)
-label(52, 641, "String retention checks presence. Exact fields measure the downstream model’s answers.", 25, muted)
-image.save("docs/cleaner-comparison.png")
+# name, tokens, exact fields, median seconds, p95 seconds
+modes = [
+    ("Hybrid", 240620, 243, 6.188, 11.966),
+    ("Compact Hybrid", 221072, 241, 6.382, 11.599),
+    ("Semantic", 197016, 239, 5.912, 11.291),
+    ("Clean HTML", 277453, 239, 6.583, 13.408),
+    ("Compact HTML", 260711, 239, 6.687, 12.854),
+    ("Rules only", 229395, 237, None, None),
+]
+
+for suffix, theme in themes.items():
+    c = Chart(380, theme)
+    names = [name for name, _ in pipelines]
+    rows(c, names, 100, 72)
+    for i, (x, width, title, limit) in enumerate([
+        (330, 220, "Exact fields, of 264", 264),
+        (660, 220, "Labeled strings kept, of 396", 396),
+        (1010, 240, "Output tokens (fewer is better)", max(v[0] for _, v in pipelines)),
+    ]):
+        column = [v[[2, 1, 0][i]] for _, v in pipelines]
+        panel(c, x, width, title, column, limit, 100, 72)
+    c.save(f"docs/cleaner-comparison{suffix}.png")
+
+    c = Chart(560, theme)
+    rows(c, [m[0] for m in modes], 130, 72)
+    panel(c, 290, 180, "Exact fields, of 264", [m[2] for m in modes], 264, 130, 72)
+    panel(c, 610, 190, "Output tokens", [m[1] for m in modes], max(m[1] for m in modes), 130, 72)
+    x, width, limit = 960, 440, 14
+    c.text(x, 32, "Seconds per page", weight="Bold")
+    c.dot(x + 8, 68, "muted")
+    c.text(x + 24, 68, "median", "muted", 22)
+    c.dot(x + 130, 68, "muted", filled=False)
+    c.text(x + 146, 68, "95th percentile", "muted", 22)
+    for tick in range(0, 15, 2):
+        tx = x + width * tick / limit
+        c.line(tx, 100, tx, 520)
+        c.text(tx, 540, str(tick), "muted", 22, "mm")
+    for i, (_, _, _, median, p95) in enumerate(modes):
+        y = 130 + 72 * i
+        color = "accent" if i == 0 else "muted"
+        if median is None:
+            c.draw.rectangle(((x + 90) * S, (y - 16) * S, (x + 300) * S, (y + 16) * S), fill=theme["bg"])
+            c.text(x + 195, y, "not measured", "muted", 22, "mm")
+            continue
+        a, b = x + width * median / limit, x + width * p95 / limit
+        c.line(a, y, b, y, color, 3)
+        c.dot(a, y, color)
+        c.dot(b, y, color, filled=False)
+        c.text(a - 14, y, f"{median:.3f}", size=22, anchor="rm")
+        c.text(b, y - 24, f"{p95:.3f}", size=22, anchor="mm")
+    c.save(f"docs/benchmark{suffix}.png")

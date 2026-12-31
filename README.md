@@ -121,9 +121,15 @@ TypeScript declarations ship with the package for both `siftleaf` and `siftleaf/
 
 ### Siftleaf vs. Defuddle and Mozilla Readability
 
-![Siftleaf Hybrid scored 243 exact fields versus 233 for stripped HTML, 192 for Defuddle and 172 for Readability. Readability used the fewest tokens.](docs/cleaner-comparison.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/cleaner-comparison-dark.png">
+  <img src="docs/cleaner-comparison.png" alt="Siftleaf Hybrid scored 243 exact fields versus 233 for stripped HTML, 192 for Defuddle and 172 for Readability. Readability used the fewest tokens.">
+</picture>
 
 On 132 sites, Qwen2.5 7B Instruct extracted two fields per page from each pipeline’s full output. **Hybrid recovered 51 more exact fields than Defuddle and 71 more than Readability.** Both returned shorter outputs. Compared with sending stripped HTML directly, Hybrid saved 218,530 tokens and recovered 10 more fields.
+
+<details>
+<summary>Exact numbers</summary>
 
 | Pipeline | Output tokens | Labeled strings retained | Exact fields | With accepted variants |
 | --- | ---: | ---: | ---: | ---: |
@@ -131,6 +137,8 @@ On 132 sites, Qwen2.5 7B Instruct extracted two fields per page from each pipeli
 | HTML without scripts and styles | 459,150 | 396/396 | 233/264 | 235/264 |
 | Defuddle | 182,914 | 338/396 | 192/264 | 193/264 |
 | Mozilla Readability | **176,113** | 310/396 | 172/264 | 175/264 |
+
+</details>
 
 **What about Markdown?** In a [separate comparison on the same pages](SEMANTIC.md), Defuddle Markdown with frontmatter used 144,005 tokens and scored 192/264 exact fields. Siftleaf Semantic used 197,016 tokens and scored 239/264. We have no matched end-to-end timings for the other cleaners.
 
@@ -151,11 +159,17 @@ The 115-site panel favors smaller static sites. The 17 larger layouts include ta
 
 </details>
 
-![Six Siftleaf modes across 132 sites. Hybrid extracted 243 fields exactly. Semantic used 43,604 fewer tokens and extracted 239.](docs/benchmark.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/benchmark-dark.png">
+  <img src="docs/benchmark.png" alt="Six Siftleaf modes across 132 sites. Hybrid extracted 243 fields exactly. Semantic used 43,604 fewer tokens and extracted 239.">
+</picture>
 
 ### Siftleaf 1.1.0 on 132 sites
 
 **Hybrid got four more fields right. Semantic saved 43,604 tokens.** The same Qwen2.5 7B model read each full cleaned page. These separate warm runs measure HTML in memory through parsed JSON. Small timing differences may reflect system load.
+
+<details>
+<summary>Exact numbers</summary>
 
 | Mode | Output tokens | Exact fields | Median | p95 |
 | --- | ---: | ---: | ---: | ---: |
@@ -165,6 +179,8 @@ The 115-site panel favors smaller static sites. The 17 larger layouts include ta
 | Clean HTML | 277,453 | 239/264 | 6.583 s | 13.408 s |
 | Compact HTML | 260,711 | 239/264 | 6.687 s | 12.854 s |
 | Rules only | 229,395 | 237/264 | — | — |
+
+</details>
 
 The new modes kept 396/396 labeled strings after ignoring Markdown emphasis and code markers. Strict matches were 378 for Compact Hybrid, 381 for Semantic and 396 for Compact HTML. The original baseline was 459,150 tokens. The later study counted 459,561, so compare absolute outputs across runs. Rules timing was unavailable. [Study details](SEMANTIC.md) · [How Siftleaf was built](https://chanatun.com/blog/2026-12-28/) · [Compare modes](https://chanatunbuilds.github.io/siftleaf/#modes)
 
