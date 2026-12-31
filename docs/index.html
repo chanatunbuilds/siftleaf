@@ -2,7 +2,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https:; form-action 'none'; object-src 'none'; base-uri 'none'">
 <title>Siftleaf · HTML to Markdown for web scraping and LLMs</title>
 <meta name="description" content="Clean HTML for LLM extraction in your browser. Compare token counts, preserve tables and links, and install Siftleaf with npm or pip.">
-<link rel="canonical" href="https://chanatunbuilds.github.io/siftleaf/"><link rel=stylesheet href="style.css"><link rel=icon href="leaf.png">
+<link rel="canonical" href="https://chanatunbuilds.github.io/siftleaf/"><link rel=stylesheet href="style.css?v=120"><link rel=icon href="leaf.png">
 <header class=top><a class=brand href="./"><img width=36 height=36 src="leaf.png" alt="">siftleaf</a><nav aria-label=Main><a href="#modes">Modes</a><a href="#benchmark">Benchmark</a><a href="#guides">Guides</a><a href="https://github.com/chanatunbuilds/siftleaf">GitHub</a><button id=theme type=button aria-label="Switch color theme"><span aria-hidden=true>◐</span></button></nav></header>
 <main>
 <section class=hero><div><h1>Less HTML. <br>More context.</h1>
@@ -52,7 +52,8 @@
 <div><dd><span>243</span><span>/264</span></dd><dt>fields extracted exactly</dt></div>
 <div><dd><span>6</span><span>.18s</span></dd><dt>median from HTML to parsed JSON, RTX 3050 Laptop GPU</dt></div>
 </dl>
-<div class=scroll tabindex=0 role=region aria-label="Results by pipeline"><table><thead><tr><th scope=col>Pipeline</th><th scope=col>Output tokens</th><th scope=col>Labeled strings</th><th scope=col>Exact fields</th></tr></thead><tbody>
+<a class="chart light" href="cleaner-comparison.png?v=120"><img src="cleaner-comparison.png?v=120" width=1440 height=380 loading=lazy alt="On 132 sites, Siftleaf Hybrid got 243 of 264 fields exactly, stripped HTML 233, Defuddle 192 and Mozilla Readability 172. Readability used the fewest tokens."></a><a class="chart dark" href="cleaner-comparison-dark.png?v=120"><img src="cleaner-comparison-dark.png?v=120" width=1440 height=380 loading=lazy alt="On 132 sites, Siftleaf Hybrid got 243 of 264 fields exactly, stripped HTML 233, Defuddle 192 and Mozilla Readability 172. Readability used the fewest tokens."></a><a class="chart light" href="benchmark.png?v=120"><img src="benchmark.png?v=120" width=1440 height=560 loading=lazy alt="Six Siftleaf modes: exact fields, output tokens, and median and 95th percentile seconds per page."></a><a class="chart dark" href="benchmark-dark.png?v=120"><img src="benchmark-dark.png?v=120" width=1440 height=560 loading=lazy alt="Six Siftleaf modes: exact fields, output tokens, and median and 95th percentile seconds per page."></a>
+<details class=numbers><summary>Exact numbers</summary><div class=scroll tabindex=0 role=region aria-label="Results by pipeline"><table><thead><tr><th scope=col>Pipeline</th><th scope=col>Output tokens</th><th scope=col>Labeled strings</th><th scope=col>Exact fields</th></tr></thead><tbody>
 <tr class=ours><th scope=row>Siftleaf hybrid</th><td>240,620</td><td>396/396</td><td>243/264</td></tr>
 <tr><th scope=row>Siftleaf HTML</th><td>277,453</td><td>396/396</td><td>239/264</td></tr>
 <tr><th scope=row>Siftleaf rules</th><td>229,395</td><td>382/396</td><td>237/264</td></tr>
@@ -62,8 +63,8 @@
 <tr><th scope="row">Compact Hybrid</th><td>221,072</td><td>378/396</td><td>241/264</td></tr>
 <tr><th scope="row">Semantic</th><td>197,016</td><td>381/396</td><td>239/264</td></tr>
 <tr><th scope="row">Compact HTML</th><td>260,711</td><td>396/396</td><td>239/264</td></tr>
-</tbody></table></div>
-<p class=caveat>The new modes kept 396/396 labeled strings after ignoring Markdown emphasis and code markers. Strict matches were 378 for Compact Hybrid, 381 for Semantic and 396 for Compact HTML. The original baseline was 459,150 tokens. The later study counted 459,561, so compare absolute outputs across runs. <a href="benchmark.png?v=110">Compare median and p95 times</a>.</p>
+</tbody></table></div></details>
+<p class=caveat>The new modes kept 396/396 labeled strings after ignoring Markdown emphasis and code markers. Strict matches were 378 for Compact Hybrid, 381 for Semantic and 396 for Compact HTML. The original baseline was 459,150 tokens. The later study counted 459,561, so compare absolute outputs across runs.</p>
 <p class=caveat>Labels were AI-generated without independent human review, and the panels were reused during development.</p>
 </section>
 <section id=guides class=tiles aria-label=Guides>
