@@ -83,6 +83,8 @@ The **hybrid** default uses Markdown for simple blocks, flat text tables with a 
 
 **Try Compact Hybrid or Compact HTML in the playground.** Compact Hybrid deduplicates key-value metadata, strips generic layout markup, and converts simple content to Markdown while keeping complex relationships in HTML. Compact HTML keeps semantic tags and factual metadata as HTML while removing redundant wrappers. [See the comparison](COMPACT.md). In a source checkout use `mode: 'compact'` or `mode: 'compact-html'` in JavaScript, `mode="compact"` or `mode="compact-html"` in Python, or `--compact` with optional `--html` in the CLI. These options are absent from published version 1.0.1.
 
+**Semantic mode** starts with deduplicated metadata, followed by Markdown. Complex relationships may remain in HTML so their connections stay explicit. See [SEMANTIC.md](SEMANTIC.md) for the format details. In a source checkout, use `mode: 'semantic'` in JavaScript or `mode="semantic"` in Python, or pass `--semantic` to the CLI. The playground offers the same mode.
+
 **Comparing modes in the playground.** Clean HTML intentionally retains semantic tags. Hybrid can convert a simple grid to Markdown but keeps merged cells and explicit header references in HTML. The main percentage compares against the original source. Expand **Benchmark baseline** to inspect the parsed document after script and style removal. The parser can add document wrappers and implicit table bodies to fragments.
 
 ## Guides for developers and agents
@@ -156,6 +158,7 @@ node cli.js --pricing --budget 800 plans.html > plans.md
 | --- | --- |
 | `--url URL` | Supplies the page address for link resolution. It never fetches the URL. Keep this address with the output so relative links can be resolved. |
 | `--html` | Keeps the relationship-aware cleaner and emits HTML throughout. |
+| `--semantic` | Uses the source-oriented semantic format. Cannot be combined with `--compact`, `--html`, or `--rules`. |
 | `--rules` | Runs the earlier rules-only HTML cleaner. Mutually exclusive with `--html`. |
 | `--budget N` | Selects an excerpt within a positive `cl100k_base` token budget. |
 | `--query TEXT` | Ranks blocks for an excerpt. Used only with `--budget` or `--pricing`. |
@@ -181,7 +184,7 @@ const excerpt = select(html, { url, budget: 512, query: 'Pro storage' })
 console.log(input)
 ```
 
-Both functions are synchronous and return strings. Use `mode: 'hybrid'` (default), `'html'`, or `'rules'`. The older `'binding'` name aliases HTML mode. Passing a legacy option such as `links`, `tables`, `keep`, `lenient`, or `classify` to `clean` without a mode selects the rules cleaner.
+Both functions are synchronous and return strings. Use `mode: 'hybrid'` (default), `'semantic'`, `'html'`, or `'rules'`. The older `'binding'` name aliases HTML mode. Passing a legacy option such as `links`, `tables`, `keep`, `lenient`, or `classify` to `clean` without a mode selects the rules cleaner.
 
 ## What survives cleaning?
 

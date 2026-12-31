@@ -1,0 +1,55 @@
+# Semantic mode
+
+Use `clean(html, { mode: 'semantic', url })`, Python `clean(html, mode="semantic", url=url)`, or `node cli.js --semantic --url https://example.org/ page.html` from this checkout. Try **Semantic** in the [playground](https://chanatunbuilds.github.io/siftleaf/). The published 1.0.1 packages predate this option.
+
+The existing relationship-aware cleaner filters the page first. A second parse builds metadata, headings, paragraphs, records, lists, key-value pairs, grids and literal blocks. Contextual rules remove utility links and short menus in page chrome while retaining meaningful links. No new classifier was trained. Metadata aliases with identical values collapse into one field. Distinct values survive as arrays. The serializer uses Markdown for simple structures and falls back to HTML for complex tables, nested articles and explicit references. The output is untrusted extraction input. It cannot tell whether a server-rendered number is an uninitialized placeholder.
+
+## Regression panel
+
+On a single capture of chanatun.com, Hybrid used 1,125 tokens, Compact Hybrid 863, Semantic 557 and Defuddle Markdown 299. Semantic removed all 13 opening div tags and kept the LinkedIn, Google Scholar and gearbox details. Defuddle omitted those details.
+
+| Pipeline | Tokens | Strict / adjusted facts of 396 | Exact / alias fields of 264 | Clean median / p95 ms | End-to-end median / p95 s |
+|---|---:|---:|---:|---:|---:|
+| Hybrid | 240,620 | 396 / 396 | 243 / 245 | 4.79 / 12.16 | 6.188 / 11.966 |
+| Compact Hybrid | 221,072 | 378 / 396 | 241 / 243 | 3.83 / 11.09 | 6.382 / 11.599 |
+| Semantic | 197,016 | 381 / 396 | 239 / 241 | 7.70 / 16.38 | 5.912 / 11.291 |
+| Defuddle Markdown with frontmatter | 144,005 | 317 / 333 | 192 / 194 | 187.96 / 491.38 | — |
+
+| Pipeline | Adjusted facts per 1,000 tokens | Extra labeled phrase occurrences | Token difference after stripping HTML tags |
+|---|---:|---:|---:|
+| Hybrid | 1.64 | 4 | 97,514 |
+| Compact Hybrid | 1.79 | 16 | 70,221 |
+| Semantic | 2.00 | 19 | 38,099 |
+| Defuddle Markdown | 2.31 | 12 | 7,770 |
+
+Hybrid remains the default. Semantic lost four exact fields against Hybrid and repeated more labeled phrases. It recovered 47 more exact fields than Defuddle at a cost of 53,011 more input tokens. Generic layout removal does not guarantee a correct association between every fact and its entity.
+
+The 132 fixed captures are a reused regression panel. Raw HTML after script and style removal used 459,561 cl100k_base tokens. Strict matching removes link destinations and checks whitespace-normalized body text. Adjusted matching also accepts matches after removing paired emphasis and code markers. Repeats count extra occurrences of the labeled phrases in that normalized text. The tag difference retokenizes after removing tag-shaped syntax, including some useful structure and possibly literal examples. Density depends on label coverage.
+
+Qwen2.5 7B Q4_K_M ran locally on an RTX 3050 Laptop GPU with 18 GPU layers, 12,288 context, greedy constrained JSON, seed 42 and a 128-token response cap. Each page supplied two field descriptions. The runner checked that the full prompt remained in context. We verified page IDs and prompt hashes for all four pipelines. Hybrid and Compact Hybrid use earlier extraction runs. Semantic and Defuddle ran separately on the same captures. Treat timing differences as descriptive. Cleaning times are single-pass diagnostics, including JSDOM for Defuddle. End-to-end begins with HTML in memory and ends at parsed JSON with a warm model. Defuddle Markdown was precomputed, so only the extraction step was timed at 5.043 / 10.264 seconds median / p95 versus 5.897 / 11.264 for Semantic excluding cleaning. Times are truncated.
+
+## Synthetic checks
+
+| Pipeline | Tokens | Fact values | Key and value on same row | Boilerplate retained |
+|---|---:|---:|---:|---:|
+| Hybrid | 1,271 | 75/75 | 39/39 | 21/21 |
+| Compact Hybrid | 1,112 | 75/75 | 39/39 | 21/21 |
+| Semantic | 807 | 75/75 | 39/39 | 9/21 |
+| Defuddle Markdown | 1,054 | 75/75 | 29/39 | 0/21 |
+
+These 12 authored examples were used during development. Key-before-value on one line or HTML row is a proxy. It penalizes valid multiline output and does not measure downstream understanding. Boilerplate annotations are subjective. The real captures lack these labels.
+
+## Reproduce the public checks
+
+Run from the repository root with Node 24 or newer. Comparator dependencies stay outside the package.
+
+```sh
+npm ci
+npm test
+node semantic/benchmark.mjs
+deps=$(mktemp -d)
+npm install --prefix "$deps" defuddle@0.19.13 jsdom@31.3.0
+DEFUDDLE_DIR="$deps" node semantic/benchmark.mjs
+```
+
+Supply a local JSON array matching [fixtures](semantic/fixtures.json) as the first argument to benchmark other pages. The comparator uses Defuddle's Markdown option and CLI frontmatter formatter. The public script measures representation quality. The private captures, field labels and GPU run are not distributed.
