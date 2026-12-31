@@ -11,7 +11,7 @@ Agent skill: npx skills add chanatunbuilds/siftleaf --skill siftleaf
 
 ## Resources
 
-- [Tested Crawlee, LangChain and Scrapy integrations](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations)
+- [Tested integrations, versions and entry points](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations): Crawlee, LangChain, LlamaIndex, Browser Use, Vercel AI SDK, Scrapy
 - [API and CLI](https://github.com/chanatunbuilds/siftleaf#javascript-api)
 - [Machine-readable input and output examples](https://chanatunbuilds.github.io/siftleaf/examples.json)
 - [Integration recipes](https://chanatunbuilds.github.io/siftleaf/integrations.html)
