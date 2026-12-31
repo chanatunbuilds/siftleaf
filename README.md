@@ -121,6 +121,8 @@ TypeScript declarations ship with the package for both `siftleaf` and `siftleaf/
 
 ### Siftleaf vs. Defuddle and Mozilla Readability
 
+![Siftleaf Hybrid scored 243 exact fields versus 233 for stripped HTML, 192 for Defuddle and 172 for Readability. Readability used the fewest tokens.](docs/cleaner-comparison.png)
+
 On 132 sites, Qwen2.5 7B Instruct extracted two fields per page from each pipeline’s full output. **Hybrid recovered 51 more exact fields than Defuddle and 71 more than Readability.** Both returned shorter outputs. Compared with sending stripped HTML directly, Hybrid saved 218,530 tokens and recovered 10 more fields.
 
 | Pipeline | Output tokens | Labeled strings retained | Exact fields | With accepted variants |

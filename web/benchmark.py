@@ -32,3 +32,33 @@ for i, (name, tokens, exact, median, tail) in enumerate(rows):
 label(54,670,"Tokens across all pages (cl100k_base). Times run from HTML in memory to parsed JSON per page.",25,muted)
 label(54,710,"Separate warm runs on a reused panel. A dash means timing was unavailable.",25,muted)
 image.save("docs/benchmark.png")
+
+# Read the public table so counts in the chart and the README stay in sync.
+from pathlib import Path
+
+table = Path("README.md").read_text().split("| Pipeline | Output tokens | Labeled strings retained |")[1]
+pipelines = []
+for line in table.splitlines()[2:6]:
+    name, *cells = [v.strip() for v in line.replace("**", "").split("|")[1:-1]]
+    values = [int(v.split("/")[0].replace(",", "")) for v in cells[:3]]
+    pipelines.append((name.replace("HTML without scripts and styles", "Stripped HTML"), values))
+
+image = Image.new("RGB", (1440, 670), ink)
+draw = ImageDraw.Draw(image)
+label(52, 49, "SIFTLEAF    /    132 SITES                                      QWEN2.5 7B INSTRUCT    •    2 FIELDS PER PAGE", 23, green)
+label(52, 116, "Shorter pages or more correct answers?", 54)
+columns = [(373, "Output tokens ↓", 500000), (730, "Strings kept / 396 ↑", 396), (1085, "Exact fields / 264 ↑", 264)]
+for x, title, _ in columns:
+    label(x, 204, title, 28, muted)
+for i, (name, values) in enumerate(pipelines):
+    y = 283 + 82*i
+    draw.line((52,y-41,1388,y-41),fill="#34503d")
+    color = green if name == "Siftleaf Hybrid" else muted
+    label(52, y, name, 31, green if color == green else white)
+    for (x, _, limit), value in zip(columns, values):
+        draw.rectangle((x, y-12, x+185, y+12), fill="#34503d")
+        draw.rectangle((x, y-12, x+round(185*value/limit), y+12), fill=color)
+        label(x+297, y, f"{value:,}", 28, white, "r")
+label(52, 605, "Bars start at zero. Tokens use cl100k_base. Stripped HTML excludes scripts and styles.", 25, muted)
+label(52, 641, "String retention checks presence. Exact fields measure the downstream model’s answers.", 25, muted)
+image.save("docs/cleaner-comparison.png")
