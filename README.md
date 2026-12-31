@@ -10,6 +10,8 @@
 
 On 132 sites, Siftleaf used **47.59% fewer tokens** than script- and style-stripped HTML and retained **396/396 labeled strings**. A local Qwen run took **6.18 seconds median** from HTML to parsed JSON on an RTX 3050 Laptop GPU.
 
+[Siftleaf 1.1.0](https://github.com/chanatunbuilds/siftleaf/releases/tag/v1.1.0) adds Compact Hybrid, Compact HTML and Semantic. [Compare all six modes](#benchmarks).
+
 [![Pricing and table examples in the live playground, showing source, cleaned text and token counts side by side](docs/demo.gif)](https://chanatunbuilds.github.io/siftleaf/)
 
 Enter a public HTTPS URL or paste HTML in the playground. The playground first fetches directly without cookies. If a network or CORS error occurs, the playground automatically sends the public URL, including its query string, to the Siftleaf Worker on Cloudflare. Avoid signed links and private URLs. For blocked or JavaScript-rendered pages, paste the HTML or use the [Playwright recipe](https://chanatunbuilds.github.io/siftleaf/playwright.html). Pasted HTML stays in your browser. Its timer measures cleaning only. The Node.js library runs on CPU without a browser, API key, GPU or model download.
@@ -94,7 +96,7 @@ For pages rendered by JavaScript, use `clean(await page.content(), { url: page.u
 
 On the fixed 132-page panel, Hybrid used 240,620 tokens and scored 243/264 exact fields. Compact Hybrid used 221,072 and scored 241/264. Semantic used 197,016 and scored 239/264. See the [compact comparison](COMPACT.md) and [Semantic format](SEMANTIC.md).
 
-Current source supports every mode in JavaScript and Python. Use `mode: 'compact'` or `mode: 'compact-html'` in JavaScript, `mode="compact"` or `mode="compact-html"` in Python, and `--compact` with optional `--html` in the CLI. Semantic mode is available as `mode: 'semantic'`, `mode="semantic"`, or `--semantic`. Compact Hybrid, Compact HTML and Semantic require 1.1.0 or a recent source checkout. The Python package uses the same JavaScript engine through its bundled Node 24 runtime, and we test the npm package with Node.js 26.
+Siftleaf 1.1.0 supports every mode in JavaScript and Python. Use `mode: 'compact'` or `mode: 'compact-html'` in JavaScript, `mode="compact"` or `mode="compact-html"` in Python, and `--compact` with optional `--html` in the CLI. Semantic mode is available as `mode: 'semantic'`, `mode="semantic"`, or `--semantic`. The Python package uses the same JavaScript engine through its bundled Node 24 runtime, and we test the npm package with Node.js 26.
 
 **Comparing modes in the playground.** Clean HTML intentionally retains semantic tags. Hybrid can convert a simple grid to Markdown but keeps merged cells and explicit header references in HTML. The main percentage compares against the original source. Expand **Benchmark baseline** to inspect the parsed document after script and style removal. The parser can add document wrappers and implicit table bodies to fragments.
 
@@ -117,9 +119,24 @@ TypeScript declarations ship with the package for both `siftleaf` and `siftleaf/
 
 ## Benchmarks
 
-![Compression against exact extraction accuracy and paired end-to-end latency](docs/benchmark.png)
+![Six Siftleaf modes across 132 sites. Hybrid extracted 243 fields exactly. Semantic used 43,604 fewer tokens and extracted 239.](docs/benchmark.png)
 
-### End-to-end extraction
+### Siftleaf 1.1.0 on 132 sites
+
+**Hybrid got four more fields right. Semantic saved 43,604 tokens.** The same Qwen2.5 7B model read each full cleaned page. These separate warm runs measure HTML in memory through parsed JSON. Small timing differences may reflect system load.
+
+| Mode | Output tokens | Exact fields | Median | p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Hybrid | 240,620 | 243/264 | 6.188 s | 11.966 s |
+| Compact Hybrid | 221,072 | 241/264 | 6.382 s | 11.599 s |
+| Semantic | 197,016 | 239/264 | 5.912 s | 11.291 s |
+| Clean HTML | 277,453 | 239/264 | 6.583 s | 13.408 s |
+| Compact HTML | 260,711 | 239/264 | 6.687 s | 12.854 s |
+| Rules only | 229,395 | 237/264 | — | — |
+
+The new modes kept 396/396 labeled strings after ignoring Markdown emphasis and code markers. Strict matches were 378 for Compact Hybrid, 381 for Semantic and 396 for Compact HTML. The original baseline was 459,150 tokens. The later study counted 459,561, so compare absolute outputs across runs. Rules timing was unavailable. [Study details](SEMANTIC.md) · [How Siftleaf was built](https://chanatun.com/blog/2026-12-28/) · [Compare modes](https://chanatunbuilds.github.io/siftleaf/#modes)
+
+### Earlier paired Hybrid timing
 
 | Siftleaf mode | Median | p95 | Exact fields |
 | --- | ---: | ---: | ---: |
@@ -128,9 +145,9 @@ TypeScript declarations ship with the package for both `siftleaf` and `siftleaf/
 
 Mean latency went from 6,843.41 to 6,859.10 ms. This run shows no clear speed advantage. Current hybrid finished first on **66 of 132 pages**. The run resumed after 109 pairs with another warmup. Each page ran once per mode in alternating order after warmup. Timing starts with HTML in memory and includes cleaning, prompt processing, generation and JSON parsing. It excludes fetching and model loading. Only these two modes were timed together.
 
-RTX 3050 Laptop GPU · Qwen2.5 7B Instruct Q4_K_M · 18 GPU layers · 12,288-token context · batch 384 · greedy decoding. Chart seconds are truncated to two decimals.
+RTX 3050 Laptop GPU · Qwen2.5 7B Instruct Q4_K_M · 18 GPU layers · 12,288-token context · batch 384 · greedy decoding. Chart seconds are truncated to three decimals.
 
-### Token counts and extraction accuracy
+### Original comparison with other cleaners
 
 The comparison reused cached answers for identical prompts and ran 60 changed prompts in full. Competitor extraction scores come from earlier runs on the same panel. The source pages, per-site labels, extraction logs and original training records are excluded from this release. The full study cannot be reproduced from this checkout alone.
 

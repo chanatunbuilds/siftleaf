@@ -24,15 +24,19 @@
         <tr><th scope="row">Siftleaf rules</th><td>229,395</td><td>382/396</td><td>237/264</td></tr>
         <tr><th scope="row">Siftleaf HTML</th><td>277,453</td><td>396/396</td><td>239/264</td></tr>
         <tr><th scope="row">Siftleaf hybrid</th><td>240,620</td><td>396/396</td><td>243/264</td></tr>
-      </tbody>
+      <tr><th scope="row">Compact Hybrid</th><td>221,072</td><td>378/396</td><td>241/264</td></tr>
+<tr><th scope="row">Semantic</th><td>197,016</td><td>381/396</td><td>239/264</td></tr>
+<tr><th scope="row">Compact HTML</th><td>260,711</td><td>396/396</td><td>239/264</td></tr>
+</tbody>
     </table>
     <p>Readability and Defuddle produced shorter outputs in this run. Siftleaf hybrid used 47.59% fewer tokens than script- and style-stripped source HTML and retained all 396 labeled strings. Presence of a labeled string does not prove that every fact survived or that a model will associate it correctly.</p>
 
-    <h2>How the approaches differ</h2>
+    <p class=caveat>The new modes kept 396/396 labeled strings after ignoring Markdown emphasis and code markers. Strict matches were 378 for Compact Hybrid, 381 for Semantic and 396 for Compact HTML. The original baseline was 459,150 tokens. The later study counted 459,561, so compare absolute outputs across runs. <a href="benchmark.png?v=110">Compare median and p95 times</a>.</p>
+<h2>How the approaches differ</h2>
     <ul>
       <li><strong>Readability:</strong> a focused choice for extracting the main readable article from a page.</li>
       <li><strong>Defuddle:</strong> a readable-content extractor with structured page details; compare its output against the fields and relationships your task needs.</li>
-      <li><strong>Siftleaf:</strong> accepts HTML you already fetched, cleans locally, and offers hybrid Markdown plus HTML, clean HTML, and rules modes. It keeps structure when it carries meaning, including merged table cells and explicit header references.</li>
+      <li><strong>Siftleaf:</strong> accepts HTML you already fetched, cleans locally, and offers <a href="./#modes">six output modes</a> including Semantic and Compact HTML. It keeps structure when it carries meaning, including merged table cells and explicit header references.</li>
     </ul>
 
     <h2>Limits and choosing a tool</h2>

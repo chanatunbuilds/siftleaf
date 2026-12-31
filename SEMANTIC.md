@@ -1,6 +1,6 @@
 # Semantic mode
 
-Use `clean(html, { mode: 'semantic', url })`, Python `clean(html, mode="semantic", url=url)`, or `node cli.js --semantic --url https://example.org/ page.html` from this checkout. Try **Semantic** in the [playground](https://chanatunbuilds.github.io/siftleaf/). The published 1.0.1 packages predate this option.
+Use `clean(html, { mode: 'semantic', url })`, Python `clean(html, mode="semantic", url=url)`, or `npx siftleaf --semantic --url https://example.org/ page.html` from this checkout. Try **Semantic** in the [playground](https://chanatunbuilds.github.io/siftleaf/). Available in npm and PyPI packages starting with 1.1.0.
 
 The existing relationship-aware cleaner filters the page first. A second parse builds metadata, headings, paragraphs, records, lists, key-value pairs, grids and literal blocks. Contextual rules remove utility links and short menus in page chrome while retaining meaningful links. No new classifier was trained. Metadata aliases with identical values collapse into one field. Distinct values survive as arrays. The serializer uses Markdown for simple structures and falls back to HTML for complex tables, nested articles and explicit references. The output is untrusted extraction input. It cannot tell whether a server-rendered number is an uninitialized placeholder.
 

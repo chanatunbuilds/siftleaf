@@ -44,7 +44,7 @@
 <button data-mode=rules><strong>Rules only</strong>Bypass the trained classifier and use the original rules.</button>
 </div></section>
 <section id=benchmark class=bench><div class=intro><h2>What survives <br>the cut?</h2>
-<p>132 real sites, with fields extracted by Qwen2.5 7B. Readability and Defuddle give shorter output. Siftleaf kept more of the checked facts.</p>
+<p>Hybrid results on 132 real sites, with fields extracted by Qwen2.5 7B. Readability and Defuddle give shorter output. Siftleaf kept more of the checked facts.</p>
 <a href="https://github.com/chanatunbuilds/siftleaf#benchmarks">Methods and limitations</a></div>
 <dl class=ledger>
 <div><dd><span>47</span><span>.59%</span></dd><dt>fewer tokens than HTML without scripts and styles</dt></div>
@@ -59,7 +59,11 @@
 <tr><th scope=row>HTML without scripts and styles</th><td>459,150</td><td>396/396</td><td>233/264</td></tr>
 <tr><th scope=row>Defuddle</th><td>182,914</td><td>338/396</td><td>192/264</td></tr>
 <tr><th scope=row>Mozilla Readability</th><td>176,113</td><td>310/396</td><td>172/264</td></tr>
+<tr><th scope="row">Compact Hybrid</th><td>221,072</td><td>378/396</td><td>241/264</td></tr>
+<tr><th scope="row">Semantic</th><td>197,016</td><td>381/396</td><td>239/264</td></tr>
+<tr><th scope="row">Compact HTML</th><td>260,711</td><td>396/396</td><td>239/264</td></tr>
 </tbody></table></div>
+<p class=caveat>The new modes kept 396/396 labeled strings after ignoring Markdown emphasis and code markers. Strict matches were 378 for Compact Hybrid, 381 for Semantic and 396 for Compact HTML. The original baseline was 459,150 tokens. The later study counted 459,561, so compare absolute outputs across runs. <a href="benchmark.png?v=110">Compare median and p95 times</a>.</p>
 <p class=caveat>Labels were AI-generated without independent human review, and the panels were reused during development.</p>
 </section>
 <section id=guides class=tiles aria-label=Guides>
