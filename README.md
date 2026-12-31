@@ -8,7 +8,7 @@
 
 ![Node.js](https://img.shields.io/badge/Node.js-26-162a1c) ![License](https://img.shields.io/badge/license-MIT-a3e635) ![Runtime](https://img.shields.io/badge/CPU-local-a5b4fc)
 
-On 132 sites, Siftleaf used **47.59% fewer tokens** than script- and style-stripped HTML and retained **396/396 labeled strings**. A local Qwen run took **6.18 seconds median** from HTML to parsed JSON on an RTX 3050 Laptop GPU.
+On 132 sites, Siftleaf used **47.59% fewer tokens** than script- and style-stripped HTML and retained **396/396 labeled strings**. Qwen extracted **243/264 fields exactly**, compared with [192 for Defuddle and 172 for Mozilla Readability](#benchmarks). A local Qwen run took **6.18 seconds median** from HTML to parsed JSON on an RTX 3050 Laptop GPU.
 
 [Siftleaf 1.1.0](https://github.com/chanatunbuilds/siftleaf/releases/tag/v1.1.0) adds Compact Hybrid, Compact HTML and Semantic. [Compare all six modes](#benchmarks).
 
@@ -119,6 +119,36 @@ TypeScript declarations ship with the package for both `siftleaf` and `siftleaf/
 
 ## Benchmarks
 
+### Siftleaf vs. Defuddle and Mozilla Readability
+
+On 132 sites, Qwen2.5 7B Instruct extracted two fields per page from each pipeline’s full output. **Hybrid recovered 51 more exact fields than Defuddle and 71 more than Readability.** Both returned shorter outputs. Compared with sending stripped HTML directly, Hybrid saved 218,530 tokens and recovered 10 more fields.
+
+| Pipeline | Output tokens | Labeled strings retained | Exact fields | With accepted variants |
+| --- | ---: | ---: | ---: | ---: |
+| **Siftleaf Hybrid** | 240,620 | **396/396** | **243/264** | **245/264** |
+| HTML without scripts and styles | 459,150 | 396/396 | 233/264 | 235/264 |
+| Defuddle | 182,914 | 338/396 | 192/264 | 193/264 |
+| Mozilla Readability | **176,113** | 310/396 | 172/264 | 175/264 |
+
+**What about Markdown?** In a [separate comparison on the same pages](SEMANTIC.md), Defuddle Markdown with frontmatter used 144,005 tokens and scored 192/264 exact fields. Siftleaf Semantic used 197,016 tokens and scored 239/264. We have no matched end-to-end timings for the other cleaners.
+
+<details>
+<summary>Scoring, limitations and earlier Siftleaf results</summary>
+
+The comparison reused cached answers for identical prompts and ran 60 changed prompts in full. Competitor extraction scores come from earlier runs on the same panel. The source pages, per-site labels, extraction logs and original training records are excluded from this release. The full study cannot be reproduced from this checkout alone.
+
+| Pipeline | Output tokens | Labeled strings | Exact fields | Fields with accepted variants |
+| --- | ---: | ---: | ---: | ---: |
+| Siftleaf rules | 229,395 | 382/396 | 237/264 | 239/264 |
+| Siftleaf HTML | 277,453 | 396/396 | 239/264 | 241/264 |
+| Previous hybrid | 242,478 | 396/396 | 242/264 | 244/264 |
+
+The tokenizer was `cl100k_base`. Exact scoring normalizes whitespace. The last column also allows predefined equivalents and limited punctuation differences.
+
+The 115-site panel favors smaller static sites. The 17 larger layouts include tables, lists, and repeated cards. Labels were AI-generated without independent human review. These panels have been reused during development. A perfect string score cannot guarantee that every fact survived or that a model will associate it correctly.
+
+</details>
+
 ![Six Siftleaf modes across 132 sites. Hybrid extracted 243 fields exactly. Semantic used 43,604 fewer tokens and extracted 239.](docs/benchmark.png)
 
 ### Siftleaf 1.1.0 on 132 sites
@@ -146,26 +176,6 @@ The new modes kept 396/396 labeled strings after ignoring Markdown emphasis and 
 Mean latency went from 6,843.41 to 6,859.10 ms. This run shows no clear speed advantage. Current hybrid finished first on **66 of 132 pages**. The run resumed after 109 pairs with another warmup. Each page ran once per mode in alternating order after warmup. Timing starts with HTML in memory and includes cleaning, prompt processing, generation and JSON parsing. It excludes fetching and model loading. Only these two modes were timed together.
 
 RTX 3050 Laptop GPU · Qwen2.5 7B Instruct Q4_K_M · 18 GPU layers · 12,288-token context · batch 384 · greedy decoding. Chart seconds are truncated to three decimals.
-
-### Original comparison with other cleaners
-
-The comparison reused cached answers for identical prompts and ran 60 changed prompts in full. Competitor extraction scores come from earlier runs on the same panel. The source pages, per-site labels, extraction logs and original training records are excluded from this release. The full study cannot be reproduced from this checkout alone.
-
-On **132 real sites**, the default used **47.59% fewer tokens** than HTML already stripped of scripts and styles. It retained **396 of 396 labeled strings**. That measures presence, so we also asked Qwen2.5 7B Instruct to extract two fields per page from each pipeline's full output.
-
-| Pipeline | Output tokens | Labeled strings | Exact fields | Fields with accepted variants |
-| --- | ---: | ---: | ---: | ---: |
-| HTML without scripts and styles | 459,150 | 396/396 | 233/264 | 235/264 |
-| Mozilla Readability | 176,113 | 310/396 | 172/264 | 175/264 |
-| Defuddle | 182,914 | 338/396 | 192/264 | 193/264 |
-| Siftleaf rules | 229,395 | 382/396 | 237/264 | 239/264 |
-| Siftleaf HTML | 277,453 | 396/396 | 239/264 | 241/264 |
-| Previous hybrid | 242,478 | 396/396 | 242/264 | 244/264 |
-| **Siftleaf hybrid** | **240,620** | **396/396** | **243/264** | **245/264** |
-
-Readability and Defuddle produced shorter outputs. Siftleaf retained more of the checked facts on these pages. The tokenizer was `cl100k_base`. Exact scoring normalizes whitespace. The last column also allows predefined equivalents and limited punctuation differences.
-
-The 115-site panel favors smaller static sites. The 17 larger layouts include tables, lists, and repeated cards. Labels were AI-generated without independent human review. These panels have been reused during development. A perfect string score cannot guarantee that every fact survived or that a model will associate it correctly.
 
 ## Using the source checkout
 
