@@ -40,5 +40,35 @@
       "budget": 128
     },
     "output": "Shipping takes 3 days."
+  },
+  {
+    "module": "siftleaf",
+    "fn": "clean",
+    "html": "<title>Inventory</title><div><h2>Stock</h2><p>12 units</p></div>",
+    "options": {
+      "mode": "compact",
+      "url": "https://example.org/stock"
+    },
+    "output": "Title: Inventory\n\n## Stock\n\n12 units"
+  },
+  {
+    "module": "siftleaf",
+    "fn": "clean",
+    "html": "<title>Inventory</title><div><h2>Stock</h2><p>12 units</p></div>",
+    "options": {
+      "mode": "compact-html",
+      "url": "https://example.org/stock"
+    },
+    "output": "<title>Inventory</title>\n<h2>Stock</h2><p>12 units</p>"
+  },
+  {
+    "module": "siftleaf",
+    "fn": "clean",
+    "html": "<title>Inventory</title><div><h2>Stock</h2><p>12 units</p></div>",
+    "options": {
+      "mode": "semantic",
+      "url": "https://example.org/stock"
+    },
+    "output": "---\ntitle: \"Inventory\"\nsource: \"https://example.org/stock\"\n---\n\n## Stock\n\n12 units"
   }
 ]

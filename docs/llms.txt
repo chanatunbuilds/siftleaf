@@ -22,3 +22,9 @@ Agent skill: npx skills add chanatunbuilds/siftleaf --skill siftleaf
 - [Agent skill](https://github.com/chanatunbuilds/siftleaf/blob/main/skills/siftleaf/SKILL.md)
 
 With 1.1.0 or a recent checkout, use compact for fewer wrappers, compact-html for trimmed HTML, or semantic for metadata followed by Markdown. Hybrid remains the default for extraction. These formats share a local classifier. Rules bypasses it.
+
+- [Compare all six modes](https://chanatunbuilds.github.io/siftleaf/#modes)
+- [1.1.0 results and scoring](https://github.com/chanatunbuilds/siftleaf/blob/main/SEMANTIC.md)
+- [Build notes and tradeoffs](https://chanatun.com/blog/2026-12-28/)
+
+Use clean(html, { url, mode: 'semantic' }) in JavaScript or clean(html, url=url, mode="semantic") in Python. On 132 reused pages Hybrid scored 243/264 exact fields vs 239/264 for Semantic. Verify results on your own pages.
