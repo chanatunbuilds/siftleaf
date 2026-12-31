@@ -1,2 +1,2 @@
-siftleaf==1.0.1
-langchain-core==1.2.17
+siftleaf==1.1.0
+langchain-core==1.9.8

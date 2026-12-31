@@ -29,7 +29,13 @@ Only documents whose metadata contains `content_type="text/html"` are
 transformed; other documents are returned as-is. The default `url_key="url"`
 passes that metadata value to Siftleaf for resolving relative links. Set
 `url_key=None` to disable URL lookup. `mode` is passed to Siftleaf (`hybrid`,
-`html`, `binding`, or `rules`).
+`compact`, `compact-html`, `semantic`, `html`, `binding`, or `rules`).
+
+## Limitations
+
+Run the transformer before splitting. Output can contain HTML tables, and a
+character-based splitter can separate a row from its header. The transformer
+starts one Node worker per batch, so pass many documents in one call.
 
 Run offline integration tests after installing the requirements:
 
