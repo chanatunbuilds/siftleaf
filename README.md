@@ -113,6 +113,9 @@ With [Playwright](https://chanatunbuilds.github.io/siftleaf/playwright.html), wa
 - [Crawlee request handlers for JavaScript and Python](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/crawlee)
 - [LangChain document transformer](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/langchain)
 - [Scrapy item pipeline](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/scrapy)
+- [LlamaIndex HTML reader](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/llamaindex)
+- [Vercel AI SDK web fetch adapter](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/ai-sdk)
+- [Browser Use page compression](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/browser-use)
 - [Integration recipes](https://chanatunbuilds.github.io/siftleaf/integrations.html)
 
 TypeScript declarations ship with the package for both `siftleaf` and `siftleaf/select.js`. For agent integrations, see [llms.txt](https://chanatunbuilds.github.io/siftleaf/llms.txt), [tested JSON examples](https://chanatunbuilds.github.io/siftleaf/examples.json) and the [Siftleaf skill](https://github.com/chanatunbuilds/siftleaf/blob/main/skills/siftleaf/SKILL.md).

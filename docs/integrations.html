@@ -21,6 +21,9 @@
         <li><a href="https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/crawlee">Crawlee request handlers</a> send cleaned input and the final URL to your callback in JavaScript or Python.</li>
         <li><a href="https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/langchain">LangChain transformer</a> cleans documents marked as HTML before chunking while retaining IDs and metadata.</li>
         <li><a href="https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/scrapy">Scrapy item pipeline</a> adds cleaned text to an item before export.</li>
+        <li><a href="https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/llamaindex">LlamaIndex HTML reader</a> loads local HTML files as documents.</li>
+        <li><a href="https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/ai-sdk">Vercel AI SDK adapter</a> cleans pages for the first-party web fetch tool.</li>
+        <li><a href="https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/browser-use">Browser Use page compression</a> offers the agent an optional cleaned copy of the rendered page.</li>
       </ul>
     </section>
     <section id="python">
@@ -33,6 +36,39 @@ with Cleaner() as cleaner:
     for html in ["&lt;h2&gt;Team&lt;/h2&gt;", "&lt;p&gt;5 seats&lt;/p&gt;"]:
         print(cleaner.clean(html))</code></pre>
     </section>
+    <section id="llamaindex">
+      <h2>LlamaIndex</h2>
+      <p>Copy <code>siftleaf_reader.py</code> into your project. It reads local HTML files and fetches nothing. <a href="https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/llamaindex">Source, tests and limitations</a>.</p>
+      <pre><code>from llama_index.core import SimpleDirectoryReader
+from siftleaf_reader import SiftleafReader
+
+with SiftleafReader() as reader:
+    documents = SimpleDirectoryReader(
+        "pages", file_extractor={".html": reader}, raise_on_error=True
+    ).load_data()</code></pre>
+    </section>
+
+    <section id="ai-sdk">
+      <h2>Vercel AI SDK</h2>
+      <p>The first-party web fetch tool already extracts main content. Copy <code>siftleaf-fetch.js</code> when you need the tables and metadata that extraction can drop. It returns more tokens. <a href="https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/ai-sdk">Source, tests and limitations</a>.</p>
+      <pre><code>import { createWebFetchTool } from '@ai-sdk/tool-web-fetch'
+import { siftleafFetch } from './siftleaf-fetch.js'
+
+const webFetch = createWebFetchTool({ fetch: siftleafFetch() })</code></pre>
+    </section>
+
+    <section id="browser-use">
+      <h2>Browser Use</h2>
+      <p>For Browser Use 1.x. Copy <code>siftleaf_browser_use.py</code>. The prompt offers the agent a compression step, and the model decides whether to use it. It has not been tested with a live model. <a href="https://github.com/chanatunbuilds/siftleaf/tree/main/integrations/browser-use">Source, tests and limitations</a>.</p>
+      <pre><code>from browser_use import Agent
+from siftleaf_browser_use import SYSTEM_MESSAGE
+
+agent = Agent(
+    task, llm=llm, browser=browser,
+    extend_system_message=SYSTEM_MESSAGE,
+)</code></pre>
+    </section>
+
     <section id="skill">
       <h2>Agent skill</h2>
       <p><a href="https://skills.sh/chanatunbuilds/siftleaf/siftleaf">View on skills.sh</a>. Review the <a href="https://github.com/chanatunbuilds/siftleaf/blob/main/skills/siftleaf/SKILL.md">instructions</a> before installation. Choose Codex or Claude Code in the installer. The skill supplies guidance. Install the library separately.</p>

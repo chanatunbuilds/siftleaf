@@ -13,7 +13,7 @@ CAPTURED = []
 
 
 class CapturePipeline:
-    def process_item(self, item, spider):
+    def process_item(self, item):
         CAPTURED.append(dict(item))
         return item
 
@@ -38,7 +38,7 @@ class CaptureSpider(Spider):
         super().__init__(**kwargs)
         self.start_url = url
 
-    def start_requests(self):
+    async def start(self):
         yield Request(self.start_url, callback=self.parse)
 
     def parse(self, response):
@@ -54,6 +54,8 @@ def test_pipeline_with_real_scrapy_engine_and_loopback_http():
         settings = get_project_settings()
         settings.set("ROBOTSTXT_OBEY", False)
         settings.set("LOG_ENABLED", False)
+        settings.set("TELNETCONSOLE_ENABLED", False)
+        settings.set("SIFTLEAF_MODE", "compact")
         settings.set("ITEM_PIPELINES", {
             "pipeline.SiftleafPipeline": 300,
             "test_pipeline.CapturePipeline": 400,
@@ -77,5 +79,7 @@ def test_pipeline_with_real_scrapy_engine_and_loopback_http():
 def test_missing_html_passes_item_through_unchanged():
     pipeline = SiftleafPipeline()
     item = {"id": 1}
-    assert pipeline.process_item(item, Spider("test")) is item
+    assert pipeline.process_item(item) is item
+    empty = {"html": None}
+    assert pipeline.process_item(empty) == {"html": None}
 
