@@ -1,0 +1,2 @@
+siftleaf==1.1.0
+browser-use==1.0.12
