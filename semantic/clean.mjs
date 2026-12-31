@@ -7,12 +7,6 @@ import {table} from '../mixed/compact.mjs'
 const space=s=>s.replace(/\s+/g,' ').trim()
 const utility=/^(?:home|menu|log ?in|sign (?:in|up)|register|search|skip (?:to )?(?:main )?content|privacy(?: policy)?|terms(?: of use)?|subscribe|back to top|share|cookies?|socials)$/i
 const chrome=/^(header|nav|footer|aside)$/
-function insideRecord(e){
- for(let p=e.parent;p?.name;p=p.parent){
-  if(/^(article|table|dl|figure|ol)$/.test(p.name)||/\b(product|record)\b/.test(p.attribs.class||''))return true
- }
- return false
-}
 const block=/^(div|main|section|article|aside|nav|header|footer|p|figure|figcaption|address|form|blockquote|details|summary|fieldset|legend|output|h[1-6])$/
 const literal=s=>s.replaceAll('<','&lt;')
 const fenced=text=>{
@@ -44,12 +38,6 @@ export function documentModel(html,url){
   $(e).remove()
  })
  if(!metadata.has('source')&&url)add('source',String(url))
- // Relative links need the actual resolution base even with a different canonical URL.
- if(base&&!metadata.get('source')?.has(String(base)))add('base',String(base))
- let page
- try{page=new URL(base)}catch{}
- const dir=page?.pathname.slice(0,page.pathname.lastIndexOf('/')+1)
- const links=new Map()
  const hasMain=$('main,article,h1').length>0
  // Resolve local section titles into headings. Keep cross-record references intact.
  if(hasMain)$('a[href^="#"],button[aria-controls]').each((_,e)=>{
@@ -132,29 +120,11 @@ export function documentModel(html,url){
    if(!label)return a.href?raw():null
    if(drop(e)||hasMain&&utility.test(label)&&(inChrome||tag==='button'||a.href?.startsWith('#')))return null
    if(tag==='a'&&a.href){
-    let target
-    try{target=new URL(a.href,base)}catch{}
-    // A repeated action in two records can still describe two different facts.
-    if(inChrome&&!/[0-9$€£¥%]/.test(label)&&!insideRecord(e)){
-     const signature=label+'\n'+(target?.href??a.href)
-     if(destinations.has(signature))return null
-     destinations.add(signature)
-    }
+    const signature=label+'\n'+a.href
+    if(inChrome&&destinations.has(signature))return null
+    destinations.add(signature)
     if(a.href.startsWith('#'))return inChrome&&/^#[\w-]+$/.test(a.href)?{kind:'text',text:' ['+label+']('+a.href+') '}:raw()
-    let href=a.href
-    if(page&&target&&/^https?:$/.test(target.protocol)&&!target.username&&!target.password){
-     const relative=target.href.slice(page.origin.length+dir.length)
-     if(dir.length>1&&target.origin===page.origin&&target.pathname.startsWith(dir)&&
-        /^[\w~-][^:]*$/.test(relative)&&relative.length<href.length&&new URL(relative,page).href===target.href)href=relative
-    }
-    const md=link(label,href,page)
-    if(md&&target&&md.length-label.length>22){
-     const dest=md.slice(md.indexOf('](')+2,-1)
-     const part={kind:'text',text:md}
-     if(!links.has(dest))links.set(dest,[])
-     links.get(dest).push(part)
-     return part
-    }
+    const md=link(label,a.href,base)
     return md?{kind:'text',text:md}:raw()
    }
   }
@@ -201,19 +171,7 @@ export function documentModel(html,url){
   return {kind:block.test(tag)?'block':'inline',children}
  }
  const blocks=nodes($.root()[0].children)
- // Only rewrite renderer-created links, never code samples or fallback HTML.
- const definitions=[]
- if(links.size&&Array.from(links.values()).some(uses=>uses.length>1)&&!/\[sl\d+\]/i.test($.root().text())){
-  for(const [dest,uses] of links){
-   if(uses.length<2)continue
-   const ref='[sl'+(definitions.length+1)+']'
-   const definition=ref+': '+dest
-   if((dest.length+2-ref.length)*uses.length<=definition.length+4)continue
-   for(const part of uses)part.text=part.text.slice(0,-dest.length-2)+ref
-   definitions.push(definition)
-  }
- }
- return {metadata,blocks,definitions}
+ return {metadata,blocks}
 }
 
 function render(parts){
@@ -242,12 +200,12 @@ function render(parts){
  }).join('')
 }
 export function semantic(html,{url}={}){
- const {metadata,blocks,definitions}=documentModel(html,url)
+ const {metadata,blocks}=documentModel(html,url)
  const lines=Array.from(metadata,([k,values])=>{
   const key=/^[\w.-]+$/.test(k)?k:JSON.stringify(k)
   return key+': '+JSON.stringify(values.size===1?[...values][0]:[...values])
  })
  // Only collapse whitespace between top-level blocks, never inside code samples.
  const content=render(blocks).trim()
- return (lines.length?'---\n'+lines.join('\n')+'\n---\n\n':'')+content+(definitions.length?'\n\n'+definitions.join('\n'):'')
+ return (lines.length?'---\n'+lines.join('\n')+'\n---\n\n':'')+content
 }

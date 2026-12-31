@@ -5,7 +5,7 @@ const normalize=s=>s.replace(/\s+/g,' ').trim()
 
 // Strip syntax only for scoring. Keep the unmodified output for the LLM.
 export function measure(out,{facts=[],boilerplate=[],relationships=[]}){
- const labels=out.replace(/^\[sl\d+\]: \S+$/gm,'').replace(/\[([^\]\n]*)\]\[sl\d+\]/g,'$1').replace(/\[([^\]\n]*)\]\([^\s)]*\)/g,'$1')
+ const labels=out.replace(/\[([^\]\n]*)\]\([^\s)]*\)/g,'$1')
  const strict=normalize(load(labels)('body').text())
  const marked=labels.replace(/(\*\*|\*|`)([^\n*`]+?)\1/g,'$2')
  const text=normalize(load(marked)('body').text())
