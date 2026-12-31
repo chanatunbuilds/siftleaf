@@ -3,7 +3,7 @@
 <title>Siftleaf · HTML to Markdown for web scraping and LLMs</title>
 <meta name="description" content="Clean HTML for LLM extraction in your browser. Compare token counts, preserve tables and links, and install Siftleaf with npm or pip.">
 <link rel="canonical" href="https://chanatunbuilds.github.io/siftleaf/"><link rel=stylesheet href="style.css"><link rel=icon href="leaf.png">
-<header class=top><a class=brand href="./"><img width=36 height=36 src="leaf.png" alt="">siftleaf</a><nav aria-label=Main><a href="#benchmark">Benchmark</a><a href="#guides">Guides</a><a href="https://github.com/chanatunbuilds/siftleaf">GitHub</a><button id=theme type=button aria-label="Switch color theme"><span aria-hidden=true>◐</span></button></nav></header>
+<header class=top><a class=brand href="./"><img width=36 height=36 src="leaf.png" alt="">siftleaf</a><nav aria-label=Main><a href="#modes">Modes</a><a href="#benchmark">Benchmark</a><a href="#guides">Guides</a><a href="https://github.com/chanatunbuilds/siftleaf">GitHub</a><button id=theme type=button aria-label="Switch color theme"><span aria-hidden=true>◐</span></button></nav></header>
 <main>
 <section class=hero><div><h1>Less HTML. <br>More context.</h1>
 <p>Siftleaf turns web pages into compact Markdown for LLMs and keeps the tables, prices and links. Try it below.</p></div>
@@ -26,10 +26,22 @@
 <article class=out><div class=bar><label for=result>Clean output</label><b id=after></b><button id=copy type=button>Copy</button></div><textarea spellcheck=false readonly id=result></textarea></article>
 </div>
 <p id=hint></p>
-<p class=meta>Tokens counted with cl100k_base. Cleaning runs on your CPU, with no model inference.</p>
+<p class=meta>Tokens counted with cl100k_base. Cleaning runs on your CPU, without an LLM call.</p>
 <details><summary id=reference>Benchmark baseline</summary>
 <p>For comparison, the benchmark parses the original HTML, removes scripts and styles, then serializes the document. Parsing can add implied html, head, body and tbody tags. The cleaner always receives the original source.</p>
 <textarea id=baseline aria-label="Benchmark baseline HTML" readonly></textarea></details>
+</div></section>
+<section id=modes class="bench modes" aria-labelledby=choose>
+<div class=intro><h2 id=choose>Which mode fits?</h2>
+<p>Start with Hybrid. Select a mode to try it on the same input. The counts below cover 132 pages and 264 fields extracted by Qwen2.5 7B.</p>
+<a href="https://github.com/chanatunbuilds/siftleaf/releases/tag/v1.1.0">What’s new in 1.1.0 ↗</a></div>
+<div class=choices>
+<button data-mode=hybrid><strong>Hybrid · Default</strong>Keep complex tables and references in HTML.<small>240,620 tokens · 243 exact fields</small></button>
+<button data-mode=compact><strong>Compact Hybrid</strong>Trim layout wrappers and repeated metadata.<small>221,072 tokens · 241 exact fields</small></button>
+<button data-mode=semantic><strong>Semantic</strong>Read metadata first, then Markdown with HTML where needed.<small>197,016 tokens · 239 exact fields</small></button>
+<button data-mode=html><strong>Clean HTML</strong>Keep semantic tags for an HTML parser.</button>
+<button data-mode=compact-html><strong>Compact HTML</strong>Keep HTML and strip redundant containers.</button>
+<button data-mode=rules><strong>Rules only</strong>Bypass the trained classifier and use the original rules.</button>
 </div></section>
 <section id=benchmark class=bench><div class=intro><h2>What survives <br>the cut?</h2>
 <p>132 real sites, with fields extracted by Qwen2.5 7B. Readability and Defuddle give shorter output. Siftleaf kept more of the checked facts.</p>

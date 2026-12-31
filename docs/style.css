@@ -142,3 +142,11 @@ footer{padding-block:48px 32px}
  td:last-child{padding-right:8px}
 }
 .flag{white-space:nowrap}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choices button{display:flex;flex-direction:column;gap:8px;padding:18px;text-align:left;background:var(--tile);line-height:1.4}
+.choices strong{font-size:19px}
+.choices small{margin-top:auto;font:13px/1.5 Mono,monospace}
+.choices button:hover{outline:2px solid var(--muted)}
+.choices button[aria-pressed=true]{background:var(--lime);color:#162a1c}
+#mode{scroll-margin-top:16px}
+@media(max-width:620px){.choices{grid-template-columns:1fr}.top nav a[href="#modes"]{display:none}}

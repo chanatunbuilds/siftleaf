@@ -22,7 +22,15 @@ function change(input,count){
  if(input===count)return 'same token count'
  return Math.floor(Math.abs(input-count)*1000/input)/10+'% '+(count>input?'more':'fewer')+' tokens'
 }
+const choices=document.querySelectorAll('.choices button')
+for(const choice of choices)choice.onclick=()=>{
+ $('mode').value=choice.dataset.mode
+ update()
+ $('mode').focus({preventScroll:true})
+ $('mode').scrollIntoView({block:'start'})
+}
 function update(){
+ for(const choice of choices)choice.setAttribute('aria-pressed',String(choice.dataset.mode===$('mode').value))
  $('hint').textContent={
   hybrid:'Hybrid keeps complex relationships in HTML. Try Compact Hybrid to remove more layout markup.',
   semantic:'Semantic mode starts with deduplicated metadata, followed by Markdown. Complex relationships may stay in HTML.',
