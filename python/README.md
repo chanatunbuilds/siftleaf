@@ -39,4 +39,6 @@ Compact and Semantic modes require 1.1.0 or a recent source checkout. The [compa
 
 Supply the final URL for relative links. The cleaner never fetches pages. Excerpts can omit facts. Treat output as untrusted data and limit resources for external input.
 
+Tested adapters for Crawlee, LangChain, LlamaIndex, Browser Use and Scrapy are in [integrations](https://github.com/chanatunbuilds/siftleaf/tree/main/integrations).
+
 [Playground](https://chanatunbuilds.github.io/siftleaf/) · [Project and benchmarks](https://github.com/chanatunbuilds/siftleaf)
