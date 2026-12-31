@@ -53,3 +53,16 @@ DEFUDDLE_DIR="$deps" node semantic/benchmark.mjs
 ```
 
 Supply a local JSON array matching [fixtures](semantic/fixtures.json) as the first argument to benchmark other pages. The comparator uses Defuddle's Markdown option and CLI frontmatter formatter. The public script measures representation quality. The private captures, field labels and GPU run are not distributed.
+
+## Navigation and link experiment
+
+The candidate normalized duplicate navigation destinations, guarded repeated links in separate records, shortened links relative to the effective base and shared long destinations through Markdown reference definitions. We kept the previous Semantic renderer. Saving 1,440 tokens across 132 pages cost two correct fields and showed no speed advantage.
+
+| Semantic renderer | cl100k_base tokens | Strict / adjusted facts | Exact / alias fields | Cleaning median / p95 ms | Warm end-to-end median / p95 s on 81 changed pages |
+|---|---:|---:|---:|---:|---:|
+| Previous | 197,016 | 381 / 396 | 239 / 241 | 7.41 / 19.23 | 6.022 / 11.291 |
+| Candidate | 195,576 | 381 / 396 | 237 / 239 | 7.71 / 19.96 | 6.126 / 11.332 |
+
+The same Qwen setup ran all 81 changed prompts. We reused 51 unchanged responses after matching page IDs and full prompt hashes. Timing compares the changed subset with its earlier run, so small differences could reflect machine load. Cleaning used three alternating passes after warmup across all 132 pages. The scorer ignored generated reference definitions and retained link labels. The two field losses occurred on groovy-lang.org and sysprogs.com. These scores do not isolate which change caused either miss.
+
+Output shrank on 38 pages, grew on 36 and had equal token counts on 58. The chanatun.com capture went from 557 to 556. The synthetic panel stayed at 807 tokens, 75/75 facts and 39/39 relationships.
