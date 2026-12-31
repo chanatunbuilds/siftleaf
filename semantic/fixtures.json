@@ -1,0 +1,374 @@
+[
+  {
+    "url": "https://example.test/research/field-note",
+    "html": "<html><body><header><p>Northwind Field Journal</p><nav>Home · Topics · About</nav></header><main><article><h1>Rain garden trial</h1><p>Three shallow beds reduced runoff after a week of steady rain.</p><p>Site: Alder Lane plot</p><p>Observation date: 2026-05-18</p></article></main><footer>Subscribe · Privacy · Terms</footer></body></html>",
+    "facts": [
+      "Rain garden trial",
+      "Three shallow beds reduced runoff after a week of steady rain.",
+      "Alder Lane plot",
+      "2026-05-18"
+    ],
+    "boilerplate": [
+      "Northwind Field Journal",
+      "Home · Topics · About",
+      "Subscribe · Privacy · Terms"
+    ],
+    "relationships": [
+      {
+        "key": "Site",
+        "value": "Alder Lane plot"
+      },
+      {
+        "key": "Observation date",
+        "value": "2026-05-18"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/catalog/ceramic-mug",
+    "html": "<main><article class='product'><h1>Harbor mug</h1><p>Glazed stoneware with a broad handle.</p><dl><dt>Capacity</dt><dd>340 ml</dd><dt>Color</dt><dd>River blue</dd><dt>Price</dt><dd>$18</dd></dl><button>Add to bag</button></article><aside>Customers also viewed</aside></main>",
+    "facts": [
+      "Harbor mug",
+      "Glazed stoneware with a broad handle.",
+      "340 ml",
+      "River blue",
+      "$18"
+    ],
+    "boilerplate": [
+      "Add to bag",
+      "Customers also viewed"
+    ],
+    "relationships": [
+      {
+        "key": "Capacity",
+        "value": "340 ml"
+      },
+      {
+        "key": "Color",
+        "value": "River blue"
+      },
+      {
+        "key": "Price",
+        "value": "$18"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/events/paper-lantern-workshop",
+    "html": "<header><nav>Calendar | Venues | Help</nav></header><main><h1>Paper lantern workshop</h1><p>Fold and assemble a reusable lantern from plant-fiber paper.</p><table><tr><th>Start time</th><td>2027-02-06 14:00</td></tr><tr><th>Room</th><td>Maple Studio</td></tr><tr><th>Facilitator</th><td>Jo Lin</td></tr></table><p>Bring an apron.</p></main><footer>Cookie settings</footer>",
+    "facts": [
+      "Paper lantern workshop",
+      "Fold and assemble a reusable lantern from plant-fiber paper.",
+      "2027-02-06 14:00",
+      "Maple Studio",
+      "Jo Lin",
+      "Bring an apron."
+    ],
+    "boilerplate": [
+      "Calendar | Venues | Help",
+      "Cookie settings"
+    ],
+    "relationships": [
+      {
+        "key": "Start time",
+        "value": "2027-02-06 14:00"
+      },
+      {
+        "key": "Room",
+        "value": "Maple Studio"
+      },
+      {
+        "key": "Facilitator",
+        "value": "Jo Lin"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/recipes/roasted-carrot-soup",
+    "html": "<main><article><h1>Roasted carrot soup</h1><p>Roast the carrots before blending for a deeper flavor.</p><h2>Ingredients</h2><ul><li>600 g carrots</li><li>1 small onion</li><li>750 ml vegetable stock</li></ul><p>Serves: 4 bowls</p><p>Prep time: 15 minutes</p></article><div>Print recipe · Share</div></main>",
+    "facts": [
+      "Roasted carrot soup",
+      "Roast the carrots before blending for a deeper flavor.",
+      "600 g carrots",
+      "1 small onion",
+      "750 ml vegetable stock",
+      "4 bowls",
+      "15 minutes"
+    ],
+    "boilerplate": [
+      "Print recipe · Share"
+    ],
+    "relationships": [
+      {
+        "key": "Serves",
+        "value": "4 bowls"
+      },
+      {
+        "key": "Prep time",
+        "value": "15 minutes"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/trails/fern-loop",
+    "html": "<header>Trail Notes / Browse / Sign in</header><main><h1>Fern Loop</h1><p>A shaded circuit passing two seasonal streams.</p><table><tr><th>Distance</th><td>5.4 km</td></tr><tr><th>Elevation gain</th><td>180 m</td></tr><tr><th>Trail surface</th><td>Packed earth</td></tr></table><p>Water is not available along the route.</p></main><footer>Accessibility · Contact</footer>",
+    "facts": [
+      "Fern Loop",
+      "A shaded circuit passing two seasonal streams.",
+      "5.4 km",
+      "180 m",
+      "Packed earth",
+      "Water is not available along the route."
+    ],
+    "boilerplate": [
+      "Trail Notes / Browse / Sign in",
+      "Accessibility · Contact"
+    ],
+    "relationships": [
+      {
+        "key": "Distance",
+        "value": "5.4 km"
+      },
+      {
+        "key": "Elevation gain",
+        "value": "180 m"
+      },
+      {
+        "key": "Trail surface",
+        "value": "Packed earth"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/library/quiet-machines",
+    "html": "<main><article><h1>Quiet machines</h1><p>A practical guide to reducing vibration in small workshop tools.</p><dl><dt>Author</dt><dd>Mina Solberg</dd><dt>Publisher</dt><dd>Lantern House Press</dd><dt>Edition</dt><dd>Second edition</dd><dt>Pages</dt><dd>208</dd></dl><p>Includes diagrams and a maintenance checklist.</p></article><nav>Library home · Browse titles</nav>",
+    "facts": [
+      "Quiet machines",
+      "A practical guide to reducing vibration in small workshop tools.",
+      "Mina Solberg",
+      "Lantern House Press",
+      "Second edition",
+      "208",
+      "Includes diagrams and a maintenance checklist."
+    ],
+    "boilerplate": [
+      "Library home · Browse titles"
+    ],
+    "relationships": [
+      {
+        "key": "Author",
+        "value": "Mina Solberg"
+      },
+      {
+        "key": "Publisher",
+        "value": "Lantern House Press"
+      },
+      {
+        "key": "Edition",
+        "value": "Second edition"
+      },
+      {
+        "key": "Pages",
+        "value": "208"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/transport/ferry-cedar-point",
+    "html": "<main><h1>Cedar Point ferry</h1><p>Passenger service across the inlet runs on weekdays.</p><table><tr><th>Departure</th><td>07:40</td></tr><tr><th>Arrival</th><td>08:05</td></tr><tr><th>Fare</th><td>$3.50</td></tr><tr><th>Operator</th><td>Inlet Transit</td></tr></table><p>Bicycles board after foot passengers.</p><aside>Plan a trip · Service alerts</aside>",
+    "facts": [
+      "Cedar Point ferry",
+      "Passenger service across the inlet runs on weekdays.",
+      "07:40",
+      "08:05",
+      "$3.50",
+      "Inlet Transit",
+      "Bicycles board after foot passengers."
+    ],
+    "boilerplate": [
+      "Plan a trip · Service alerts"
+    ],
+    "relationships": [
+      {
+        "key": "Departure",
+        "value": "07:40"
+      },
+      {
+        "key": "Arrival",
+        "value": "08:05"
+      },
+      {
+        "key": "Fare",
+        "value": "$3.50"
+      },
+      {
+        "key": "Operator",
+        "value": "Inlet Transit"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/garden/blue-sage",
+    "html": "<header>Seed Shelf · Shop · Journal</header><main><article><h1>Blue sage</h1><p>Perennial herb with fragrant leaves and violet flower spikes.</p><section class='spec'><p>Sun: Full sun</p><p>Height: 45–60 cm</p><p>Bloom season: Late summer</p><p>Packet size: 80 seeds</p></section><p>Sow indoors six weeks before the last expected frost.</p></article></main><footer>Returns · Shipping policy</footer>",
+    "facts": [
+      "Blue sage",
+      "Perennial herb with fragrant leaves and violet flower spikes.",
+      "Full sun",
+      "45–60 cm",
+      "Late summer",
+      "80 seeds",
+      "Sow indoors six weeks before the last expected frost."
+    ],
+    "boilerplate": [
+      "Seed Shelf · Shop · Journal",
+      "Returns · Shipping policy"
+    ],
+    "relationships": [
+      {
+        "key": "Sun",
+        "value": "Full sun"
+      },
+      {
+        "key": "Height",
+        "value": "45–60 cm"
+      },
+      {
+        "key": "Bloom season",
+        "value": "Late summer"
+      },
+      {
+        "key": "Packet size",
+        "value": "80 seeds"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/gear/field-recorder",
+    "html": "<main><article><h1>Juniper field recorder</h1><p>Compact stereo recorder with physical gain controls.</p><div class='spec'><p>Storage: 64 GB</p><p>Battery life: 11 hours</p><p>Weight: 210 g</p><p>Warranty: 2 years</p></div><p>Ships with a windscreen and USB cable.</p><button>Compare</button></article><aside>Popular accessories</aside></main>",
+    "facts": [
+      "Juniper field recorder",
+      "Compact stereo recorder with physical gain controls.",
+      "64 GB",
+      "11 hours",
+      "210 g",
+      "2 years",
+      "Ships with a windscreen and USB cable."
+    ],
+    "boilerplate": [
+      "Compare",
+      "Popular accessories"
+    ],
+    "relationships": [
+      {
+        "key": "Storage",
+        "value": "64 GB"
+      },
+      {
+        "key": "Battery life",
+        "value": "11 hours"
+      },
+      {
+        "key": "Weight",
+        "value": "210 g"
+      },
+      {
+        "key": "Warranty",
+        "value": "2 years"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/people/aya-mori",
+    "html": "<header>Studio Almanac | Directory | Join</header><main><h1>Aya Mori</h1><p>Printmaker exploring maps, memory, and coastal plants.</p><dl><dt>Studio</dt><dd>Room 12, East Mill</dd><dt>Medium</dt><dd>Linocut and monotype</dd><dt>Open hours</dt><dd>Thursday, 16:00–19:00</dd></dl><p>Current series: Tidal Index</p></main><footer>Newsletter sign-up</footer>",
+    "facts": [
+      "Aya Mori",
+      "Printmaker exploring maps, memory, and coastal plants.",
+      "Room 12, East Mill",
+      "Linocut and monotype",
+      "Thursday, 16:00–19:00",
+      "Current series: Tidal Index"
+    ],
+    "boilerplate": [
+      "Studio Almanac | Directory | Join",
+      "Newsletter sign-up"
+    ],
+    "relationships": [
+      {
+        "key": "Studio",
+        "value": "Room 12, East Mill"
+      },
+      {
+        "key": "Medium",
+        "value": "Linocut and monotype"
+      },
+      {
+        "key": "Open hours",
+        "value": "Thursday, 16:00–19:00"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/animals/marsh-heron",
+    "html": "<main><article><h1>Marsh heron</h1><p>A small wetland bird that hunts along reed edges at dawn.</p><table><tr><th>Scientific name</th><td>Ardea minuta</td></tr><tr><th>Typical wingspan</th><td>52 cm</td></tr><tr><th>Nesting season</th><td>April to July</td></tr></table><p>Local sightings are most common after spring floods.</p></article><nav>Species index · Map</nav>",
+    "facts": [
+      "Marsh heron",
+      "A small wetland bird that hunts along reed edges at dawn.",
+      "Ardea minuta",
+      "52 cm",
+      "April to July",
+      "Local sightings are most common after spring floods."
+    ],
+    "boilerplate": [
+      "Species index · Map"
+    ],
+    "relationships": [
+      {
+        "key": "Scientific name",
+        "value": "Ardea minuta"
+      },
+      {
+        "key": "Typical wingspan",
+        "value": "52 cm"
+      },
+      {
+        "key": "Nesting season",
+        "value": "April to July"
+      }
+    ]
+  },
+  {
+    "url": "https://example.test/courses/intro-to-mending",
+    "html": "<header>Common Thread Learning / Courses / Account</header><main><h1>Introduction to visible mending</h1><p>Practice darning and patching on sample cloth before repairing a garment.</p><table><tr><th>Course length</th><td>3 sessions</td></tr><tr><th>Materials</th><td>Needle, thread, scrap fabric</td></tr><tr><th>Level</th><td>Beginner</td></tr><tr><th>Class size</th><td>8 learners</td></tr></table><p>Each session includes a short demonstration and guided practice.</p></main><footer>Accessibility · Terms</footer>",
+    "facts": [
+      "Introduction to visible mending",
+      "Practice darning and patching on sample cloth before repairing a garment.",
+      "3 sessions",
+      "Needle, thread, scrap fabric",
+      "Beginner",
+      "8 learners",
+      "Each session includes a short demonstration and guided practice."
+    ],
+    "boilerplate": [
+      "Common Thread Learning / Courses / Account",
+      "Accessibility · Terms"
+    ],
+    "relationships": [
+      {
+        "key": "Course length",
+        "value": "3 sessions"
+      },
+      {
+        "key": "Materials",
+        "value": "Needle, thread, scrap fabric"
+      },
+      {
+        "key": "Level",
+        "value": "Beginner"
+      },
+      {
+        "key": "Class size",
+        "value": "8 learners"
+      }
+    ]
+  }
+]
