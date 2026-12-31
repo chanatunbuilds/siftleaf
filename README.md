@@ -122,6 +122,8 @@ TypeScript declarations ship with the package for both `siftleaf` and `siftleaf/
 ### Siftleaf vs. Defuddle and Mozilla Readability
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/cleaner-comparison-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="docs/cleaner-comparison-mobile.png">
   <source media="(prefers-color-scheme: dark)" srcset="docs/cleaner-comparison-dark.png">
   <img src="docs/cleaner-comparison.png" alt="Siftleaf Hybrid scored 243 exact fields versus 233 for stripped HTML, 192 for Defuddle and 172 for Readability. Readability used the fewest tokens.">
 </picture>
@@ -160,6 +162,8 @@ The 115-site panel favors smaller static sites. The 17 larger layouts include ta
 </details>
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/benchmark-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="docs/benchmark-mobile.png">
   <source media="(prefers-color-scheme: dark)" srcset="docs/benchmark-dark.png">
   <img src="docs/benchmark.png" alt="Six Siftleaf modes across 132 sites. Hybrid extracted 243 fields exactly. Semantic used 43,604 fewer tokens and extracted 239.">
 </picture>

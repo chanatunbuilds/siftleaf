@@ -10,10 +10,10 @@ S = 2  # supersampling
 
 
 class Chart:
-    def __init__(self, height, theme):
+    def __init__(self, height, theme, width=1440):
         self.t = theme
-        self.size = (1440, height)
-        self.image = Image.new("RGB", (1440 * S, height * S), theme["bg"])
+        self.size = (width, height)
+        self.image = Image.new("RGB", (width * S, height * S), theme["bg"])
         self.draw = ImageDraw.Draw(self.image)
 
     def text(self, x, y, value, color="ink", size=27, anchor="lm", weight="Regular"):
@@ -110,3 +110,59 @@ for suffix, theme in themes.items():
         c.text(a - 14, y, f"{median:.3f}", size=22, anchor="rm")
         c.text(b, y - 24, f"{p95:.3f}", size=22, anchor="mm")
     c.save(f"docs/benchmark{suffix}.png")
+
+# Phone versions: one metric under another, so text survives a 360px screen.
+def stacked(theme, names, panels, latency=None):
+    step, head = 64, 92
+    block = head + step * len(names)
+    c = Chart(block * len(panels) + (head + 40 + 80 * len(names) + 40 if latency else 0), theme, 640)
+    for p, (title, values, limit) in enumerate(panels):
+        top = block * p + head
+        c.text(16, top - 54, title, size=32, weight="Bold")
+        for i, (name, value) in enumerate(zip(names, values)):
+            y = top + step * i
+            strong = "Bold" if i == 0 else "Regular"
+            c.text(16, y, name, "accent" if i == 0 else "ink", 28, weight=strong)
+            length = 210 * value / limit
+            c.bar(285, y, length, "accent" if i == 0 else "bar")
+            c.text(285 + length + 10, y, f"{value:,}", size=28, weight=strong)
+    if latency:
+        base = block * len(panels)
+        c.text(16, base + 38, "Seconds per page", size=32, weight="Bold")
+        for x, label, filled in ((24, "median", True), (180, "95th percentile", False)):
+            c.dot(x, base + 82, "muted", filled)
+            c.text(x + 18, base + 82, label, "muted", 26)
+        x, width, limit = 285, 325, 14
+        top = base + head + 60
+        end = top + 80 * (len(names) - 1) + 30
+        for tick in range(0, 15, 2):
+            tx = x + width * tick / limit
+            c.line(tx, top - 30, tx, end)
+            c.text(tx, end + 22, str(tick), "muted", 24, "mm")
+        for i, (name, median, p95) in enumerate(latency):
+            y = top + 80 * i
+            color = "accent" if i == 0 else "muted"
+            c.text(16, y, name, "accent" if i == 0 else "ink", 28, weight="Bold" if i == 0 else "Regular")
+            if median is None:
+                c.draw.rectangle(((x + 50) * S, (y - 18) * S, (x + 280) * S, (y + 18) * S), fill=theme["bg"])
+                c.text(x + 165, y, "not measured", "muted", 26, "mm")
+                continue
+            a, b = x + width * median / limit, x + width * p95 / limit
+            c.line(a, y, b, y, color, 3)
+            c.dot(a, y, color)
+            c.dot(b, y, color, filled=False)
+            c.text(a - 14, y, f"{median:.3f}", size=26, anchor="rm")
+            c.text(b, y - 28, f"{p95:.3f}", size=26, anchor="mm")
+    return c
+
+
+for suffix, theme in themes.items():
+    stacked(theme, [n for n, _ in pipelines], [
+        ("Exact fields, of 264", [v[2] for _, v in pipelines], 264),
+        ("Labeled strings kept, of 396", [v[1] for _, v in pipelines], 396),
+        ("Output tokens (fewer is better)", [v[0] for _, v in pipelines], max(v[0] for _, v in pipelines)),
+    ]).save(f"docs/cleaner-comparison-mobile{suffix}.png")
+    stacked(theme, [m[0] for m in modes], [
+        ("Exact fields, of 264", [m[2] for m in modes], 264),
+        ("Output tokens", [m[1] for m in modes], max(m[1] for m in modes)),
+    ], [(m[0], m[3], m[4]) for m in modes]).save(f"docs/benchmark-mobile{suffix}.png")
