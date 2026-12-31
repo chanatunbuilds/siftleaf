@@ -38,6 +38,12 @@ export function documentModel(html,url){
   $(e).remove()
  })
  if(!metadata.has('source')&&url)add('source',String(url))
+ // Relative links need the actual resolution base even with a different canonical URL.
+ if(base&&!metadata.get('source')?.has(String(base)))add('base',String(base))
+ let page
+ try{page=new URL(base)}catch{}
+ const dir=page?.pathname.slice(0,page.pathname.lastIndexOf('/')+1)
+ const links=new Map()
  const hasMain=$('main,article,h1').length>0
  // Resolve local section titles into headings. Keep cross-record references intact.
  if(hasMain)$('a[href^="#"],button[aria-controls]').each((_,e)=>{
@@ -120,11 +126,29 @@ export function documentModel(html,url){
    if(!label)return a.href?raw():null
    if(drop(e)||hasMain&&utility.test(label)&&(inChrome||tag==='button'||a.href?.startsWith('#')))return null
    if(tag==='a'&&a.href){
-    const signature=label+'\n'+a.href
-    if(inChrome&&destinations.has(signature))return null
-    destinations.add(signature)
+    let target
+    try{target=new URL(a.href,base)}catch{}
+    // A repeated action in two records can still describe two different facts.
+    if(inChrome&&!/[0-9$€£¥%]/.test(label)&&!$(e).closest('article,table,dl,figure,ol,.product,.record').length){
+     const signature=label+'\n'+(target?.href??a.href)
+     if(destinations.has(signature))return null
+     destinations.add(signature)
+    }
     if(a.href.startsWith('#'))return inChrome&&/^#[\w-]+$/.test(a.href)?{kind:'text',text:' ['+label+']('+a.href+') '}:raw()
-    const md=link(label,a.href,base)
+    let href=a.href
+    if(page&&target&&/^https?:$/.test(target.protocol)&&!target.username&&!target.password){
+     const relative=target.href.slice(page.origin.length+dir.length)
+     if(dir.length>1&&target.origin===page.origin&&target.pathname.startsWith(dir)&&
+        /^[\w~-][^:]*$/.test(relative)&&relative.length<href.length&&new URL(relative,page).href===target.href)href=relative
+    }
+    const md=link(label,href,page)
+    if(md&&target&&md.length-label.length>22){
+     const dest=md.slice(md.indexOf('](')+2,-1)
+     const part={kind:'text',text:md}
+     if(!links.has(dest))links.set(dest,[])
+     links.get(dest).push(part)
+     return part
+    }
     return md?{kind:'text',text:md}:raw()
    }
   }
@@ -171,7 +195,19 @@ export function documentModel(html,url){
   return {kind:block.test(tag)?'block':'inline',children}
  }
  const blocks=nodes($.root()[0].children)
- return {metadata,blocks}
+ // Only rewrite renderer-created links, never code samples or fallback HTML.
+ const definitions=[]
+ if(links.size&&!/\[sl\d+\]/i.test($.root().text())){
+  for(const [dest,uses] of links){
+   if(uses.length<2)continue
+   const ref='[sl'+(definitions.length+1)+']'
+   const definition=ref+': '+dest
+   if((dest.length+2-ref.length)*uses.length<=definition.length+4)continue
+   for(const part of uses)part.text=part.text.slice(0,-dest.length-2)+ref
+   definitions.push(definition)
+  }
+ }
+ return {metadata,blocks,definitions}
 }
 
 function render(parts){
@@ -200,12 +236,12 @@ function render(parts){
  }).join('')
 }
 export function semantic(html,{url}={}){
- const {metadata,blocks}=documentModel(html,url)
+ const {metadata,blocks,definitions}=documentModel(html,url)
  const lines=Array.from(metadata,([k,values])=>{
   const key=/^[\w.-]+$/.test(k)?k:JSON.stringify(k)
   return key+': '+JSON.stringify(values.size===1?[...values][0]:[...values])
  })
  // Only collapse whitespace between top-level blocks, never inside code samples.
  const content=render(blocks).trim()
- return (lines.length?'---\n'+lines.join('\n')+'\n---\n\n':'')+content
+ return (lines.length?'---\n'+lines.join('\n')+'\n---\n\n':'')+content+(definitions.length?'\n\n'+definitions.join('\n'):'')
 }
